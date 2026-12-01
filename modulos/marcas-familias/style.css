@@ -4,3 +4,24 @@
 @media(max-width:1150px){.kpi{gap:10px;padding:14px 10px}.kpi-icon{width:40px;height:40px;font-size:25px}.kpi strong{font-size:20px}.charts{grid-template-columns:1fr 1fr}.charts>.panel:last-child{grid-column:1/-1}.drilldown{grid-template-columns:1fr 1fr}.color-panel{grid-column:1/-1}.drilldown .color-panel{height:310px}}
 @media(max-width:650px){main{padding:12px}.heading-icon{display:none}h1{font-size:23px}.heading p{font-size:12px}.filters{width:100%;gap:8px}.filters label{flex:1;min-width:0}.filters select{min-width:0;width:100%}.filters button{font-size:11px;padding:8px}.data-bar{align-items:flex-start;flex-direction:column}.data-actions{width:100%;justify-content:flex-end}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{min-height:92px}.kpi-icon{display:none}.kpi strong{font-size:22px}.kpi:first-child strong{font-size:19px}.kpi p{font-size:10px}.charts,.drilldown{grid-template-columns:1fr}.charts>.panel:last-child,.color-panel{grid-column:auto}.drilldown .panel{height:340px}.share{justify-content:center}.share-legend{max-width:220px}.panel h2{font-size:13px}.bar-row{grid-template-columns:90px 1fr 108px}.evolution .wide-chart{height:215px}.chart-controls{flex-wrap:wrap}footer{flex-direction:column;gap:8px}#scope-note{text-align:left}dialog{padding:12px}}
 .input-audit{margin-bottom:12px;padding:10px 13px;font-size:11px;color:var(--muted)}.input-audit summary{cursor:pointer;color:#d5e9fb;line-height:1.5}.input-audit p{line-height:1.6}.input-audit td:last-child{white-space:normal;min-width:150px}.input-audit td:nth-child(3){min-width:110px;white-space:nowrap;text-align:right}#detail-rows details{max-width:280px;white-space:normal;min-width:150px}#detail-rows summary{cursor:pointer;color:#79bfff;margin-top:5px}
+
+#annual-dialog {width:min(820px,94vw); box-sizing:border-box; overflow:auto; box-shadow:0 22px 80px #0009}
+#annual-dialog h2 {margin:0; font-size:1.25rem}
+#annual-dialog h3 {font-size:.83rem; color:var(--muted); margin:15px 0 8px}
+#annual-dialog .annual-plot {overflow-x:auto}
+#annual-svg {display:block; width:100%; min-width:510px; color:var(--muted)}
+#annual-svg text {fill:currentColor; font:12px system-ui,sans-serif}
+#annual-svg rect {cursor:crosshair}
+.annual-grid {stroke:#23415c; stroke-width:1}
+.annual-guide {stroke:#c5daed; stroke-dasharray:3 4; pointer-events:none}
+#annual-month {margin:4px 0; padding:10px; border-radius:6px; background:#102f49; color:#deedf8; font-size:.85rem; line-height:1.5}
+#annual-totals {display:flex; flex-wrap:wrap; gap:8px}
+#annual-totals div {flex:1 1 140px; border:1px solid var(--year-color); padding:9px 12px; border-radius:7px; display:flex; gap:8px; align-items:center; justify-content:space-between}
+#annual-totals span {color:var(--year-color); font-weight:700}
+
+.annual-stage {position:relative}
+#annual-tip {position:absolute; z-index:2; pointer-events:none; box-sizing:border-box; max-width:100%; padding:10px 12px; background:#082137; border:1px solid #5487aa; border-radius:8px; color:#eff8ff; box-shadow:0 4px 16px #0007; font:12px/1.45 system-ui,sans-serif}
+#annual-tip strong {display:block; margin-bottom:5px}
+.annual-tip-grid {display:grid; grid-template-columns:auto auto minmax(0,1fr); gap:3px 12px; font-variant-numeric:tabular-nums}
+.annual-tip-grid b {color:#abc6dc; font-weight:500}
+.annual-tip-grid span {overflow-wrap:anywhere}

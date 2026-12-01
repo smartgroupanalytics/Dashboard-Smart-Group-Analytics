@@ -157,8 +157,112 @@ function renderBrands(){
 }
 function renderBars(rows){
   const groups=C.group(rows,'brand').slice(0,10),max=Math.max(...groups.map(g=>Math.abs(g.cents)),1);
-  $('brand-chart').innerHTML=groups.map(g=>`<button class="bar-row" data-pick="${esc(g.name)}" title="${esc(g.name)}: ${brl(g.cents)}"><span class="name">${esc(g.name)}</span><span class="bar-track"><span class="bar-fill" style="width:${100*Math.abs(g.cents)/max}%"></span></span><span class="bar-value">${brl(g.cents)}</span></button>`).join('')||empty('Sem faturamento para os filtros selecionados.');
+  $('brand-chart').innerHTML=groups.map(g=>`<button class="bar-row" aria-haspopup="dialog" data-compare="${esc(g.name)}" title="Comparar anos de ${esc(g.name)} · ${brl(g.cents)}"><span class="name">${esc(g.name)}</span><span class="bar-track"><span class="bar-fill" style="width:${100*Math.abs(g.cents)/max}%"></span></span><span class="bar-value">${brl(g.cents)}</span></button>`).join('')||empty('Sem faturamento para os filtros selecionados.');
 }
+function openBrandComparison(brand) {
+  const brandRows = records.filter(row => row.brand === brand);
+  const coverage = new Set(records.map(row => row.date.slice(0, 7)));
+  const palette = ['#ce91ff', '#45dce8', '#72e295', '#ffbb68', '#ff87a5', '#87aeff'];
+  const series = C.group(brandRows, 'year').sort((a, b) => a.name.localeCompare(b.name)).map(group => {
+    const year = group.name;
+    const colorIndex = ((Number(year) - 2024) % palette.length + palette.length) % palette.length;
+    const monthly = C.series(group.items, year);
+    const values = monthly.map(month => coverage.has(month.key) ? month.cents : null);
+    return {year, color: palette[colorIndex], values, monthly, total: group.cents};
+  });
+  if (!series.length) return;
+
+  const amounts = series.flatMap(item => item.values.filter(value => value !== null));
+  const low = Math.min(0, ...amounts);
+  const high = Math.max(0, ...amounts);
+  const range = high - low || 100;
+  const x = month => 92 + month * 57;
+  const y = value => 215 - (value - low) * 185 / range;
+  const svg = [];
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = low + range * tick / 4;
+    svg.push(`<line x1="85" x2="733" y1="${y(value)}" y2="${y(value)}" class="annual-grid"/>
+      <text x="77" y="${y(value) + 4}" text-anchor="end">${compact(value / 100)}</text>`);
+  }
+  months.forEach((month, index) => svg.push(`<text x="${x(index)}" y="239" text-anchor="middle">${month}</text>`));
+  for (const item of series) {
+    let path = '';
+    const points = [];
+    item.values.forEach((value, index) => {
+      if (value === null) return;
+      const start = index === 0 || item.values[index - 1] === null;
+      path += `${start ? 'M' : ' L'}${x(index)} ${y(value)} `;
+      points.push(`<circle cx="${x(index)}" cy="${y(value)}" r="3.8" fill="${item.color}"/>`);
+    });
+    svg.push(`<path d="${path}" fill="none" stroke="${item.color}" stroke-width="2.7" stroke-linejoin="round"/>`, ...points);
+  }
+
+  $('annual-brand').textContent = brand + ' · Faturamento mensal (R$) · Todos os anos da base';
+  $('annual-totals').innerHTML = series.map(item =>
+    `<div style="--year-color:${item.color}"><span>${item.year}</span><strong>${brl(item.total)}</strong></div>`
+  ).join('');
+  const chart = $('annual-svg');
+  chart.innerHTML = svg.join('') + '<line id="annual-guide" class="annual-guide" y1="23" y2="215" visibility="hidden"/>';
+  const tip = $('annual-tip');
+  tip.hidden = true;
+  const hideTip = () => {
+    tip.hidden = true;
+    $('annual-guide').setAttribute('visibility', 'hidden');
+  };
+  chart.onpointerleave = hideTip;
+  chart.onfocusout = hideTip;
+  chart.parentElement.onscroll = hideTip;
+  months.forEach((month, index) => {
+    const details = series.map(item => {
+      const value = item.values[index];
+      const units = Object.entries(item.monthly[index].units).sort(([a], [b]) => a.localeCompare(b));
+      const quantity = units.map(([unit, amount]) => num(amount) + ' ' + unit).join(' + ');
+      return {
+        year: item.year,
+        color: item.color,
+        revenue: value === null ? 'Sem dados' : brl(value),
+        quantity: value === null ? '—' : quantity || '0'
+      };
+    });
+    const label = details.map(row =>
+      row.year + ' · ' + row.revenue + ' · Qtd. vendida: ' + row.quantity
+    ).join('   |   ');
+    const tooltipHtml = '<strong>' + month.toUpperCase() + ' · ' + esc(brand) + '</strong>' +
+      '<div class="annual-tip-grid"><b>Ano</b><b>Faturamento</b><b>Qtd. vendida</b>' +
+      details.map(row => `<span style="color:${row.color}">${row.year}</span><span>${row.revenue}</span><span>${esc(row.quantity)}</span>`).join('') + '</div>';
+    const target = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    target.setAttribute('x', x(index) - 28.5);
+    target.setAttribute('y', 15);
+    target.setAttribute('width', 57);
+    target.setAttribute('height', 228);
+    target.setAttribute('fill', 'transparent');
+    target.setAttribute('tabindex', '0');
+    target.setAttribute('role', 'img');
+    target.setAttribute('aria-label', month + ' · ' + label);
+    const highlight = event => {
+      const guide = $('annual-guide');
+      guide.setAttribute('x1', x(index));
+      guide.setAttribute('x2', x(index));
+      guide.setAttribute('visibility', 'visible');
+      tip.innerHTML = tooltipHtml;
+      tip.hidden = false;
+      const stage = tip.parentElement.getBoundingClientRect();
+      const cell = target.getBoundingClientRect();
+      const anchorX = cell.left + cell.width / 2 - stage.left;
+      const anchorY = event.clientY ? event.clientY - stage.top : cell.height / 2;
+      const left = anchorX + tip.offsetWidth + 12 <= stage.width
+        ? anchorX + 12 : anchorX - tip.offsetWidth - 12;
+      tip.style.left = Math.max(0, Math.min(left, stage.width - tip.offsetWidth)) + 'px';
+      tip.style.top = Math.max(0, Math.min(anchorY - 22, stage.height - tip.offsetHeight)) + 'px';
+      $('annual-month').textContent = month.toUpperCase() + '   |   ' + label;
+    };
+    for (const event of ['pointerenter', 'click', 'focus']) target.addEventListener(event, highlight);
+    chart.append(target);
+  });
+  $('annual-month').textContent = 'Aponte ou toque em um mês para comparar os valores.';
+  $('annual-dialog').showModal();
+}
+
 function renderShare(rows){
   const groups=C.group(rows,'brand'),total=C.total(rows).cents;
   if(!groups.length||total<=0||groups.some(g=>g.cents<0)){$('share-chart').innerHTML=empty(groups.length?'Participação indisponível para totais negativos ou nulos.':'Selecione uma marca para ver a participação.');return;}
@@ -265,6 +369,11 @@ async function importFile(file){
 }
 
 function bind(){
+  $('brand-chart').addEventListener('click', event => {
+    const button = event.target.closest('[data-compare]');
+    if (button) openBrandComparison(button.dataset.compare);
+  });
+  $('annual-close').addEventListener('click', () => $('annual-dialog').close());
   months.forEach((m,i)=>{const o=document.createElement('option');o.value=String(i+1).padStart(2,'0');o.textContent=m[0].toUpperCase()+m.slice(1);$('month').append(o);});
   ['year','month'].forEach(id=>$(id).addEventListener('change',()=>{selection=new Set(periodRows().map(r=>r.brand));selectedFamily='';render();}));
   $('clear').addEventListener('click',()=>{$('year').value='';$('month').value='';$('brand-search').value='';$('family-search').value='';selection=new Set(records.map(r=>r.brand));selectedFamily='';render();});
