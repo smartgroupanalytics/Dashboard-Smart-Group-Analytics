@@ -131,16 +131,6 @@
   },
   {
     "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9191",
-    "produto": "17019",
-    "desc_completa": "NAPA MALAGA BRANCO OFF",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 400,
-    "dt_saida": "2026-11-27",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
     "nro_op": "9199",
     "produto": "20123",
     "desc_completa": "NAPA MADAGASCAR BRANCO OFF 526",
@@ -175,7 +165,7 @@
     "produto": "18568",
     "desc_completa": "NAPA DALLAS CACAU 1277",
     "grupo": "BEIRA RIO",
-    "qtd_produzir": 200,
+    "qtd_produzir": 164,
     "dt_saida": "2026-11-27",
     "abreviacao": ""
   },
@@ -184,16 +174,6 @@
     "nro_op": "9213",
     "produto": "18570",
     "desc_completa": "NAPA MADAGASCAR PISTACHE 1008",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 200,
-    "dt_saida": "2026-11-27",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9214",
-    "produto": "18572",
-    "desc_completa": "NAPA NEW NANCY VINHO 1592",
     "grupo": "BEIRA RIO",
     "qtd_produzir": 200,
     "dt_saida": "2026-11-27",
@@ -355,7 +335,7 @@
     "produto": "18428",
     "desc_completa": "NAPA FIORELLA PRETO",
     "grupo": "BEIRA RIO",
-    "qtd_produzir": 1271,
+    "qtd_produzir": 489.5,
     "dt_saida": "2026-11-30",
     "abreviacao": ""
   },
@@ -477,6 +457,26 @@
     "grupo": "BEIRA RIO",
     "qtd_produzir": 200,
     "dt_saida": "2026-12-04",
+    "abreviacao": ""
+  },
+  {
+    "fonte_comercial": "BEIRA_RIO",
+    "nro_op": "9302",
+    "produto": "8168",
+    "desc_completa": "NAPA SOFT BAG PIGMENTADA DOURADO",
+    "grupo": "BEIRA RIO",
+    "qtd_produzir": 138,
+    "dt_saida": "2026-12-04",
+    "abreviacao": ""
+  },
+  {
+    "fonte_comercial": "BEIRA_RIO",
+    "nro_op": "9306",
+    "produto": "30094",
+    "desc_completa": "NAPA MALAGA NUDE 658",
+    "grupo": "BEIRA RIO",
+    "qtd_produzir": 300,
+    "dt_saida": "2026-12-08",
     "abreviacao": ""
   }
 ]
