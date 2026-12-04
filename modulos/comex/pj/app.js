@@ -916,28 +916,63 @@ async function importExcel(file){
  }else{for(const r of changed){r.updatedAt=eventDate;const i=state.records.findIndex(x=>x.id===r.id);if(i>=0)state.records[i]=normalizeRecord(r,r.id);else state.records.push(normalizeRecord(r,r.id));}persistLocal();refresh();}
  showToast(`${imported.length} PJ(s) lidos; ${changed.length} atualizado(s); ${protectedCount} com histórico protegido.`);
 }
-function exportExcel(){
- if(!window.XLSX){showToast("Biblioteca Excel indisponível.");return;}
- const empty=()=>Array(EXCEL_LAYOUT.length).fill("");
- const row2=empty(),row3=empty(),row5=empty();
- row2[1]="PRAZO D+1";row2[4]="PRAZO 2 DIAS";row2[16]="PRAZO ATÉ 10 DIAS";
- row3[1]="COMERCIAL";row3[4]="ENGENHARIA";row3[16]="COMEX";row3[18]="CHINA";row3[27]="COMEX";row3[30]="ENGENHARIA";row3[31]="COMERCIAL";
- row5[17]="ESTIMADO EM 10 DIAS";row5[19]="ESTIMADO EM 15 DIAS";row5[28]="ESTIMADO EM 10 DIAS";
- const headers=EXCEL_LAYOUT.map(key=>key?FIELD_DEFS.find(f=>f.key===key)?.excel||"":"");
- const rows=[empty(),row2,row3,headers,row5,empty(),empty(),...state.records.map(r=>EXCEL_LAYOUT.map(key=>key?key==="diasProcesso"?totalDays(r):r[key]??"":""))];
- const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);
- ws["!merges"]=["B2:D2","E2:M2","Q2:R2","B3:D3","E3:P3","Q3:R3","S3:AA3","AB3:AD3","AE3:AE3","AF3:AI3","R5:S5","T5:Z5","AC5:AE5"].map(XLSX.utils.decode_range);
- ws["!cols"]=EXCEL_LAYOUT.map(k=>({wch:k==="observacoesComercial"?32:k==="nomeMaterial"?25:19}));
- XLSX.utils.book_append_sheet(wb,ws,"Planilha1");
- const refRows=[["PJ","Ciclo","Aberto em","Aberto por",...REFACAO_KEYS]];
- const histRows=[["PJ","Data","Usuario","Acao","Alteracoes"]];
- for(const r of state.records){
-  (r.refacoes||[]).forEach((c,i)=>refRows.push([r.pj,i+1,c.abertoEm||"",c.abertoPor||"",...REFACAO_KEYS.map(k=>c[k]||"")]));
-  (r.historico||[]).forEach(h=>histRows.push([r.pj,h.data||"",h.usuario||"",h.acao||"",JSON.stringify(h.alteracoes||[])]));
+async function exportExcel(){
+ if(!window.ExcelJS){showToast("Biblioteca de exportação indisponível. Atualize a página e tente novamente.");return;}
+ try{
+ filterRecords();
+ const visible=state.filtered;
+ const headers=["Alerta","Status","PJ #","Fornecedor(es)","País","Material / Família","Cor","Cliente","Etapa atual","Dias na etapa","Dias em processo","Previsão / Prazo","Últ. atualização"];
+ const wb=new ExcelJS.Workbook();
+ wb.creator="Smart Group Analytics";wb.subject="Lista de Desenvolvimentos PJ";wb.created=new Date();
+ const ws=wb.addWorksheet("Lista de Desenvolvimentos",{views:[{state:"frozen",ySplit:4,showGridLines:false}]});
+ ws.properties.tabColor={argb:"FF1474C9"};
+ ws.columns=[{width:10},{width:16},{width:17},{width:25},{width:20},{width:28},{width:20},{width:18},{width:32},{width:15},{width:17},{width:18},{width:20}];
+ ws.mergeCells("A1:M1");ws.getCell("A1").value="SMART GROUP ANALYTICS  |  LISTA DE DESENVOLVIMENTOS PJ";
+ ws.mergeCells("A2:M2");ws.getCell("A2").value="COMEX PJ  •  Relatório da lista de desenvolvimentos";
+ ws.mergeCells("A3:M3");ws.getCell("A3").value=`${visible.length} registro(s) exportado(s)  •  ${new Date().toLocaleString("pt-BR")}`;
+ for(let column=1;column<=headers.length;column++){
+  ws.getCell(1,column).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF082650"}};
+  ws.getCell(2,column).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0D3470"}};
+  ws.getCell(3,column).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF17477F"}};
  }
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(refRows),"Refacoes");
- XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(histRows),"Historico");
- XLSX.writeFile(wb,`COMEX_PJ_${dateString(today()).replaceAll('-','')}.xlsx`);
+ ws.getRow(1).height=31;ws.getRow(2).height=23;ws.getRow(3).height=22;
+ ws.getCell("A1").font={name:"Aptos Display",size:17,bold:true,color:{argb:"FFFFFFFF"}};
+ ws.getCell("A2").font={name:"Aptos",size:11,bold:true,color:{argb:"FFEAF3FF"}};
+ ws.getCell("A3").font={name:"Aptos",size:10,color:{argb:"FFD0E3FA"}};
+ ["A1","A2","A3"].forEach(address=>{ws.getCell(address).alignment={vertical:"middle",horizontal:"left",indent:1}});
+ const header=ws.addRow(headers);header.height=28;
+ header.eachCell(cell=>{
+  cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF1265A8"}};
+  cell.font={name:"Aptos",size:10,bold:true,color:{argb:"FFFFFFFF"}};
+  cell.alignment={vertical:"middle",horizontal:"center",wrapText:true};
+  cell.border={bottom:{style:"medium",color:{argb:"FF4A9BE0"}}};
+ });
+ const statusStyles={late:{fill:"FFFDE4E4",font:"FFB42323"},risk:{fill:"FFFFF1D1",font:"FF946100"},ontime:{fill:"FFE3F4EA",font:"FF167447"},done:{fill:"FFE5EEFF",font:"FF1857A4"}};
+ visible.forEach((record,index)=>{
+  const deadline=deadlineStatus(record),stage=currentStage(record);
+  const row=ws.addRow(["●",deadline.label,record.pj||"—",currentSupplier(record),record.paisDestino||"—",record.nomeMaterial||"—",record.cor||"—",record.siglaCliente||"—",`${stage.sector} · ${stage.label}`,stageDays(record),totalDays(record),deadline.due?formatDate(deadline.due):"—",updatedLabel(record)]);
+  row.height=27;
+  row.eachCell((cell,column)=>{
+   cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:index%2?"FFF2F7FC":"FFFFFFFF"}};
+   cell.font={name:"Aptos",size:10,color:{argb:"FF18324F"},bold:column===3||column===9};
+   cell.alignment={vertical:"middle",horizontal:[1,10,11].includes(column)?"center":"left",wrapText:true};
+   cell.border={bottom:{style:"thin",color:{argb:"FFD9E5F0"}}};
+  });
+  const style=statusStyles[deadline.css]||statusStyles.ontime;
+  row.getCell(1).font={name:"Arial",size:15,bold:true,color:{argb:style.font}};
+  row.getCell(1).alignment={vertical:"middle",horizontal:"center"};
+  row.getCell(2).fill={type:"pattern",pattern:"solid",fgColor:{argb:style.fill}};
+  row.getCell(2).font={name:"Aptos",size:10,bold:true,color:{argb:style.font}};
+ });
+ ws.autoFilter={from:{row:4,column:1},to:{row:Math.max(4,4+visible.length),column:headers.length}};
+ ws.pageSetup={paperSize:ws.PaperSize?.A4||9,orientation:"landscape",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.25,right:.25,top:.45,bottom:.45,header:.2,footer:.2}};
+ ws.headerFooter.oddFooter="&LSmart Group Analytics&R&P de &N";
+ const buffer=await wb.xlsx.writeBuffer();
+ const blob=new Blob([buffer],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+ const url=URL.createObjectURL(blob),link=document.createElement("a");
+ link.href=url;link.download=`LISTA_DESENVOLVIMENTOS_PJ_${dateString(today()).replaceAll("-","")}.xlsx`;
+ document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }catch(error){console.error("Falha ao exportar a Lista de Desenvolvimentos:",error);showToast(`Erro ao exportar a lista: ${error.message||error}`)}
 }
 
 function setDashboardView(view){
@@ -966,7 +1001,7 @@ $("#newButton").addEventListener("click",()=>openModal());$("#closeModal").addEv
    supplier?.focus({preventScroll:true});
   } else closeModal();
  }catch(err){console.error(err);showToast(`Erro ao salvar: ${err.message||err}`)}
-});$("#closeDetail").addEventListener("click",closeDetail);$("#editButton").addEventListener("click",()=>state.selected&&openModal(state.selected));$("#deleteButton").addEventListener("click",async()=>{if(!state.selected)return;if(!confirm(`Excluir o desenvolvimento ${state.selected.pj||"selecionado"}?`))return;try{await removeRecord(state.selected.id);closeDetail()}catch(err){showToast(`Erro ao excluir: ${err.message||err}`)}});$("#importButton").addEventListener("click",()=>$("#fileInput").click());$("#fileInput").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{await importExcel(f)}catch(err){console.error(err);showToast(err.message||"Falha ao importar Excel.")}finally{e.target.value=""}});$("#exportButton").addEventListener("click",exportExcel);["#searchInput","#stageFilter","#deadlineFilter","#countryFilter"].forEach(sel=>$(sel).addEventListener(sel==="#searchInput"?"input":"change",()=>{filterRecords();renderTable()}));
+});$("#closeDetail").addEventListener("click",closeDetail);$("#editButton").addEventListener("click",()=>state.selected&&openModal(state.selected));$("#deleteButton").addEventListener("click",async()=>{if(!state.selected)return;if(!confirm(`Excluir o desenvolvimento ${state.selected.pj||"selecionado"}?`))return;try{await removeRecord(state.selected.id);closeDetail()}catch(err){showToast(`Erro ao excluir: ${err.message||err}`)}});$("#exportButton").addEventListener("click",exportExcel);["#searchInput","#stageFilter","#deadlineFilter","#countryFilter"].forEach(sel=>$(sel).addEventListener(sel==="#searchInput"?"input":"change",()=>{filterRecords();renderTable()}));
 
 try {
  renderForm();
