@@ -233,6 +233,7 @@ td{font-size:9.5px;padding:7px}
 .chart-section-title p{margin:0;font-size:10px;color:#bdd4ee}
 .chart-section .chart-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
 .chart-section .chart-panel{min-width:0}
+.chart-section .chart-grid>.panel:first-child{grid-column:auto}
 .pj-handoff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
 .supplier-picker{display:flex;flex-direction:column;gap:7px}
 .supplier-chip-list{display:flex;flex-wrap:wrap;gap:6px;min-height:25px;align-items:center}
@@ -250,6 +251,18 @@ td{font-size:9.5px;padding:7px}
 .timeline-block .timeline-step{min-width:96px}
 @media(max-width:1400px){.chart-section .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.chart-section .chart-grid{grid-template-columns:1fr}.pj-handoff-grid{grid-template-columns:1fr}}
+
+.dashboard-view-selector{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.dashboard-view-card{display:flex;align-items:center;gap:11px;min-width:0;width:100%;padding:12px 14px;border:1px solid #315f99;border-radius:9px;background:linear-gradient(145deg,#103a79,#0b3068);color:#fff;text-align:left;cursor:pointer;transition:border-color .16s,box-shadow .16s,transform .16s}
+.dashboard-view-card:hover{border-color:#5ba9f5;transform:translateY(-1px)}
+.dashboard-view-card.active{border-color:#63b5ff;box-shadow:0 0 0 2px rgba(74,166,255,.18),0 5px 16px rgba(0,0,0,.16)}
+.dashboard-view-icon{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:9px;background:#1474c9;color:#fff;font-size:15px}
+.dashboard-view-icon.list{background:#148b69}
+.dashboard-view-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.dashboard-view-copy strong{font-size:12px;color:#fff}
+.dashboard-view-copy small{font-size:9px;color:#c2d8f4}
+.dashboard-view-arrow{margin-left:auto;color:#9bbde5;font-size:11px}
+@media(max-width:650px){.dashboard-view-selector{grid-template-columns:1fr}}
 
 .ficha-pj-section .form-section-head h3{letter-spacing:.02em}
 .pj-ficha-layout{display:flex;flex-direction:column;gap:14px}

@@ -940,6 +940,19 @@ function exportExcel(){
  XLSX.writeFile(wb,`COMEX_PJ_${dateString(today()).replaceAll('-','')}.xlsx`);
 }
 
+function setDashboardView(view){
+ const showCharts=view==="charts";
+ $("#chartsView").classList.toggle("hidden",!showCharts);
+ $("#listPanel").classList.toggle("hidden",showCharts);
+ $("#viewChartsButton").classList.toggle("active",showCharts);
+ $("#viewChartsButton").setAttribute("aria-pressed",String(showCharts));
+ $("#viewListButton").classList.toggle("active",!showCharts);
+ $("#viewListButton").setAttribute("aria-pressed",String(!showCharts));
+ if(showCharts)closeDetail();
+}
+
+$("#viewChartsButton").addEventListener("click",()=>setDashboardView("charts"));
+$("#viewListButton").addEventListener("click",()=>setDashboardView("list"));
 
 $("#newButton").addEventListener("click",()=>openModal());$("#closeModal").addEventListener("click",closeModal);$("#cancelButton").addEventListener("click",closeModal);$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});$("#pjForm").addEventListener("submit",async e=>{
  e.preventDefault();try{
