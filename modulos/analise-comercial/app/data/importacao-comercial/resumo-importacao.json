@@ -1,5 +1,5 @@
 {
-  "importadoEm": "2026-12-04T08:11:32.227Z",
+  "importadoEm": "2026-12-04T08:26:26.856Z",
   "pastaEntrada": "/home/runner/work/Dashboard-Smart-Group-Analytics/Dashboard-Smart-Group-Analytics/_automacao/entrada-relatorios",
   "modo": "ATUALIZACAO_PARCIAL_PROTEGIDA",
   "status": "OK",
@@ -11,7 +11,7 @@
       "linhasOriginais": 1200,
       "linhasValidas": 1199,
       "produtosDistintos": 922,
-      "quantidade": 482138.0499999998
+      "quantidade": 472894.1499999998
     },
     "COMPRAS": {
       "arquivo": "COMPRAS.xlsx",
@@ -74,10 +74,10 @@
       "arquivo": "OPBR.xlsx",
       "aba": "Planilha",
       "linhaCabecalho": 1,
-      "linhasOriginais": 49,
-      "linhasValidas": 49,
-      "produtosDistintos": 43,
-      "quantidade": 19109.3
+      "linhasOriginais": 40,
+      "linhasValidas": 40,
+      "produtosDistintos": 34,
+      "quantidade": 16297.4
     },
     "VENDASBR": {
       "arquivo": "VENDASBR.xlsx",
