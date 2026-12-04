@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-04T19:42:00.083Z",
+  "updatedAt": "2026-12-04T19:51:16.141Z",
   "fontes": {
     "financeiro": {
       "status": "OK",
-      "ultimoSucessoEm": "2026-12-04T19:41:28.232Z",
-      "atualizadoEm": "2026-12-04T19:41:28.232Z",
+      "ultimoSucessoEm": "2026-12-04T19:50:47.492Z",
+      "atualizadoEm": "2026-12-04T19:50:47.492Z",
       "mensagem": "Atualização automática concluída."
     },
     "fretes": {
