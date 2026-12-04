@@ -226,6 +226,30 @@ td{font-size:9.5px;padding:7px}
 .form-section[data-owner="ENGENHARIA"] .form-section-head{background:linear-gradient(90deg,#4d316b,#7b4fb3)}
 .form-section[data-owner="COMERCIAL"] .form-section-head{background:linear-gradient(90deg,#6a2d3b,#b04962)}
 
+/* Ajustes do módulo de Desenvolvimentos PJ — dezembro/2026 */
+.charts-section{padding:13px;margin-bottom:12px}
+.charts-title{margin:0 0 10px;padding:0 2px}
+.charts-title h2{font-size:14px}
+.charts-section .chart-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:0}
+.charts-section .chart-panel{min-width:0}
+.pj-handoff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.supplier-picker{display:flex;flex-direction:column;gap:7px}
+.supplier-chip-list{display:flex;flex-wrap:wrap;gap:6px;min-height:25px;align-items:center}
+.supplier-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid #5f84b3;border-radius:999px;background:#0a2a57;color:#fff;font-size:10px;font-weight:800}
+.supplier-chip-remove{border:0;background:transparent;color:#d6e8ff;cursor:pointer;padding:0 1px}
+.supplier-empty{color:#91a9c7;font-size:9px}
+.supplier-picker-controls{display:flex;gap:6px;align-items:center}
+.supplier-picker-controls select{flex:1;min-width:0;border:1px solid #5b80ad;border-radius:6px;background:#0b2b59;color:#fff;padding:8px 9px;font:inherit;font-size:10px}
+.supplier-picker-controls button{min-height:34px;border:1px solid #4c78ac;border-radius:6px;background:#143d70;color:#fff;padding:0 9px;cursor:pointer;font-size:10px;font-weight:800;white-space:nowrap}
+.supplier-picker-controls button:hover{background:#1d568e}
+.timeline-stack{display:flex;flex-direction:column;gap:10px}
+.timeline-block{min-width:0;border:1px solid #355f93;border-radius:8px;background:rgba(4,21,48,.28);padding:9px 10px 2px}
+.timeline-block .timeline-cycle-heading{margin:0 0 3px;color:#ffdaa0;font-size:10px}
+.timeline-block .timeline{padding:9px 2px 14px}
+.timeline-block .timeline-step{min-width:96px}
+@media(max-width:1400px){.charts-section .chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.charts-section .chart-grid{grid-template-columns:1fr}.pj-handoff-grid{grid-template-columns:1fr}}
+
 .ficha-pj-section .form-section-head h3{letter-spacing:.02em}
 .pj-ficha-layout{display:flex;flex-direction:column;gap:14px}
 .pj-number-row .field{max-width:240px}

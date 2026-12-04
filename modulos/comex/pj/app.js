@@ -9,6 +9,8 @@ await protegerModulo("comexPJ");
 
 const COLLECTION = "comex_pj_desenvolvimentos";
 const LOCAL_KEY = "smart_comex_pj_local_v1";
+const SUPPLIER_STORAGE_KEY = "smart_comex_pj_fornecedores_v1";
+const DEFAULT_SUPPLIERS = ["SINORICH", "SIMPLE", "BRIGHT", "LARGE", "WONDERFUL"];
 const DAY = 86400000;
 
 const FIELD_DEFS = [
@@ -18,7 +20,7 @@ const FIELD_DEFS = [
   {key:"vencimentoComercial", excel:"VENCIMENTO", label:"VENCIMENTO COMERCIAL", owner:"COMERCIAL", type:"date"},
   {key:"pj", excel:"PJ #", label:"PJ #", owner:"ENGENHARIA", type:"text", required:true},
   {key:"paisDestino", excel:"PAÍS DESTINO", label:"LOCAL", owner:"ENGENHARIA", type:"text"},
-  {key:"dataCotacao", excel:"DATA COTAÇÃO", label:"DATA COTAÇÃO", owner:"ENGENHARIA", type:"date"},
+  {key:"dataCotacao", excel:"DATA COTAÇÃO", label:"DATA COTAÇÃO", owner:"COMEX", type:"date"},
   {key:"mesSolicitado", excel:"MÊS SOLICITADO", label:"MÊS SOLICITADO", owner:"ENGENHARIA", type:"text"},
   {key:"nomeMaterial", excel:"NOME DO MATERAIL DO PJ", label:"NAME / NOME", owner:"ENGENHARIA", type:"text", required:true},
   {key:"caracteristicaMaterial", excel:"CARACTERÍSTICAMATERIAL", label:"CARACTERÍSTICA / MATERIAL", owner:"ENGENHARIA", type:"text"},
@@ -34,11 +36,11 @@ const FIELD_DEFS = [
   {key:"observacoesFicha", excel:"OBSERVATIONS / OBSERVAÇÕES FICHA PJ", label:"OBSERVATIONS / OBSERVAÇÕES", owner:"COMERCIAL", type:"textarea"},
   {key:"encaminhamentoComex", excel:"ENCAMINHAMENTO COMEX", label:"ENCAMINHAMENTO COMEX", owner:"ENGENHARIA", type:"date"},
   {key:"vencimentoEngenharia", excel:"VENCIMENTO", label:"VENCIMENTO ENGENHARIA", owner:"ENGENHARIA", type:"date"},
-  {key:"aguardarEnvio", excel:"AGUARDAR ENVIO", label:"AGUARDAR ENVIO", owner:"CONTROLE", type:"select", options:["","SIM","NÃO"]},
+  {key:"aguardarEnvio", excel:"AGUARDAR ENVIO", label:"AGUARDAR ENVIO", owner:"COMERCIAL", type:"select", options:["","SIM","NÃO"]},
   {key:"fedexAwbIda", excel:"FEDEX AWB", label:"FEDEX AWB", owner:"COMEX", type:"text"},
   {key:"dataEnvioDestino", excel:"DATA DE ENVIO PARA DESTINO", label:"DATA DE ENVIO PARA DESTINO", owner:"COMEX", type:"date"},
   {key:"dataRecebimentoDestino", excel:"DATA DE RECEBIMENTO NO DESTINO", label:"DATA DE RECEBIMENTO NO DESTINO", owner:"CHINA", type:"date"},
-  {key:"fornecedor", excel:"FORNECEDOR", label:"FORNECEDOR", owner:"CHINA", type:"text"},
+  {key:"fornecedor", excel:"FORNECEDOR", label:"FORNECEDOR(ES)", owner:"CHINA", type:"supplier"},
   {key:"somenteCotar", excel:"SOMENTE PARA COTAR", label:"SOMENTE PARA COTAR", owner:"CHINA", type:"select", options:["","SIM","NÃO"]},
   {key:"desenvolver", excel:"DESENVOLVER", label:"DESENVOLVER", owner:"CHINA", type:"select", options:["","SIM","NÃO"]},
   {key:"dataInicio", excel:"DATA INICIO", label:"DATA INICIO", owner:"CHINA", type:"date"},
@@ -58,9 +60,9 @@ const FIELD_DEFS = [
 
 const SECTIONS = [
   {id:"geral", title:"Controle geral", owner:"GERAL", note:"Cálculo automático", keys:["diasProcesso"]},
-  {id:"fichaPJ", title:"1. Ficha PJ · Comercial + Engenharia", owner:"FICHA", note:"Cadastro inicial unificado conforme a ficha do PJ", keys:["pj","siglaCliente","dataRecebimentoMaterial","nomeMaterial","espessura","largura","gramatura","paisDestino","cor","brilho","gravacao","tamboreado","toque","observacoesFicha","encaminhamentoEngenharia","vencimentoComercial","dataCotacao","mesSolicitado","caracteristicaMaterial","encaminhamentoComex","vencimentoEngenharia"]},
-  {id:"controle", title:"2. Controle de envio", owner:"CONTROLE", note:"Campo da planilha entre Engenharia e COMEX", keys:["aguardarEnvio"]},
-  {id:"comex1", title:"3. COMEX", owner:"COMEX", note:"Prazo até 10 dias", keys:["fedexAwbIda","dataEnvioDestino"]},
+  {id:"fichaPJ", title:"1. Ficha PJ · Comercial + Engenharia", owner:"FICHA", note:"Cadastro inicial unificado conforme a ficha do PJ", keys:["pj","siglaCliente","dataRecebimentoMaterial","nomeMaterial","espessura","largura","gramatura","paisDestino","cor","brilho","gravacao","tamboreado","toque","observacoesFicha","encaminhamentoEngenharia","vencimentoComercial","mesSolicitado","caracteristicaMaterial","encaminhamentoComex","vencimentoEngenharia"]},
+  {id:"controle", title:"2. Comercial · liberação de envio", owner:"COMERCIAL", note:"Confirmação comercial antes do encaminhamento ao COMEX", keys:["aguardarEnvio"]},
+  {id:"comex1", title:"3. COMEX", owner:"COMEX", note:"Data da cotação e prazo de envio", keys:["dataCotacao","fedexAwbIda","dataEnvioDestino"]},
   {id:"china", title:"4. China / Fornecedor", owner:"CHINA", note:"Trânsito estimado 10 dias · desenvolvimento estimado 15 dias", keys:["dataRecebimentoDestino","fornecedor","somenteCotar","desenvolver","dataInicio","dataFim","fedexAwbVolta","dataEnvioBrasil","statusDestino"]},
   {id:"comex2", title:"5. COMEX", owner:"COMEX", note:"Retorno ao Brasil estimado em 10 dias", keys:["dataPrecoOrigem","dataRecebimentoBrasil","dataEncaminhamentoEngenhariaFinal"]},
   {id:"engenharia2", title:"6. Engenharia", owner:"ENGENHARIA", note:"Entrega do material ao Comercial", keys:["dataEntregueComercial"]},
@@ -68,8 +70,8 @@ const SECTIONS = [
 ];
 
 const TIMELINE = [
-  {id:"commercial", label:"Comercial", complete:r=>!!r.encaminhamentoEngenharia, start:r=>r.dataRecebimentoMaterial, due:r=>r.vencimentoComercial || addDaysString(r.dataRecebimentoMaterial,1)},
-  {id:"engineering", label:"Engenharia", complete:r=>!!r.encaminhamentoComex, start:r=>r.encaminhamentoEngenharia, due:r=>r.vencimentoEngenharia || addDaysString(r.encaminhamentoEngenharia,2)},
+  {id:"commercial", label:"Comercial", complete:r=>!!r.encaminhamentoEngenharia, start:r=>r.dataRecebimentoMaterial, due:r=>r.vencimentoComercial || addBusinessDaysString(r.dataRecebimentoMaterial,1)},
+  {id:"engineering", label:"Engenharia", complete:r=>!!r.encaminhamentoComex, start:r=>r.encaminhamentoEngenharia, due:r=>r.vencimentoEngenharia || addBusinessDaysString(r.encaminhamentoEngenharia,2)},
   {id:"comex-out", label:"COMEX", complete:r=>!!r.dataEnvioDestino, start:r=>r.encaminhamentoComex, due:r=>addDaysString(r.encaminhamentoComex,10)},
   {id:"china-arrival", label:"China · Recebimento", complete:r=>!!r.dataRecebimentoDestino, start:r=>r.dataEnvioDestino, due:r=>addDaysString(r.dataEnvioDestino,10)},
   {id:"china-development", label:"China · Desenvolvimento", complete:r=>!!r.dataFim || !!r.dataEnvioBrasil, start:r=>r.dataInicio || r.dataRecebimentoDestino, due:r=>addDaysString(r.dataInicio || r.dataRecebimentoDestino,15)},
@@ -82,12 +84,30 @@ const TIMELINE = [
 const $ = s => document.querySelector(s);
 const state = {records:[], filtered:[], selected:null, mode:"connecting", unsubscribe:null, editBaseline:null};
 
+function splitSupplierNames(value){const values=Array.isArray(value)?value:[value];return [...new Set(values.flatMap(item=>String(item||"").split(/[;\r\n]+/).map(name=>name.trim()).filter(Boolean)))]}
+function getSavedSuppliers(){try{const data=JSON.parse(localStorage.getItem(SUPPLIER_STORAGE_KEY)||"[]");return Array.isArray(data)?data.map(name=>String(name).trim()).filter(Boolean):[]}catch{return []}}
+function getSupplierOptions(){
+ const fromRecords=state.records.flatMap(record=>[...splitSupplierNames(record.fornecedor),...(record.refacoes||[]).flatMap(cycle=>splitSupplierNames(cycle.fornecedor))]);
+ const all=[...DEFAULT_SUPPLIERS,...getSavedSuppliers(),...fromRecords],seen=new Set();
+ return all.filter(name=>{const key=normalize(name);if(!key||seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>{
+  const ai=DEFAULT_SUPPLIERS.findIndex(name=>normalize(name)===normalize(a)),bi=DEFAULT_SUPPLIERS.findIndex(name=>normalize(name)===normalize(b));
+  if(ai>=0||bi>=0)return ai<0?1:bi<0?-1:ai-bi;
+  return a.localeCompare(b,"pt-BR");
+ });
+}
+function rememberSupplier(name){
+ const value=String(name||"").trim();if(!value)return;
+ const saved=getSavedSuppliers();if(saved.some(item=>normalize(item)===normalize(value)))return;
+ try{localStorage.setItem(SUPPLIER_STORAGE_KEY,JSON.stringify([...saved,value]))}catch(error){console.warn("Não foi possível salvar a lista local de fornecedores.",error)}
+}
+
 function normalize(v){return String(v??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toLowerCase()}
 function escapeHtml(v){return String(v??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]))}
 function dateObj(s){if(!s)return null;const d=new Date(`${String(s).slice(0,10)}T12:00:00`);return isNaN(d)?null:d}
 function today(){const d=new Date();d.setHours(12,0,0,0);return d}
 function dateString(d){if(!d)return "";const x=new Date(d);if(isNaN(x))return "";return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`}
 function addDaysString(s,n){const d=dateObj(s);if(!d)return "";d.setDate(d.getDate()+n);return dateString(d)}
+function addBusinessDaysString(s,n){const d=dateObj(s);if(!d)return "";let remaining=Math.max(0,Number(n)||0);while(remaining>0){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)remaining--}return dateString(d)}
 function diffDays(a,b){const x=dateObj(a),y=dateObj(b);if(!x||!y)return 0;return Math.max(0,Math.floor((y-x)/DAY))}
 function formatDate(s){const d=dateObj(s);return d?d.toLocaleDateString("pt-BR"):"—"}
 function valueText(v){return v===null||v===undefined||v===""?"—":String(v)}
@@ -285,12 +305,12 @@ async function removeRecord(id){if(state.mode==="online")await deleteDoc(doc(db,
 
 function cycleFormHtml(cycle,i,activeIndex){
  const locked=i<activeIndex;
- return `<section class="refacao-block ${locked?"refacao-bloqueada":"refacao-ativa"}" data-refacao="${i}" data-refacao-ativa="${locked?"0":"1"}"><div class="refacao-title"><strong>↻ REFAÇÃO ${i+1} — CHINA / FORNECEDOR</strong><span>${locked?"HISTÓRICO PRESERVADO · SOMENTE CONSULTA":"CICLO ATIVO · COMECE PELO FORNECEDOR"} · Aberta em ${escapeHtml(formatDate(cycle.abertoEm))}</span></div>`+
+  return `<section class="refacao-block ${locked?"refacao-bloqueada":"refacao-ativa"}" data-refacao="${i}" data-refacao-ativa="${locked?"0":"1"}"><div class="refacao-title"><strong>↻ REFAÇÃO ${i+1} — CHINA / FORNECEDOR</strong><span>${locked?"HISTÓRICO PRESERVADO · SOMENTE CONSULTA":"CICLO ATIVO · COMECE PELO FORNECEDOR"} · Aberta em ${escapeHtml(formatDate(cycle.abertoEm))}</span></div>`+
  REFACAO_SECTIONS.map((section,j)=>`<section class="form-section" data-owner="${escapeHtml(section.owner||"")}"><div class="form-section-head"><h3>${j+8}. ${escapeHtml(section.title.replace(/^\d+\. /,""))} · Refação ${i+1}</h3><span>${escapeHtml(section.note)}</span></div><div class="fields">${section.keys.map(key=>fieldHtml(FIELD_DEFS.find(f=>f.key===key),`refacao_${i}__`,locked)).join("")}</div></section>`).join("")+`</section>`;
 }
 function fichaSectionHtml(locked=false){
  const byKey=Object.fromEntries(FIELD_DEFS.map(f=>[f.key,f]));
- return `<section class="form-section ficha-pj-section ${locked?"secao-historica":""}" data-owner="FICHA"><div class="form-section-head ficha-pj-heading"><h3>1. Ficha PJ · Comercial + Engenharia</h3><span>${locked?"Histórico original · somente consulta":"Cadastro e importação desta ficha"}</span></div><div class="ficha-pj-tools" role="group" aria-label="Importar ou exportar somente a Ficha PJ"><button id="fichaExportButton" type="button" class="ficha-excel-button ficha-export" title="Exportar somente os campos desta ficha para Excel"><i class="fa-solid fa-file-arrow-down"></i> Exportar Ficha Excel</button><button id="fichaPdfButton" type="button" class="ficha-excel-button ficha-pdf" title="Baixar esta Ficha PJ como PDF no modelo Smart Group"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</button><button id="fichaImportButton" type="button" class="ficha-excel-button ficha-import ${locked?"ficha-import-protegido":""}" title="${locked?"Esta ficha original é somente leitura porque o PJ possui refações. A importação fica disponível em Novo Desenvolvimento.":"Preencher somente os campos desta ficha a partir de um Excel"}" aria-label="${locked?"Importar Excel indisponível no histórico original; abra Novo Desenvolvimento":"Importar Excel somente para Ficha PJ"}"><i class="fa-solid ${locked?"fa-lock":"fa-file-arrow-up"}"></i> Importar Excel${locked?" (histórico protegido)":""}</button><input id="fichaExcelInput" type="file" accept=".xlsx,.xls" hidden></div><div class="ficha-pj-hint">${locked?"O botão Importar Excel está visível, mas esta ficha original não pode ser modificada após uma refação. Use Novo Desenvolvimento para importar uma ficha nova.":"Importação apenas desta ficha · os demais setores não são modificados · clique em Salvar Desenvolvimento para confirmar"}</div><div class="pj-ficha-layout"><div class="pj-number-row">${fieldHtml(byKey.pj,"",locked)}<div class="pj-ficha-observation-top">${fieldHtml(byKey.observacoesFicha,"",locked)}</div></div><div class="pj-ficha-card"><div class="pj-ficha-column pj-ficha-left">${fieldHtml(byKey.siglaCliente,"",locked)}${fieldHtml(byKey.dataRecebimentoMaterial,"",locked)}${fieldHtml(byKey.nomeMaterial,"",locked)}${fieldHtml(byKey.espessura,"",locked)}${fieldHtml(byKey.largura,"",locked)}${fieldHtml(byKey.gramatura,"",locked)}</div><div class="pj-ficha-column pj-ficha-right">${fieldHtml(byKey.paisDestino,"",locked)}${fieldHtml(byKey.cor,"",locked)}${fieldHtml(byKey.brilho,"",locked)}${fieldHtml(byKey.gravacao,"",locked)}${fieldHtml(byKey.tamboreado,"",locked)}${fieldHtml(byKey.toque,"",locked)}</div></div><div class="pj-process-grid">${fieldHtml(byKey.encaminhamentoEngenharia,"",locked)}${fieldHtml(byKey.vencimentoComercial,"",locked)}${fieldHtml(byKey.dataCotacao,"",locked)}${fieldHtml(byKey.mesSolicitado,"",locked)}${fieldHtml(byKey.caracteristicaMaterial,"",locked)}${fieldHtml(byKey.encaminhamentoComex,"",locked)}${fieldHtml(byKey.vencimentoEngenharia,"",locked)}</div></div></section>`;
+  return `<section class="form-section ficha-pj-section ${locked?"secao-historica":""}" data-owner="FICHA"><div class="form-section-head ficha-pj-heading"><h3>1. Ficha PJ · Comercial + Engenharia</h3><span>${locked?"Histórico original · somente consulta":"Cadastro e importação desta ficha"}</span></div><div class="ficha-pj-tools" role="group" aria-label="Importar ou exportar somente a Ficha PJ"><button id="fichaExportButton" type="button" class="ficha-excel-button ficha-export" title="Exportar somente os campos desta ficha para Excel"><i class="fa-solid fa-file-arrow-down"></i> Exportar Ficha Excel</button><button id="fichaPdfButton" type="button" class="ficha-excel-button ficha-pdf" title="Baixar esta Ficha PJ como PDF no modelo Smart Group"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</button><button id="fichaImportButton" type="button" class="ficha-excel-button ficha-import ${locked?"ficha-import-protegido":""}" title="${locked?"Esta ficha original é somente leitura porque o PJ possui refações. A importação fica disponível em Novo Desenvolvimento.":"Preencher somente os campos desta ficha a partir de um Excel"}" aria-label="${locked?"Importar Excel indisponível no histórico original; abra Novo Desenvolvimento":"Importar Excel somente para Ficha PJ"}"><i class="fa-solid ${locked?"fa-lock":"fa-file-arrow-up"}"></i> Importar Excel${locked?" (histórico protegido)":""}</button><input id="fichaExcelInput" type="file" accept=".xlsx,.xls" hidden></div><div class="ficha-pj-hint">${locked?"O botão Importar Excel está visível, mas esta ficha original não pode ser modificada após uma refação. Use Novo Desenvolvimento para importar uma ficha nova.":"Importação da ficha · data de cotação direcionada ao COMEX quando encontrada · clique em Salvar Desenvolvimento para confirmar"}</div><div class="pj-ficha-layout"><div class="pj-number-row">${fieldHtml(byKey.pj,"",locked)}<div class="pj-ficha-observation-top">${fieldHtml(byKey.observacoesFicha,"",locked)}</div></div><div class="pj-ficha-card"><div class="pj-ficha-column pj-ficha-left">${fieldHtml(byKey.siglaCliente,"",locked)}${fieldHtml(byKey.dataRecebimentoMaterial,"",locked)}${fieldHtml(byKey.nomeMaterial,"",locked)}${fieldHtml(byKey.espessura,"",locked)}${fieldHtml(byKey.largura,"",locked)}${fieldHtml(byKey.gramatura,"",locked)}</div><div class="pj-ficha-column pj-ficha-right">${fieldHtml(byKey.paisDestino,"",locked)}${fieldHtml(byKey.cor,"",locked)}${fieldHtml(byKey.brilho,"",locked)}${fieldHtml(byKey.gravacao,"",locked)}${fieldHtml(byKey.tamboreado,"",locked)}${fieldHtml(byKey.toque,"",locked)}</div></div><div class="pj-process-grid">${fieldHtml(byKey.encaminhamentoEngenharia,"",locked)}${fieldHtml(byKey.vencimentoComercial,"",locked)}${fieldHtml(byKey.mesSolicitado,"",locked)}${fieldHtml(byKey.caracteristicaMaterial,"",locked)}</div><div class="pj-handoff-grid">${fieldHtml(byKey.vencimentoEngenharia,"",locked)}${fieldHtml(byKey.encaminhamentoComex,"",locked)}</div></div></section>`;
 }
 function renderForm(record=null){
  const byKey=Object.fromEntries(FIELD_DEFS.map(f=>[f.key,f]));
@@ -304,8 +324,8 @@ function renderForm(record=null){
  setupColorField(record?.cor||"", cycles.length>0);
  bindFichaExcelActions(cycles.length>0);
  const b=$("[name=dataRecebimentoMaterial]"),c=$("[name=encaminhamentoEngenharia]");
- b?.addEventListener("change",()=>{const d=$("[name=vencimentoComercial]");if(d&&!d.value)d.value=addDaysString(b.value,1);const m=$("[name=mesSolicitado]");if(m&&!m.value&&b.value)m.value=String(dateObj(b.value).getMonth()+1);updateLiveDays()});
- c?.addEventListener("change",()=>{const d=$("[name=vencimentoEngenharia]");if(d&&!d.value)d.value=addDaysString(c.value,2);updateLiveDays()});
+  b?.addEventListener("change",()=>{const d=$("[name=vencimentoComercial]");if(d&&!d.value)d.value=addBusinessDaysString(b.value,1);const m=$("[name=mesSolicitado]");if(m&&!m.value&&b.value)m.value=String(dateObj(b.value).getMonth()+1);updateLiveDays()});
+  c?.addEventListener("change",()=>{const d=$("[name=vencimentoEngenharia]");if(d&&!d.value)d.value=addBusinessDaysString(c.value,2);updateLiveDays()});
  updateCountryPreview();
 }
 function renderColorRow(value="", locked=false){
@@ -340,11 +360,36 @@ function fieldHtml(f,prefix="",locked=false){
  const name=prefix+f.key,req=f.required&&!prefix&&!locked?"required":"",ro=f.readonly?"readonly":"",disabled=locked?"disabled":"";
  let control;
  if(f.type==="select")control=`<select name="${name}" ${disabled}>${f.options.map(o=>`<option value="${escapeHtml(o)}">${escapeHtml(o||"Selecione")}</option>`).join("")}</select>`;
+  else if(f.type==="supplier")control=`<div class="supplier-picker" data-supplier-picker data-name="${escapeHtml(name)}" data-locked="${locked?"1":"0"}"><input class="supplier-value" name="${name}" type="hidden" ${disabled}><div class="supplier-chip-list"></div><div class="supplier-picker-controls"><select class="supplier-option-select" ${disabled}><option value="">Selecionar fornecedor…</option>${getSupplierOptions().map(option=>`<option value="${escapeHtml(option)}">${escapeHtml(option)}</option>`).join("")}</select>${locked?"":'<button type="button" class="supplier-add-selected" title="Adicionar fornecedor selecionado"><i class="fa-solid fa-plus"></i></button><button type="button" class="supplier-create" title="Cadastrar um novo fornecedor"><i class="fa-solid fa-user-plus"></i> Novo</button>'}</div></div>`;
  else if(f.type==="textarea")control=`<textarea name="${name}" rows="${f.key==="observacoesFicha"?"4":"3"}" ${disabled} placeholder="${f.key==="observacoesFicha"?"Registre aqui as observações técnicas e comerciais desta ficha PJ…":"Descreva os motivos técnicos e as observações…"}"></textarea>`;
  else control=`<input name="${name}" type="${f.type||"text"}" ${req} ${ro} ${disabled}>`;
  if(f.key==="paisDestino"&&!prefix)control=`<div class="country-field"><div class="country-quick-actions"><button type="button" class="country-quick-btn" data-value="CHINA">CHINA</button><button type="button" class="country-quick-btn" data-value="PARAGUAI">PARAGUAI</button></div><div class="country-entry">${control}<div id="countryPreview" class="country-preview">Bandeira automática</div></div></div>`;
  if(f.key==="cor"&&!prefix)control=`<div class="multi-color-field"><div class="multi-color-list" data-multi-color="root"></div>${locked?"":'<button type="button" class="add-color-btn"><i class="fa-solid fa-plus"></i> Adicionar outra cor</button>'}</div>`;
  return `<div class="field ${["nomeMaterial","caracteristicaMaterial","observacoesComercial"].includes(f.key)?"wide":""} ${["siglaCliente","dataRecebimentoMaterial","nomeMaterial","espessura","largura","gramatura","paisDestino","cor","brilho","gravacao","tamboreado","toque"].includes(f.key)&&!prefix?"ficha-cell":""} ${locked?"field-historico":""}"><label>${escapeHtml(f.label)}</label>${control}</div>`;
+}
+function setupSupplierPickers(){
+ document.querySelectorAll("[data-supplier-picker]").forEach(wrapper=>{
+  const input=wrapper.querySelector(".supplier-value"),select=wrapper.querySelector(".supplier-option-select"),chips=wrapper.querySelector(".supplier-chip-list");
+  const locked=wrapper.dataset.locked==="1";let selected=splitSupplierNames(input.value);
+  const paint=()=>{
+   const options=getSupplierOptions();
+   select.innerHTML='<option value="">Selecionar fornecedor…</option>'+options.map(name=>`<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
+   chips.innerHTML=selected.map((name,index)=>`<span class="supplier-chip">${escapeHtml(name)}${locked?"":`<button type="button" class="supplier-chip-remove" data-index="${index}" title="Remover ${escapeHtml(name)}"><i class="fa-solid fa-xmark"></i></button>`}</span>`).join("")||'<span class="supplier-empty">Nenhum fornecedor selecionado</span>';
+   input.value=selected.join("; ");
+   chips.querySelectorAll(".supplier-chip-remove").forEach(button=>button.addEventListener("click",()=>{selected.splice(Number(button.dataset.index),1);paint()}));
+  };
+  const addSelected=name=>{const value=String(name||"").trim();if(!value)return;if(!selected.some(item=>normalize(item)===normalize(value)))selected.push(value);input.value=selected.join("; ");paint();};
+  paint();
+  if(locked)return;
+  wrapper.querySelector(".supplier-add-selected")?.addEventListener("click",()=>{if(!select.value){showToast("Selecione um fornecedor para adicionar.");return}addSelected(select.value);select.value=""});
+  wrapper.querySelector(".supplier-create")?.addEventListener("click",()=>{
+   const value=prompt("Nome do novo fornecedor:");if(value===null)return;
+   const name=value.trim();if(!name){showToast("Informe o nome do fornecedor.");return}
+   rememberSupplier(name);
+   document.querySelectorAll(".supplier-option-select").forEach(other=>{if(![...other.options].some(option=>normalize(option.value)===normalize(name)))other.add(new Option(name,name))});
+   addSelected(name);showToast(`Fornecedor ${name} cadastrado e adicionado.`);
+  });
+ });
 }
 function updateLiveDays(){const start=$("[name=dataRecebimentoMaterial]")?.value;const el=$("[name=diasProcesso]");if(el)el.value=start?diffDays(start,dateString(today())):0}
 function openModal(record=null){
@@ -353,6 +398,7 @@ function openModal(record=null){
  $("#modalTitle").textContent=record?`Editar ${record.pj||"PJ"}`:"Novo Desenvolvimento";
  FIELD_DEFS.forEach(f=>{const el=$(`[name=${f.key}]`);if(el){const val=record?.[f.key]??"";if(f.type==="select"&&val&&![...el.options].some(o=>o.value===val))el.add(new Option(val,val));el.value=val}});
  (record?.refacoes||[]).forEach((cycle,i)=>REFACAO_KEYS.forEach(key=>{const el=$(`[name=refacao_${i}__${key}]`);if(el){const val=cycle?.[key]??"";if(el.tagName==="SELECT"&&val&&![...el.options].some(o=>o.value===val))el.add(new Option(val,val));el.value=val;}}));
+  setupSupplierPickers();
  setupCountryPicker((record?.refacoes||[]).length>0, record?.paisDestino||"");
  setupColorField(record?.cor||"", (record?.refacoes||[]).length>0);
  if(record)$("[name=diasProcesso]").value=totalDays(record);updateLiveDays();updateCountryPreview();$("#modal").classList.remove("hidden");
@@ -368,8 +414,9 @@ function formRecord(){
 }
 
 
-// Excel exclusivo da Ficha PJ: nenhum campo de COMEX, China, controle de envio ou refação é importado.
+// A Ficha limita a importação aos seus campos; DATA COTAÇÃO só é aceita em modelos antigos e salva no bloco COMEX.
 const FICHA_KEYS = SECTIONS.find(section=>section.id==="fichaPJ").keys;
+const FICHA_IMPORT_KEYS = [...FICHA_KEYS,"dataCotacao"]; // Mantém a leitura de fichas antigas com DATA COTAÇÃO.
 function fichaCurrentValue(key){
  if(key==="cor")return collectColorField();
  return document.querySelector(`[name="${key}"]`)?.value?.trim()||"";
@@ -387,16 +434,25 @@ const FICHA_VISUAL_CELLS_V2 = Object.freeze({
  encaminhamentoEngenharia:"B27",vencimentoComercial:"G27",dataCotacao:"B29",mesSolicitado:"G29",
  caracteristicaMaterial:"B31",encaminhamentoComex:"G31",vencimentoEngenharia:"B33"
 });
-// V3 reproduz as posições da Ficha PJ enviada: Observações antes das datas.
-const FICHA_VISUAL_CELLS = Object.freeze({
+// V3 preservada para importar fichas geradas antes da mudança de DATA COTAÇÃO.
+const FICHA_VISUAL_CELLS_V3 = Object.freeze({
  pj:"B7",
  siglaCliente:"B12",dataRecebimentoMaterial:"B14",nomeMaterial:"B16",espessura:"B18",largura:"B20",gramatura:"B22",
  paisDestino:"G12",cor:"G14",brilho:"G16",gravacao:"G18",tamboreado:"G20",toque:"G22",
  observacoesFicha:"B24",encaminhamentoEngenharia:"B29",vencimentoComercial:"G29",dataCotacao:"B31",mesSolicitado:"G31",
  caracteristicaMaterial:"B33",encaminhamentoComex:"G33",vencimentoEngenharia:"B35"
 });
-const FICHA_VISUAL_VERSION="SMART_FICHA_PJ_V3";
+// V4 mantém cotação no bloco COMEX e posiciona vencimento de Engenharia à esquerda.
+const FICHA_VISUAL_CELLS = Object.freeze({
+ pj:"B7",
+ siglaCliente:"B12",dataRecebimentoMaterial:"B14",nomeMaterial:"B16",espessura:"B18",largura:"B20",gramatura:"B22",
+ paisDestino:"G12",cor:"G14",brilho:"G16",gravacao:"G18",tamboreado:"G20",toque:"G22",
+ observacoesFicha:"B24",encaminhamentoEngenharia:"B29",vencimentoComercial:"G29",mesSolicitado:"B31",
+ caracteristicaMaterial:"G31",vencimentoEngenharia:"B33",encaminhamentoComex:"G33"
+});
+const FICHA_VISUAL_VERSION="SMART_FICHA_PJ_V4";
 const FICHA_VISUAL_LEGACY="SMART_FICHA_PJ_V2";
+const FICHA_VISUAL_V3="SMART_FICHA_PJ_V3";
 // Logomarca fornecida para a Ficha PJ. Incorporada para não depender de URL, cache ou CORS.
 // PNG com transparência, apropriado ao cabeçalho branco do Excel e do PDF.
 const FICHA_LOGO_DATA_URI = "data:image/png;base64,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";
@@ -460,7 +516,7 @@ async function exportFichaExcel(){
   ws.getRow(26).height=24;
   textCell("B26:J26","02  •  DATAS E ENCAMINHAMENTOS",{color:ink,bold:true,size:10,bg:white,indent:1});
   ws.getRow(27).height=8;
-  const steps=[[28,"encaminhamentoEngenharia","vencimentoComercial"],[30,"dataCotacao","mesSolicitado"],[32,"caracteristicaMaterial","encaminhamentoComex"],[34,"vencimentoEngenharia",null]];
+  const steps=[[28,"encaminhamentoEngenharia","vencimentoComercial"],[30,"mesSolicitado","caracteristicaMaterial"],[32,"vencimentoEngenharia","encaminhamentoComex"]];
   steps.forEach(([r,left,right])=>{setField(r,left,true);if(right)setField(r,right,false)});
   ws.getRow(36).height=12;ws.getRow(37).height=18;
   textCell("B37:J37","SMART GROUP ANALYTICS  •  FICHA PJ  •  Uma ficha por desenvolvimento",{color:muted,size:8,center:true});
@@ -569,13 +625,12 @@ async function exportFichaPdf(){
   firstLines.forEach((line,i)=>write(c,line,L+3,177+i*3.4,2.9));
   if(overflow.length)write(c,'As observações continuam na página seguinte.',L+3,203.4,2.5);
   separator(c,'02  •  DATAS E ENCAMINHAMENTOS',211.2);
-  const steps=[
-   ['encaminhamentoEngenharia','ENCAMINHAMENTO PARA ENGENHARIA','vencimentoComercial','VENCIMENTO COMERCIAL'],
-   ['dataCotacao','DATA COTAÇÃO','mesSolicitado','MÊS SOLICITADO'],
-   ['caracteristicaMaterial','CARACTERÍSTICA / MATERIAL','encaminhamentoComex','ENCAMINHAMENTO COMEX'],
-   ['vencimentoEngenharia','VENCIMENTO ENGENHARIA',null,null]
-  ];
-  steps.forEach(([lk,ll,rk,rl],i)=>{const y=222+i*13.6;field(c,lk,ll,L,y);if(rk)field(c,rk,rl,R,y);});
+   const steps=[
+    ['encaminhamentoEngenharia','ENCAMINHAMENTO PARA ENGENHARIA','vencimentoComercial','VENCIMENTO COMERCIAL'],
+    ['mesSolicitado','MÊS SOLICITADO','caracteristicaMaterial','CARACTERÍSTICA / MATERIAL'],
+    ['vencimentoEngenharia','VENCIMENTO ENGENHARIA','encaminhamentoComex','ENCAMINHAMENTO COMEX']
+   ];
+   steps.forEach(([lk,ll,rk,rl],i)=>{const y=222+i*18;field(c,lk,ll,L,y);if(rk)field(c,rk,rl,R,y);});
   rect(c,L,284,W,.25,colors.line);
   write(c,'SMART GROUP ANALYTICS  •  FICHA PJ',L,289,2.65);
   write(c,'Documento gerado no COMEX PJ',R,289,2.65);
@@ -652,7 +707,7 @@ function parseFichaExcelRows(matrix){
  const visualShape=normalize(matrix?.[1]?.[1]||"").includes("ficha de desenvolvimento") &&
   normalize(matrix?.[8]?.[1]||"").includes("identificacao");
  if(mark===FICHA_VISUAL_VERSION || mark===FICHA_VISUAL_LEGACY || visualShape){
-  const positions=(mark===FICHA_VISUAL_LEGACY)?FICHA_VISUAL_CELLS_V2:FICHA_VISUAL_CELLS;
+  const positions=mark===FICHA_VISUAL_LEGACY?FICHA_VISUAL_CELLS_V2:mark===FICHA_VISUAL_V3||!mark?FICHA_VISUAL_CELLS_V3:FICHA_VISUAL_CELLS;
   const found={};
   for(const [key,cell] of Object.entries(positions)){
    const matched=cell.match(/^([A-Z]+)(\d+)$/);
@@ -689,7 +744,7 @@ async function importFichaExcel(file){
  if(!sheet)throw new Error("Nenhuma planilha encontrada.");
  const matrix=XLSX.utils.sheet_to_json(sheet,{header:1,raw:true,defval:""});
  const raw=parseFichaExcelRows(matrix);
- const parsed=Object.fromEntries(Object.entries(raw).filter(([key])=>FICHA_KEYS.includes(key)).map(([key,value])=>{
+ const parsed=Object.fromEntries(Object.entries(raw).filter(([key])=>FICHA_IMPORT_KEYS.includes(key)).map(([key,value])=>{
   const f=FIELD_DEFS.find(item=>item.key===key);
   return [key,fichaExcelValue(f,value)];
  }));
@@ -708,8 +763,8 @@ async function importFichaExcel(file){
  // Calcula vencimentos apenas quando estão em branco. Não interfere em outras etapas.
  const received=fichaCurrentValue("dataRecebimentoMaterial"),sent=fichaCurrentValue("encaminhamentoEngenharia");
  const dueC=$("[name=vencimentoComercial]"),dueE=$("[name=vencimentoEngenharia]"),month=$("[name=mesSolicitado]");
- if(received&&dueC&&!dueC.value)dueC.value=addDaysString(received,1);
- if(sent&&dueE&&!dueE.value)dueE.value=addDaysString(sent,2);
+  if(received&&dueC&&!dueC.value)dueC.value=addBusinessDaysString(received,1);
+  if(sent&&dueE&&!dueE.value)dueE.value=addBusinessDaysString(sent,2);
  if(received&&month&&!month.value)month.value=String(dateObj(received).getMonth()+1);
  updateLiveDays();updateCountryPreview();
  showToast(`Ficha PJ preenchida: ${changes.length} campo(s). Confira e clique em Salvar Desenvolvimento.`);
@@ -748,7 +803,7 @@ function renderDonut(donutSel,totalSel,legendSel,groups,countFn,total){let acc=0
 function renderStageDonut(items,total){const palette=["#0b76f0","#14a865","#eaa21a","#7257d9","#1d9db6","#e43d3d","#5a7da8","#42a5f5","#8bc34a"];let acc=0;const stops=[];items.forEach(([,n],i)=>{const pct=total?n/total*100:0;stops.push(`${palette[i%palette.length]} ${acc}% ${acc+pct}%`);acc+=pct});if(acc<100)stops.push(`#d8e2ee ${acc}% 100%`);$("#stageDonut").style.background=`conic-gradient(${stops.join(",")})`;$("#stageDonutTotal").textContent=total;$("#stageLegend").innerHTML=items.slice(0,7).map(([name,n],i)=>`<div class="legend-row"><span class="legend-dot" style="background:${palette[i%palette.length]}"></span><span>${escapeHtml(name)}</span><strong>${n}</strong></div>`).join("")}
 function countBy(rows,fn){const m=new Map();rows.forEach(r=>{const k=fn(r);m.set(k,(m.get(k)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1])}
 function renderBars(sel,items,limit,type="default"){const el=$(sel);const top=items.slice(0,limit);const max=Math.max(1,...top.map(x=>x[1]));el.innerHTML=top.length?top.map(([name,n])=>{const labelHtml=type==="country"?countryVisualHtml(name):escapeHtml(name);return `<div class="bar-row"><span class="bar-label" title="${escapeHtml(name)}">${labelHtml}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(5,n/max*100)}%"></div></div><strong>${n}</strong></div>`}).join(""):'<div class="empty-state show" style="padding:30px 10px"><p>Sem dados</p></div>'}
-function renderTable(){filterRecords();const body=$("#rows");$("#resultCount").textContent=`${state.filtered.length} registro(s)`;$("#emptyState").classList.toggle("show",state.filtered.length===0);body.innerHTML=state.filtered.map(r=>{const d=deadlineStatus(r),c=currentStage(r);return `<tr data-id="${escapeHtml(r.id)}"><td><span class="alert-icon ${d.css}"><i class="fa-solid ${d.css==='late'?'fa-exclamation':d.css==='risk'?'fa-clock':d.css==='done'?'fa-flag-checkered':'fa-check'}"></i></span></td><td><strong>${escapeHtml(r.pj||"—")}</strong></td><td>${escapeHtml(currentSupplier(r))}</td><td>${countryVisualHtml(r.paisDestino)}</td><td>${escapeHtml(r.nomeMaterial||"—")}</td><td title="${escapeHtml(r.cor||"Sem cor cadastrada")}" style="min-width:90px;max-width:185px;white-space:normal;overflow-wrap:anywhere">${escapeHtml(r.cor||"—")}</td><td>${escapeHtml(r.siglaCliente||"—")}</td><td><span class="status-pill ${d.css}">${d.label}</span></td><td><strong>${escapeHtml(c.sector)}</strong><br><span class="stage-label">${escapeHtml(c.label)}</span></td><td>${stageDays(r)}</td><td>${totalDays(r)}</td><td>${d.due?formatDate(d.due):"—"}</td><td>${updatedLabel(r)}</td><td><button class="action-btn edit-row" data-id="${escapeHtml(r.id)}" title="Editar"><i class="fa-solid fa-pen"></i></button><button class="action-btn view-row" data-id="${escapeHtml(r.id)}" title="Detalhar"><i class="fa-regular fa-eye"></i></button></td></tr>`}).join("");body.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",e=>{if(e.target.closest("button"))return;openDetail(tr.dataset.id)}));body.querySelectorAll(".edit-row").forEach(b=>b.addEventListener("click",()=>openModal(state.records.find(r=>r.id===b.dataset.id))));body.querySelectorAll(".view-row").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.id)))}
+function renderTable(){filterRecords();const body=$("#rows");$("#resultCount").textContent=`${state.filtered.length} registro(s)`;$("#emptyState").classList.toggle("show",state.filtered.length===0);body.innerHTML=state.filtered.map(r=>{const d=deadlineStatus(r),c=currentStage(r);return `<tr data-id="${escapeHtml(r.id)}"><td><span class="alert-icon ${d.css}"><i class="fa-solid ${d.css==='late'?'fa-exclamation':d.css==='risk'?'fa-clock':d.css==='done'?'fa-flag-checkered':'fa-check'}"></i></span></td><td><span class="status-pill ${d.css}">${d.label}</span></td><td><strong>${escapeHtml(r.pj||"—")}</strong></td><td>${escapeHtml(currentSupplier(r))}</td><td>${countryVisualHtml(r.paisDestino)}</td><td>${escapeHtml(r.nomeMaterial||"—")}</td><td title="${escapeHtml(r.cor||"Sem cor cadastrada")}" style="min-width:90px;max-width:185px;white-space:normal;overflow-wrap:anywhere">${escapeHtml(r.cor||"—")}</td><td>${escapeHtml(r.siglaCliente||"—")}</td><td><strong>${escapeHtml(c.sector)}</strong><br><span class="stage-label">${escapeHtml(c.label)}</span></td><td>${stageDays(r)}</td><td>${totalDays(r)}</td><td>${d.due?formatDate(d.due):"—"}</td><td>${updatedLabel(r)}</td><td><button class="action-btn edit-row" data-id="${escapeHtml(r.id)}" title="Editar"><i class="fa-solid fa-pen"></i></button><button class="action-btn view-row" data-id="${escapeHtml(r.id)}" title="Detalhar"><i class="fa-regular fa-eye"></i></button></td></tr>`}).join("");body.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",e=>{if(e.target.closest("button"))return;openDetail(tr.dataset.id)}));body.querySelectorAll(".edit-row").forEach(b=>b.addEventListener("click",()=>openModal(state.records.find(r=>r.id===b.dataset.id))));body.querySelectorAll(".view-row").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.id)))}
 
 function openDetail(id){const r=state.records.find(x=>x.id===id);if(!r)return;state.selected=r;renderDetail(r);$("#detailPanel").classList.remove("hidden");$("#detailPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeDetail(){state.selected=null;$("#detailPanel").classList.add("hidden")}
@@ -774,21 +829,36 @@ function renderDetail(r){
 
 function infoDl(items){return items.map(([k,v])=>`<dt>${escapeHtml(k)}</dt><dd>${v&&typeof v==="object"&&v.html?v.html:escapeHtml(valueText(v))}</dd>`).join("")}
 function renderTimeline(r,d,current){
- const cycle=activeCycle(r);
- const stages=cycle?buildCycleTimeline(cycle):TIMELINE.map(s=>({...s,complete:s.complete(r),start:s.start(r),due:s.due(r),date:timelineCompletionDate(r,s.id)}));
- $("#timeline").innerHTML=(cycle?`<div class="timeline-cycle-heading">↻ Refação ${r.refacoes.length} — etapas reabertas</div>`:"")+
- stages.map((s,i)=>{
-  const complete=s.complete;
-  const activeIndex=cycle&&isCompleted(r)?stages.length-1:current.index;
-  const cls=complete?"complete":i===activeIndex?(d.css==="late"?"late":"current"):"";
-  const dt=complete?s.date:i===activeIndex?s.start:"";
-  return `<div class="timeline-step ${cls}"><div class="timeline-dot"></div><strong>${escapeHtml(s.label)}</strong><span>${dt?formatDate(dt):complete?"Concluído":i===current.index?"Em andamento":"Pendente"}</span></div>`;
- }).join("");
+  const original=TIMELINE.map(stage=>({...stage,complete:stage.complete(r),start:stage.start(r),due:stage.due(r),date:timelineCompletionDate(r,stage.id)}));
+  if(r.refacoes?.length)original[original.length-1].complete=true;
+  const originalCurrent=r.refacoes?.length?-1:isCompleted(r)?-1:current.index;
+  const groups=[timelineGroupHtml("Desenvolvimento original",original,originalCurrent,d)];
+  (r.refacoes||[]).forEach((cycle,index)=>{
+   const historical=index<r.refacoes.length-1;
+   const completed=cycleEnd(cycle);
+   const stages=buildCycleTimeline(cycle);
+   if(historical&&!completed)stages[stages.length-1].complete=true;
+   const activeIndex=!historical&&!completed?current.index:-1;
+   const title=`↻ Refação ${index+1}${historical?" · histórico":completed?" · concluída":" · em andamento"}`;
+   groups.push(timelineGroupHtml(title,stages,activeIndex,d));
+  });
+  $("#timeline").innerHTML=groups.join("");
  const n=$("#deadlineNotice");n.className=`deadline-notice ${d.css==="late"?"late":d.css==="risk"?"risk":""}`;
  if(d.label==="Atrasado")n.textContent=`Este desenvolvimento está ${d.days} dia(s) atrasado na etapa “${current.label}”. Prazo: ${formatDate(d.due)}.`;
  else if(d.label==="Em risco")n.textContent=`A etapa “${current.label}” vence em ${d.days} dia(s), em ${formatDate(d.due)}.`;
  else if(d.label==="Concluído")n.textContent="Desenvolvimento concluído conforme decisão final do Comercial.";
  else n.textContent=d.due?`Etapa “${current.label}” dentro do prazo. Prazo atual: ${formatDate(d.due)}.`:`Etapa “${current.label}” em andamento, sem prazo explícito na planilha.`;
+}
+
+function timelineGroupHtml(title,stages,activeIndex,status){
+ const steps=stages.map((stage,index)=>{
+  const complete=!!stage.complete,active=index===activeIndex;
+  const cls=complete?"complete":active?(status.css==="late"?"late":"current"):"";
+  const date=complete?stage.date:active?stage.start:"";
+  const stateText=date?formatDate(date):complete?"Concluído":active?"Em andamento":"Pendente";
+  return `<div class="timeline-step ${cls}"><div class="timeline-dot"></div><strong>${escapeHtml(stage.label)}</strong><span>${escapeHtml(stateText)}</span></div>`;
+ }).join("");
+ return `<div class="timeline-block"><div class="timeline-cycle-heading">${escapeHtml(title)}</div><div class="timeline">${steps}</div></div>`;
 }
 
 function timelineCompletionDate(r,id){return ({commercial:r.encaminhamentoEngenharia,engineering:r.encaminhamentoComex,"comex-out":r.dataEnvioDestino,"china-arrival":r.dataRecebimentoDestino,"china-development":r.dataFim||r.dataEnvioBrasil,return:r.dataRecebimentoBrasil,"comex-return":r.dataEncaminhamentoEngenhariaFinal,"engineering-final":r.dataEntregueComercial,"commercial-final":r.dataEntregueComercial})[id]||""}
@@ -878,7 +948,7 @@ $("#newButton").addEventListener("click",()=>openModal());$("#closeModal").addEv
    // Abre imediatamente a nova passagem, sem reaproveitar dados do ciclo anterior.
    openModal({...result.next,id:result.id});
    const section=$("[data-refacao-ativa='1']");
-   const supplier=$("[name=refacao_"+(result.next.refacoes.length-1)+"__fornecedor]");
+   const supplier=section?.querySelector("[data-supplier-picker] .supplier-option-select");
    section?.scrollIntoView({block:"start",behavior:"smooth"});
    supplier?.focus({preventScroll:true});
   } else closeModal();
