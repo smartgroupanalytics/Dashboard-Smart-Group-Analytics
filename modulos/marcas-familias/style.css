@@ -25,3 +25,13 @@
 .annual-tip-grid {display:grid; grid-template-columns:auto auto minmax(0,1fr); gap:3px 12px; font-variant-numeric:tabular-nums}
 .annual-tip-grid b {color:#abc6dc; font-weight:500}
 .annual-tip-grid span {overflow-wrap:anywhere}
+
+.month-filter{position:relative;display:grid;gap:5px;color:var(--muted);font-size:12px}
+#month-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;min-width:125px;height:34px;padding:8px 11px;text-align:left;font-weight:400}
+.month-menu{position:absolute;top:calc(100% + 6px);right:0;z-index:20;width:min(240px,75vw);padding:7px;background:#082742;border:1px solid #285070;border-radius:7px;box-shadow:0 10px 28px #0008;color:var(--text)}
+.month-menu .month-option{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:4px;color:#e4f1ff;font-size:12px;cursor:pointer}
+.month-menu .month-option:hover{background:#103f6c}
+.month-menu .month-all{border-bottom:1px solid #285070;margin-bottom:5px;padding-bottom:9px;font-weight:600}
+.month-menu .month-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px}
+.month-menu input[type=checkbox]{margin:0}
+@media(max-width:650px){.month-filter{flex:1;min-width:0}#month-toggle{width:100%;min-width:0}}

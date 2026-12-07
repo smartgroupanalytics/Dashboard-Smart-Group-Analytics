@@ -11,7 +11,7 @@ const colors = ['#1988ff','#ffb650','#56d978','#ab62ed','#ea95e9','#52cbd7','#9f
 const compact = v => Math.abs(v)>=1e6 ? num(v/1e6)+'M' : Math.abs(v)>=1000 ? num(v/1000)+' mil' : num(v);
 const qty = units => Object.entries(units).sort(([a],[b])=>a.localeCompare(b)).map(([unit,v])=>`${num(v)} ${esc(unit)}`).join('<br>');
 const empty = text => `<div class="empty">${esc(text)}</div>`;
-let records=[], inputs=[], unallocated=[], selection=new Set(), selectedFamily='', trendBrand='', base=null, published=null, cacheKey='', detailRows=[], detailLimit=100;
+let records=[], inputs=[], unallocated=[], selection=new Set(), selectedMonths=null, selectedFamily='', trendBrand='', base=null, published=null, cacheKey='', detailRows=[], detailLimit=100;
 let familyView=[], colorView=[], brandView=[];
 
 
@@ -90,11 +90,29 @@ function iniciarStatusAutomatico(){
 }
 
 function message(text,error=false){$('message').hidden=!text;$('message').textContent=text;$('message').classList.toggle('error',error);}
-function period(){return {year:$('year').value,month:$('month').value};}
+function period(){return {year:$('year').value,month:selectedMonths===null?'':selectedMonths};}
 function periodRows(){const p=period();return C.filter(records,p.year,p.month);}
 function selectedRows(){const p=period();return C.filter(records,p.year,p.month,selection);}
 function brandColor(name){const all=[...new Set(records.map(r=>r.brand))].sort();return colors[all.indexOf(name)%colors.length]||'#7e99b3';}
 function options(select,items,chosen){select.replaceChildren(...items.map(([value,label])=>{const o=document.createElement('option');o.value=value;o.textContent=label;return o;}));select.value=chosen;}
+
+function monthLabel(){
+  if(selectedMonths===null||selectedMonths.size===months.length)return 'Todos';
+  if(!selectedMonths.size)return 'Nenhum';
+  const names=[...selectedMonths].sort().map(value=>months[Number(value)-1][0].toUpperCase()+months[Number(value)-1].slice(1));
+  return names.length===1?names[0]:names.length<=2?names.join(', '):`${names.length} meses`;
+}
+
+function renderMonthPicker(){
+  $('month-summary').textContent=monthLabel();
+  const all=selectedMonths===null||selectedMonths.size===months.length;
+  const allBox=$('months-all');
+  allBox.checked=all;
+  allBox.indeterminate=!all&&selectedMonths.size>0;
+  $('month-options').querySelectorAll('[data-month]').forEach(input=>{
+    input.checked=selectedMonths===null||selectedMonths.size===months.length||selectedMonths.has(input.dataset.month);
+  });
+}
 
 function initData(data,reset=true){
   const parsed=C.parse(data.rows);
@@ -103,7 +121,7 @@ function initData(data,reset=true){
   const now=new Date(),currentYear=String(now.getFullYear()),currentMonth=String(now.getMonth()+1).padStart(2,'0');
   const defaultYear=years.includes(currentYear)?currentYear:years[0];
   options($('year'),[['','Todos'],...years.map(y=>[y,y])],reset?defaultYear:$('year').value);
-  if(reset){$('month').value=records.some(r=>r.year===defaultYear&&r.month===currentMonth)?currentMonth:'';$('brand-search').value='';$('family-search').value='';selectedFamily='';}
+  if(reset){selectedMonths=records.some(r=>r.year===defaultYear&&r.month===currentMonth)?new Set([currentMonth]):null;$('brand-search').value='';$('family-search').value='';selectedFamily='';}
   selection=new Set(periodRows().map(r=>r.brand));
   const date=data.updatedAt?new Date(data.updatedAt).toLocaleString('pt-BR'):'';
   $('source').textContent=`${data.local?'Base importada neste navegador':'Base publicada'} · ${data.source} · ${num(records.length)} itens${date?' · '+date:''}`;
@@ -117,6 +135,7 @@ function initData(data,reset=true){
 
 function render(){
   const all=periodRows(), rows=selectedRows(), sums=C.total(rows);
+  renderMonthPicker();
   brandView=C.group(all,'brand');
   const available=new Set(brandView.map(g=>g.name));
   selection=new Set([...selection].filter(b=>available.has(b)));
@@ -126,7 +145,7 @@ function render(){
   $('families-count').textContent=num(new Set(rows.map(r=>r.family)).size);
   $('colors-count').textContent=num(new Set(rows.filter(r=>r.color!=='SEM COR').map(r=>r.color)).size);
   $('colors-caption').textContent=rows.some(r=>r.color==='SEM COR')?'cores + registros sem cor':'cores informadas no relatório';
-  $('scope-note').textContent=`${$('year').selectedOptions[0]?.textContent||'Todos'} · ${$('month').selectedOptions[0]?.textContent||'Todos'} · ${num(selection.size)} grupos selecionados`;
+  $('scope-note').textContent=`${$('year').selectedOptions[0]?.textContent||'Todos'} · ${monthLabel()} · ${num(selection.size)} grupos selecionados`;
   renderReconciliation(rows,all);renderBrands();renderBars(rows);renderShare(rows);
   const picked=brandView.filter(b=>selection.has(b.name));
   if(!picked.some(g=>g.name===trendBrand))trendBrand=picked[0]?.name||'';
@@ -272,7 +291,7 @@ function renderShare(rows){
   $('share-chart').innerHTML=`<div class="donut" role="img" aria-label="Participação das marcas por faturamento" style="background:conic-gradient(${stops})"><div class="donut-center"><strong>R$ ${compact(total/100)}</strong><span>Total</span></div></div><div class="share-legend">${parts.map(g=>`<div class="legend-row" title="${esc(g.name)}: ${brl(g.cents)}"><i class="dot" style="background:${brandColor(g.name)}"></i><span class="label">${esc(g.name)}</span><span>${pct(g.cents,total)}</span></div>`).join('')}</div>`;
 }
 
-function plot(target,points,{mixed=false,unit='',title='Faturamento mensal',selectedMonth=''}={}){
+function plot(target,points,{mixed=false,unit='',title='Faturamento mensal',selectedMonths=null}={}){
   if(!points.length){$(target).innerHTML=empty('Sem dados para esta seleção.');return;}
   const width=mixed?1100:480,height=mixed?190:230,left=58,right=mixed?65:20,top=18,bottom=32,w=width-left-right,h=height-top-bottom;
   const vals=points.map(p=>p.cents/100),lo=Math.min(0,...vals),hi=Math.max(1,...vals),range=hi-lo;
@@ -284,7 +303,7 @@ function plot(target,points,{mixed=false,unit='',title='Faturamento mensal',sele
   const step=points.length>15?Math.ceil(points.length/12):1;
   points.forEach((p,i)=>{const x=xx(i),mon=p.key.slice(5),label=months[+mon-1]+(points.length>12?'/'+p.key.slice(2,4):'');
     if(i%step===0)svg+=`<text x="${x}" y="${height-9}" text-anchor="middle">${label}</text>`;
-    if(selectedMonth&&selectedMonth===mon)svg+=`<rect x="${x-w/points.length*.45}" y="${top}" width="${w/points.length*.9}" height="${h}" fill="#1988ff" opacity=".06"/>`;
+    if(selectedMonths&&(selectedMonths instanceof Set?selectedMonths.has(mon):selectedMonths===mon))svg+=`<rect x="${x-w/points.length*.45}" y="${top}" width="${w/points.length*.9}" height="${h}" fill="#1988ff" opacity=".06"/>`;
     if(mixed){const y=yy(p.cents/100),bh=Math.abs(zero-y);svg+=`<rect x="${x-w/points.length*.3}" y="${Math.min(y,zero)}" width="${w/points.length*.6}" height="${bh}" rx="2" fill="#238bfa" opacity=".8"><title>${label}: ${brl(p.cents)}</title></rect>`;}
   });
   const line=points.map((p,i)=>`${i?'L':'M'}${xx(i)},${mixed?qy(p.qty):yy(p.cents/100)}`).join(' ');
@@ -296,7 +315,7 @@ function plot(target,points,{mixed=false,unit='',title='Faturamento mensal',sele
 function renderTrend(){
   if(!trendBrand){$('trend-chart').innerHTML=empty('Selecione uma marca.');return;}
   const p=period(),rows=C.filter(records,p.year,'',new Set([trendBrand]));
-  plot('trend-chart',C.series(rows,p.year),{title:'Faturamento mensal: '+trendBrand,selectedMonth:p.month});
+  plot('trend-chart',C.series(rows,p.year),{title:'Faturamento mensal: '+trendBrand,selectedMonths:p.month});
 }
 function renderFamilies(){
   const search=C.norm($('family-search').value),total=C.total(selectedRows()).cents;
@@ -334,7 +353,7 @@ function renderFamilyTrend(){
   const p=period(),rows=C.filter(records,p.year,'',selection).filter(r=>r.family===selectedFamily),units=Object.keys(C.total(rows).units).sort();
   const old=$('quantity-unit').value,unit=units.includes(old)?old:units.includes('M')?'M':units[0];
   options($('quantity-unit'),units.map(u=>[u,u]),unit);
-  plot('family-trend',C.series(rows,p.year,unit),{mixed:true,unit,title:'Evolução mensal: '+selectedFamily,selectedMonth:p.month});
+  plot('family-trend',C.series(rows,p.year,unit),{mixed:true,unit,title:'Evolução mensal: '+selectedFamily,selectedMonths:p.month});
 }
 
 function openDetail(color){
@@ -374,9 +393,20 @@ function bind(){
     if (button) openBrandComparison(button.dataset.compare);
   });
   $('annual-close').addEventListener('click', () => $('annual-dialog').close());
-  months.forEach((m,i)=>{const o=document.createElement('option');o.value=String(i+1).padStart(2,'0');o.textContent=m[0].toUpperCase()+m.slice(1);$('month').append(o);});
-  ['year','month'].forEach(id=>$(id).addEventListener('change',()=>{selection=new Set(periodRows().map(r=>r.brand));selectedFamily='';render();}));
-  $('clear').addEventListener('click',()=>{$('year').value='';$('month').value='';$('brand-search').value='';$('family-search').value='';selection=new Set(records.map(r=>r.brand));selectedFamily='';render();});
+  months.forEach((m,i)=>{const value=String(i+1).padStart(2,'0'),label=document.createElement('label');label.className='month-option';label.innerHTML=`<input type="checkbox" data-month="${value}"><span>${m[0].toUpperCase()+m.slice(1)}</span>`;$('month-options').append(label);});
+  $('month-toggle').addEventListener('click',()=>{const menu=$('month-menu'),open=menu.hidden;menu.hidden=!open;$('month-toggle').setAttribute('aria-expanded',String(open));});
+  $('months-all').addEventListener('change',()=>{selectedMonths=$('months-all').checked?null:new Set();selection=new Set(periodRows().map(r=>r.brand));selectedFamily='';render();});
+  $('month-options').addEventListener('change',e=>{
+    if(!e.target.matches('[data-month]'))return;
+    if(selectedMonths===null)selectedMonths=new Set(months.map((_,i)=>String(i+1).padStart(2,'0')));
+    if(e.target.checked)selectedMonths.add(e.target.dataset.month);else selectedMonths.delete(e.target.dataset.month);
+    if(selectedMonths.size===months.length)selectedMonths=null;
+    selection=new Set(periodRows().map(r=>r.brand));selectedFamily='';render();
+  });
+  $('year').addEventListener('change',()=>{selection=new Set(periodRows().map(r=>r.brand));selectedFamily='';render();});
+  document.addEventListener('click',e=>{if(!e.target.closest('#month-filter')){$('month-menu').hidden=true;$('month-toggle').setAttribute('aria-expanded','false');}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('month-menu').hidden){$('month-menu').hidden=true;$('month-toggle').setAttribute('aria-expanded','false');$('month-toggle').focus();}});
+  $('clear').addEventListener('click',()=>{$('year').value='';selectedMonths=null;$('brand-search').value='';$('family-search').value='';selection=new Set(records.map(r=>r.brand));selectedFamily='';render();});
   $('brand-search').addEventListener('input',renderBrands);$('family-search').addEventListener('input',renderFamilies);
   $('all-brands').addEventListener('change',()=>{selection=$('all-brands').checked?new Set(brandView.map(g=>g.name)):new Set();render();});
   $('brand-list').addEventListener('change',e=>{if(e.target.dataset.brand!==undefined){e.target.checked?selection.add(e.target.dataset.brand):selection.delete(e.target.dataset.brand);render();}});

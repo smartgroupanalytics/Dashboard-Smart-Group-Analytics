@@ -201,7 +201,10 @@
     rows.forEach(r => { const k = r[key]; if (!groups.has(k)) groups.set(k,[]); groups.get(k).push(r); });
     return [...groups].map(([name,items]) => ({name,items,...total(items)})).sort((a,b)=>b.cents-a.cents || a.name.localeCompare(b.name,'pt-BR'));
   }
-  const filter = (rows,year,month,brands=null) => rows.filter(r=>(!year||r.year===year)&&(!month||r.month===month)&&(brands===null||brands.has(r.brand)));
+  const filter = (rows,year,month,brands=null) => rows.filter(r=>{
+    const monthMatches = !month || (month instanceof Set ? month.has(r.month) : Array.isArray(month) ? month.includes(r.month) : r.month===month);
+    return (!year||r.year===year)&&monthMatches&&(brands===null||brands.has(r.brand));
+  });
   function series(rows,year,unit) {
     const keys = year ? Array.from({length:12},(_,i)=>`${year}-${String(i+1).padStart(2,'0')}`) : [...new Set(rows.map(r=>r.date.slice(0,7)))].sort();
     return keys.map(key => {const rs=rows.filter(r=>r.date.startsWith(key)); return {key,...total(rs),qty:total(rs).units[unit]||0};});
