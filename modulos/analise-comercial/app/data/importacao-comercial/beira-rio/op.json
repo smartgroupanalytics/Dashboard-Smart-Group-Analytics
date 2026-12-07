@@ -81,26 +81,6 @@
   },
   {
     "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9199",
-    "produto": "20123",
-    "desc_completa": "NAPA MADAGASCAR BRANCO OFF 526",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 200,
-    "dt_saida": "2026-11-27",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9209",
-    "produto": "17444",
-    "desc_completa": "BRILHO ITALIA BROWN 1570",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 1000,
-    "dt_saida": "2026-12-02",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
     "nro_op": "9224",
     "produto": "17001",
     "desc_completa": "NAPA MARSELHA PRETO",
@@ -116,46 +96,6 @@
     "desc_completa": "NAPA MARSELHA CAMEL 1165",
     "grupo": "BEIRA RIO",
     "qtd_produzir": 1345,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9226",
-    "produto": "9100114",
-    "desc_completa": "NAPA MARSELHA AVELA",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 752,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9227",
-    "produto": "30156",
-    "desc_completa": "NAPA MARSELHA CACAU 1277",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 934.5,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9228",
-    "produto": "9100112",
-    "desc_completa": "NAPA MARSELHA OSTRA",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 32.5,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9231",
-    "produto": "16703",
-    "desc_completa": "NAPA SEVILLE CAMEL 1165",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 985,
     "dt_saida": "2026-12-04",
     "abreviacao": ""
   },
@@ -281,16 +221,6 @@
   },
   {
     "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9310",
-    "produto": "9100112",
-    "desc_completa": "NAPA MARSELHA OSTRA",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 272.1,
-    "dt_saida": "2026-12-02",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
     "nro_op": "9322",
     "produto": "17561",
     "desc_completa": "METALIZADO TRAMADO BERLIM DOURADO",
@@ -395,8 +325,18 @@
     "produto": "9439",
     "desc_completa": "NAPA PELICA PU 1.0 CINZA 1235 (VENDA BEIRA RIO)",
     "grupo": "BEIRA RIO",
-    "qtd_produzir": 1144.5,
+    "qtd_produzir": 1246,
     "dt_saida": "2027-01-07",
+    "abreviacao": ""
+  },
+  {
+    "fonte_comercial": "BEIRA_RIO",
+    "nro_op": "9376",
+    "produto": "18556",
+    "desc_completa": "NAPA TRAMADO CASABLANCA PRETO 01",
+    "grupo": "BEIRA RIO",
+    "qtd_produzir": 200,
+    "dt_saida": "2026-12-04",
     "abreviacao": ""
   }
 ]
