@@ -1,13 +1,13 @@
 {
-  "atualizadoEm": "2026-12-07T01:41:35.718Z",
-  "ultimaAtualizacaoValida": "2026-12-07T01:41:35.718Z",
+  "atualizadoEm": "2026-12-07T01:56:35.988Z",
+  "ultimaAtualizacaoValida": "2026-12-07T01:56:35.988Z",
   "status": "ATENCAO",
-  "mensagem": "8 de 9 relatórios atualizados com sucesso. 1 mantido(s) na base anterior: OPBR.xlsx.",
+  "mensagem": "9 de 9 relatórios atualizados com sucesso. 1 relatório(s) está(ão) atrasado(s).",
   "modo": "PARCIAL_SEGURO",
   "totalEsperado": 9,
-  "totalRecebido": 8,
-  "totalAtualizado": 8,
-  "totalMantido": 1,
+  "totalRecebido": 9,
+  "totalAtualizado": 9,
+  "totalMantido": 0,
   "relatorios": [
     {
       "arquivo": "ESTOQUE.xlsx",
@@ -60,10 +60,10 @@
     },
     {
       "arquivo": "OPBR.xlsx",
-      "status": "MANTIDO — Gmail API retornou HTTP 500: { \"error\": { \"code\": 500, \"message\": \"Internal error encountered.\", \"errors\": [ { \"message\": \"Internal error encountered.\", \"domain\": \"global\", \"reason\": \"backendError",
-      "recebidoEm": null,
-      "mensagem": "Gmail API retornou HTTP 500: { \"error\": { \"code\": 500, \"message\": \"Internal error encountered.\", \"errors\": [ { \"message\": \"Internal error encountered.\", \"domain\": \"global\", \"reason\": \"backendError",
-      "baseAnteriorMantida": true
+      "status": "ATRASADO",
+      "recebidoEm": "2026-12-04T08:25:12.000Z",
+      "linhasValidas": 40,
+      "mensagem": "Atualizado com o anexo mais recente disponível, porém atrasado."
     },
     {
       "arquivo": "VENDASBR.xlsx",
