@@ -97,6 +97,11 @@
 
             </a>
 
+            <a data-modulo="wms" style="display:none" aria-hidden="true" onclick="abrirModulo('wms', this)">
+                <i class="fa-solid fa-warehouse"></i>
+                WMS — Gestão de Armazém
+            </a>
+
             <!-- SG-IA-INICIO: item isolado; visibilidade liberada somente pelo Worker. -->
             <a
                 id="smartIaMenuLink"
@@ -583,6 +588,11 @@
                 <!-- CARDS -->
 
                 <div class="cards-home">
+                    <div class="card-home" data-modulo="wms" style="display:none" aria-hidden="true" role="button" tabindex="0" onclick="abrirModulo('wms', document.querySelector('.menu a[data-modulo=&quot;wms&quot;]'))">
+                        <i class="fa-solid fa-warehouse"></i>
+                        <h3>WMS — Gestão de Armazém</h3>
+                        <p>Consulte saldos, lotes e materiais da SMT.</p>
+                    </div>
 
                     <div
                         class="card-home"
@@ -933,7 +943,7 @@
          SCRIPTS
     ================================================== -->
 
-    <script src="app.js?v=20261023-pcp-v2"></script>
+    <script src="app.js?v=20261207-wms-v1"></script>
 
     <script
         type="module"

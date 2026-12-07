@@ -8,6 +8,7 @@ function abrirModulo(modulo, elemento){
 const mapaPermissoes = {
     dashboard: "dashboard",
     estoque: "estoque",
+    wms: "wms",
     vendas: "vendas",
     // SG-MARCAS-FAMILIAS:PERMISSAO
     "marcas-familias": "marcas-familias",
@@ -38,6 +39,11 @@ const mapaPermissoes = {
         !window.usuarioPodeAcessar(permissaoNecessaria)
     ) {
         alert("Você não possui permissão para acessar este módulo.");
+        return;
+    }
+
+    if (modulo === "wms" && (typeof window.usuarioPodeAcessar !== "function" || !window.usuarioPodeAcessar("wms") || !elemento)) {
+        alert("Você não possui permissão para acessar o WMS.");
         return;
     }
 
@@ -92,6 +98,12 @@ case "estoque":
     `;
 
 break;
+
+    case "wms":
+        titulo.innerText = "WMS — Gestão de Armazém";
+        subtitulo.innerText = "Estoque e lotes SMT · consulta SIGER";
+        conteudo.innerHTML = `<iframe src="modulos/wms/index.html?v=20261207-v1" class="iframe-modulo" title="WMS Smart Group" frameborder="0"></iframe>`;
+        break;
 
     // SG-IA: rota isolada, sem modificar os módulos existentes.
     case "smart-ia":
@@ -504,6 +516,7 @@ function criarCardDashboard({
 function gerarCardsDashboardPermitidos() {
 
     const cards = [
+        { modulo: "wms", icone: "fa-solid fa-warehouse", titulo: "WMS — Gestão de Armazém", descricao: "Consulte saldos, lotes e materiais da SMT." },
         // SG-MARCAS-FAMILIAS:CARD
         { modulo: "marcas-familias", icone: "fa-solid fa-tags", titulo: "Marcas e Famílias", descricao: "Faturamento por marca, família e cor de produto." },
         {
@@ -695,6 +708,7 @@ alterarMenuMobile(false);
 // =====================================
 
 const modulosBusca = [
+    { nome: "WMS — Gestão de Armazém", descricao: "Estoque SIGER, PI, lote, almoxarifado, expedição", modulo: "wms" },
     // SG-MARCAS-FAMILIAS:BUSCA
     { nome: "Marcas e Famílias", descricao: "Marcas, famílias, cores e faturamento Beira Rio", modulo: "marcas-familias" },
     {
@@ -807,6 +821,7 @@ function mostrarResultadosBusca(textoDigitado) {
 
     const resultados =
         modulosBusca.filter(item => {
+            if (item.modulo === "wms" && !usuarioPodeVerCardDashboard("wms")) return false;
 
             const conteudo =
                 normalizarTexto(
