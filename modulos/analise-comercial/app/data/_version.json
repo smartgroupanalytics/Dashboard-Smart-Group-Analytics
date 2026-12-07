@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-06T08:26:26.662Z",
+  "updatedAt": "2026-12-07T01:41:35.718Z",
   "origem": "automacao-comercial",
   "status": "OK",
   "commercialStatus": "ATENCAO",
-  "reportsUpdated": 9,
-  "reportsMaintained": 0
+  "reportsUpdated": 8,
+  "reportsMaintained": 1
 }
