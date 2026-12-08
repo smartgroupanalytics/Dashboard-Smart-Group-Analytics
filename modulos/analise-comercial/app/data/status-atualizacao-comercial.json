@@ -1,6 +1,6 @@
 {
-  "atualizadoEm": "2026-12-08T08:56:43.702Z",
-  "ultimaAtualizacaoValida": "2026-12-08T08:56:43.702Z",
+  "atualizadoEm": "2026-12-08T09:11:39.954Z",
+  "ultimaAtualizacaoValida": "2026-12-08T09:11:39.954Z",
   "status": "OK",
   "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
@@ -19,7 +19,7 @@
     {
       "arquivo": "COMPRAS.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-07T09:00:11.000Z",
+      "recebidoEm": "2026-12-08T09:00:11.000Z",
       "linhasValidas": 21,
       "mensagem": "Atualizado com sucesso."
     },
@@ -47,8 +47,8 @@
     {
       "arquivo": "PEDIDOS EM ABERTO.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-07T08:56:43.000Z",
-      "linhasValidas": 187,
+      "recebidoEm": "2026-12-08T08:56:34.000Z",
+      "linhasValidas": 215,
       "mensagem": "Atualizado com sucesso."
     },
     {
