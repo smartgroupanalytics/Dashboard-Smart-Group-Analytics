@@ -972,16 +972,24 @@ function bancoPossuiInvestimento(banco) {
     return ["sicoob-maxicredito", "sicoob-vale-sul"].includes(obterChaveBancoSaldo(banco));
 }
 
+function bancoTemEditorInvestimento(banco) {
+    return bancoPossuiInvestimento(banco) || obterChaveBancoSaldo(banco) === "banco-do-brasil";
+}
+
 function bancoInvestimentoVirtual(banco) {
+    if (obterChaveBancoSaldo(banco) === "banco-do-brasil") {
+        return { id: "banco-do-brasil__cdb-di", nome: "Banco do Brasil - CDB DI" };
+    }
     return { id: `${obterChaveBancoSaldo(banco)}__investimento`, nome: `${banco.nome} - Investimento` };
 }
 
 async function atualizarPainelSaldoInvestimento(banco) {
     const card = document.getElementById("saldoInvestimentoCard");
     if (!card) return;
-    card.hidden = !bancoPossuiInvestimento(banco);
+    card.hidden = !bancoTemEditorInvestimento(banco);
     if (card.hidden) return;
     const virtual = bancoInvestimentoVirtual(banco);
+    preencherTexto("afTituloInvestimento", virtual.id === "banco-do-brasil__cdb-di" ? "Investimento · CDB DI" : "Saldo de investimento");
     let registros = [];
     try { registros = await obterSaldosBanco(virtual); } catch (erro) { registros = []; }
     preencherPainelInvestimento(registros);
@@ -1015,7 +1023,7 @@ function preencherPainelInvestimento(registros) {
 }
 
 async function salvarSaldoInvestimentoAtual() {
-    if (!bancoDetalheAtual || !bancoPossuiInvestimento(bancoDetalheAtual)) return;
+    if (!bancoDetalheAtual || !bancoTemEditorInvestimento(bancoDetalheAtual)) return;
     const input = document.getElementById("inputSaldoInvestimento");
     const valor = converterValorSaldoDisponivel(input?.value);
     if (!Number.isFinite(valor)) { input?.classList.add("saldo-disponivel-erro"); input?.focus(); return; }
@@ -1030,7 +1038,7 @@ async function salvarSaldoInvestimentoAtual() {
 }
 
 async function limparSaldoInvestimentoAtual() {
-    if (!bancoDetalheAtual || !bancoPossuiInvestimento(bancoDetalheAtual)) return;
+    if (!bancoDetalheAtual || !bancoTemEditorInvestimento(bancoDetalheAtual)) return;
     if (!window.confirm("Deseja limpar o saldo de investimento registrado?")) return;
     const virtual = bancoInvestimentoVirtual(bancoDetalheAtual);
     const semana = obterSemanaSaldoDisponivel();

@@ -179,6 +179,9 @@
                 Relatórios
             </button>
 
+            <button type="button" class="aba-financeiro" data-pagina="apresentacao-financeira">
+                <i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Apresentação Financeira
+            </button>
         </nav>
 
         <main
@@ -1013,6 +1016,9 @@
 
             </section>
 
+            <section class="pagina-financeiro" id="apresentacao-financeira">
+                <iframe id="frameApresentacaoFinanceira" title="Apresentação Financeira" data-src="apresentacao-financeira.html?v=1" style="width:100%;min-height:650px;border:0;border-radius:14px"></iframe>
+            </section>
         </main>
 
     </div>
@@ -1543,7 +1549,7 @@
 
             <section class="saldo-disponivel-card" id="saldoInvestimentoCard" aria-label="Saldo de investimento informado manualmente" hidden>
                 <div class="saldo-disponivel-topo">
-                    <div><span>Saldo de investimento</span><strong id="saldoInvestimentoAtual">R$ 0,00</strong></div>
+                    <div><span id="afTituloInvestimento">Saldo de investimento</span><strong id="saldoInvestimentoAtual">R$ 0,00</strong></div>
                     <span class="saldo-disponivel-semana" id="saldoInvestimentoSemana">Sem registro</span>
                 </div>
                 <label class="saldo-disponivel-campo" for="inputSaldoInvestimento">Digitar saldo de investimento</label>
@@ -1589,7 +1595,7 @@
     <script src="js/processador-financeiro.js?v=20261026-sicoob-vale-sul-1"></script>
     <script src="js/indicadores-financeiros.js?v=20261028-inadimplencia-condicional-1"></script>
     <script src="js/graficos-financeiros.js?v=20261026-top-clientes-modal-barras-1"></script>
-    <script src="js/bancos-financeiros.js?v=20261027-4-bancos-1"></script>
+    <script src="js/bancos-financeiros.js?v=af-cdb-1"></script>
     <script src="js/filtros-financeiro.js?v=20261027-4-bancos-1"></script>
     <script src="js/importacao-planilha.js?v=9"></script>
     <script src="js/multiselect-contas.js?v=20261026-1"></script>
@@ -1599,6 +1605,7 @@
     <script src="js/saldo-frete.js?v=3"></script>
     <script src="js/automacao-financeiro.js?v=1"></script>
     <script src="financeiro.js?v=20260924-carteira-14"></script>
+    <script src="js/apresentacao-financeira-ponte.js?v=1"></script>
 
 </body>
 </html>
