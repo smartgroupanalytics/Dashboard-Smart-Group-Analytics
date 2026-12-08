@@ -12,6 +12,13 @@
  const somar=(lista,f)=>lista.reduce((n,t)=>n+centenas(f(t)),0)/100;
  const codigo=t=>String(t.codigoPessoa||"").trim().replace(/\.0+$/,"");
  const alter=(d,delta)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+delta);return iso(x)};
+ function posicaoBanco(registros,ref){
+   const validos=(Array.isArray(registros)?registros:[]).filter(r=>{const d=iso(r?.dataRegistro);return d&&d<=ref&&r.valor!=null&&String(r.valor).trim()!==""&&Number.isFinite(Number(r.valor))})
+     .sort((a,b)=>String(b.dataRegistro).localeCompare(String(a.dataRegistro)));
+   const atual=validos[0]||null;
+   const anterior=atual?validos.find(r=>iso(r.dataRegistro)<iso(atual.dataRegistro))||null:null;
+   return {atual,anterior,diferenca:anterior?(centenas(atual.valor)-centenas(anterior.valor))/100:null};
+ }
  function analisar(fonte, filtros){
    const {inicio,fim,unidade="todas",situacao="todas",hoje=iso(new Date())}=filtros;
    if(!inicio||!fim||inicio>fim) throw Error("Selecione datas válidas.");
@@ -28,8 +35,14 @@
    const prospectivo=situacao!=="pago", realizado=situacao!=="vencido";
    const semIni=alter(inicio,-((new Date(inicio+"T12:00:00").getDay()+6)%7)), semFim=alter(semIni,6);
    const semPag=feitos.filter(t=>faixa(t.dataPagamento,semIni,semFim));
-   const exterior=prospectivo?vencidos.filter(t=>t.tipoCadastro==="fornecedor"&&EXT.has(codigo(t))):[];
-   const previsoes=prospectivo?dados.filter(t=>codigo(t)===PREV&&!pago(t)&&faixa(t.vencimento,inicio,fim)):[];
+   // O Exterior é uma posição da carteira em aberto, não um fluxo do período.
+   const carteiraExterior=normal.filter(t=>t.tipoCadastro==="fornecedor"&&EXT.has(codigo(t))&&!pago(t));
+   const exteriorPagos=feitos.filter(t=>t.tipoCadastro==="fornecedor"&&EXT.has(codigo(t)));
+   const exteriorPagoTotal=somar(exteriorPagos,fonte.valorPago);
+   const exterior=carteiraExterior.filter(t=>{const d=iso(t.vencimento);return d&&d<hoje});
+   const exteriorAVencer=carteiraExterior.filter(t=>iso(t.vencimento)>=hoje);
+   const exteriorSemData=carteiraExterior.filter(t=>!iso(t.vencimento));
+   const previsoes=dados.filter(t=>codigo(t)===PREV&&!pago(t));
    const agrupar=new Map; for(const t of clientes){
      const id=codigo(t)||t.razaoSocial;
      const g=agrupar.get(id)||{id,nome:t.razaoSocial||id,valor:0};
@@ -44,12 +57,14 @@
      inadimplencia:prospectivo?somar(vencidos.filter(t=>t.tipoCadastro==="cliente"),t=>t.valorDocumento):null,
      recebido:realizado?somar(semPag.filter(t=>t.tipoCadastro==="cliente"),fonte.valorRecebido):null,
      pago:realizado?somar(semPag.filter(t=>t.tipoCadastro==="fornecedor"),fonte.valorPago):null,
-     ranking,exterior,exteriorTotal:prospectivo?somar(exterior,t=>t.valorDocumento):null,previsoes,
+     ranking,exterior,exteriorAVencer,exteriorSemData,exteriorPagos,exteriorPagoTotal,
+     exteriorAbertoTotal:somar(carteiraExterior,t=>t.valorDocumento),
+     exteriorTotal:somar(exterior,t=>t.valorDocumento), previsoes,
      freteReceber:prospectivo&&fonte.fretes.length?somar(situacao==="vencido"?fAtraso:fAbertos,t=>t.valorAberto):null,
      freteAtraso:prospectivo&&fonte.fretes.length?somar(fAtraso,t=>t.valorAberto):null,
      freteRecebido:realizado&&fp?somar(fp.filter(t=>faixa(t.data,inicio,fim)&&faixa(t.data,semIni,semFim)),t=>t.valor):null,
      prazoRecebimento:realizado?media(feitos.filter(t=>t.tipoCadastro==="cliente")):null,
      prazoPagamento:realizado?media(feitos.filter(t=>t.tipoCadastro==="fornecedor")):null,semIni,semFim};
  }
- const api={analisar,iso,alter,EXT,PREV,somar}; if(typeof module==="object") module.exports=api; else root.afCalculo=api;
+ const api={analisar,iso,alter,EXT,PREV,somar,posicaoBanco}; if(typeof module==="object") module.exports=api; else root.afCalculo=api;
 })(typeof window==="undefined"?null:window);
