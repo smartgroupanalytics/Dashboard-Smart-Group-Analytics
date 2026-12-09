@@ -355,5 +355,22 @@
     "dt_orig_ent": "2027-02-23",
     "dt_prazo_ent": "2027-02-23",
     "sig_emp": "SM3"
+  },
+  {
+    "fonte_comercial": "STK",
+    "nro_oc": "134",
+    "fornecedor": "162",
+    "razao_social": "AMERICA-ASIA TRADING COMPANY LIM",
+    "dt_emissao": "2026-12-08",
+    "produto": "20102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "desc_completa": "NAPA METAL CHARM OURO LIGHT - PU 0.9MM",
+    "qtde": 3000,
+    "qtd_aberto": 3000,
+    "vlr_un": 3.04,
+    "dt_orig_ent": "2027-03-04",
+    "dt_prazo_ent": "2027-03-04",
+    "sig_emp": "SM3"
   }
 ]
