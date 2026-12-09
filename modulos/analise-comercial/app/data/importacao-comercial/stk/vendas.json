@@ -3793,6 +3793,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-08",
+    "dt_faturam": "2026-12-08",
+    "produto": "6395",
+    "desc_completa": "BORGONHA BRONZE",
+    "pedido": "8333",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "296",
+    "razao_social": "IND. E COM. DE CALCADOS VIASCARP",
+    "qtd_faturada": 323,
+    "qtd_item": 400,
+    "nota": "27766",
+    "vlr_un": 45.95,
+    "vlr_liq_item": 18380,
+    "sig_emp": "SMT",
+    "posicao_item": "Parcialmente faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 551.4,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-03-23",
     "dt_faturam": "2026-03-26",
     "produto": "6411",
@@ -5541,6 +5565,30 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 176.65,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "11779",
+    "desc_completa": "SORRENTO OFF WHITE",
+    "pedido": "8322",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "893",
+    "razao_social": "ELIONAI YESHUAH LTDA",
+    "qtd_faturada": 476,
+    "qtd_item": 480,
+    "nota": "27770",
+    "vlr_un": 24.95,
+    "vlr_liq_item": 11976,
+    "sig_emp": "SMT",
+    "posicao_item": "Parcialmente faturado",
+    "representante": "7",
+    "abreviacao": "CLEMILSON",
+    "vlr_comissao_rep": 179.64,
     "cod_altern_1": "INVERNO 2027"
   },
   {
@@ -17493,6 +17541,30 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 7.19,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "11847",
+    "desc_completa": "BORGONHA GRAFITE",
+    "pedido": "8324",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "1218",
+    "razao_social": "LARA FIORE IND.COM.DE CALC.LTD",
+    "qtd_faturada": 5,
+    "qtd_item": 5,
+    "nota": "27761",
+    "vlr_un": 45.95,
+    "vlr_liq_item": 229.75,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "17",
+    "abreviacao": "SILVANO",
+    "vlr_comissao_rep": 6.89,
     "cod_altern_1": "VERAO 2028"
   },
   {
@@ -54241,6 +54313,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "12761",
+    "desc_completa": "MONTPELLIER PRETO",
+    "pedido": "8308",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "348",
+    "razao_social": "KAZAN INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 2,
+    "qtd_item": 2,
+    "nota": "27746",
+    "vlr_un": 34.96,
+    "vlr_liq_item": 69.92,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 2.45,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-03-12",
     "dt_faturam": "2026-03-16",
     "produto": "12761",
@@ -54261,6 +54357,30 @@
     "representante": "5",
     "abreviacao": "JOCENEI",
     "vlr_comissao_rep": 3.33,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "12761",
+    "desc_completa": "MONTPELLIER PRETO",
+    "pedido": "8282",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "734",
+    "razao_social": "CONEXA FABRICACAO DE BOLSAS LTDA",
+    "qtd_faturada": 3,
+    "qtd_item": 3,
+    "nota": "27745",
+    "vlr_un": 34.96,
+    "vlr_liq_item": 104.88,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 3.67,
     "cod_altern_1": "INVERNO 2027"
   },
   {
@@ -56268,15 +56388,15 @@
     "cliente": "485",
     "razao_social": "CM INDUSTRIA DE CALCADOS LTDA",
     "qtd_faturada": 39,
-    "qtd_item": 40,
+    "qtd_item": 39,
     "nota": "27738",
     "vlr_un": 15.95,
-    "vlr_liq_item": 638,
+    "vlr_liq_item": 622.05,
     "sig_emp": "SMT",
-    "posicao_item": "Parcialmente faturado",
+    "posicao_item": "Faturado",
     "representante": "8",
     "abreviacao": "MARCELO",
-    "vlr_comissao_rep": 19.14,
+    "vlr_comissao_rep": 18.66,
     "cod_altern_1": "INVERNO 2027"
   },
   {
@@ -59305,6 +59425,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "13007",
+    "desc_completa": "MONTPELLIER CAFE",
+    "pedido": "8308",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "348",
+    "razao_social": "KAZAN INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 1.8,
+    "qtd_item": 1.8,
+    "nota": "27746",
+    "vlr_un": 34.96,
+    "vlr_liq_item": 62.92,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 2.2,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-04-14",
     "dt_faturam": "2026-04-14",
     "produto": "13007",
@@ -59325,6 +59469,30 @@
     "representante": "5",
     "abreviacao": "JOCENEI",
     "vlr_comissao_rep": 2.22,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "13007",
+    "desc_completa": "MONTPELLIER CAFE",
+    "pedido": "8282",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "734",
+    "razao_social": "CONEXA FABRICACAO DE BOLSAS LTDA",
+    "qtd_faturada": 3,
+    "qtd_item": 3,
+    "nota": "27745",
+    "vlr_un": 34.96,
+    "vlr_liq_item": 104.88,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 3.67,
     "cod_altern_1": "INVERNO 2027"
   },
   {
@@ -63217,6 +63385,54 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "13227",
+    "desc_completa": "MONTPELLIER CARAMELO",
+    "pedido": "8308",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "348",
+    "razao_social": "KAZAN INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 2,
+    "qtd_item": 2,
+    "nota": "27746",
+    "vlr_un": 34.96,
+    "vlr_liq_item": 69.92,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 2.45,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "13227",
+    "desc_completa": "MONTPELLIER CARAMELO",
+    "pedido": "8282",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "734",
+    "razao_social": "CONEXA FABRICACAO DE BOLSAS LTDA",
+    "qtd_faturada": 3,
+    "qtd_item": 3,
+    "nota": "27745",
+    "vlr_un": 34.96,
+    "vlr_liq_item": 104.88,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 3.67,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-04-16",
     "dt_faturam": "2026-04-17",
     "produto": "13227",
@@ -63549,6 +63765,54 @@
     "representante": "8",
     "abreviacao": "MARCELO",
     "vlr_comissao_rep": 1.02,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "13238",
+    "desc_completa": "MONTPELLIER OFF WHITE",
+    "pedido": "8308",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "348",
+    "razao_social": "KAZAN INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 2,
+    "qtd_item": 2,
+    "nota": "27746",
+    "vlr_un": 34.96,
+    "vlr_liq_item": 69.92,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 2.45,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "13238",
+    "desc_completa": "MONTPELLIER OFF WHITE",
+    "pedido": "8282",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "734",
+    "razao_social": "CONEXA FABRICACAO DE BOLSAS LTDA",
+    "qtd_faturada": 3,
+    "qtd_item": 3,
+    "nota": "27745",
+    "vlr_un": 34.96,
+    "vlr_liq_item": 104.88,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 3.67,
     "cod_altern_1": "INVERNO 2027"
   },
   {
@@ -80209,6 +80473,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-11-25",
+    "dt_faturam": "2026-12-08",
+    "produto": "15212",
+    "desc_completa": "BORGONHA TITANIO",
+    "pedido": "8134",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "485",
+    "razao_social": "CM INDUSTRIA DE CALCADOS LTDA",
+    "qtd_faturada": 10,
+    "qtd_item": 10,
+    "nota": "27738",
+    "vlr_un": 45.95,
+    "vlr_liq_item": 459.5,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 13.79,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-03-31",
     "dt_faturam": "2026-04-01",
     "produto": "15212",
@@ -92473,6 +92761,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "15463",
+    "desc_completa": "SAHARA CANELA",
+    "pedido": "8307",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "984",
+    "razao_social": "IND.COM.DE CALC.S SANTOS LTDA",
+    "qtd_faturada": 1,
+    "qtd_item": 1,
+    "nota": "27764",
+    "vlr_un": 38.95,
+    "vlr_liq_item": 38.95,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 1.17,
+    "cod_altern_1": "VERAO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-02-24",
     "dt_faturam": "2026-02-25",
     "produto": "15463",
@@ -97070,6 +97382,30 @@
     "qtd_faturada": 40,
     "qtd_item": 40,
     "nota": "25441",
+    "vlr_un": 44.95,
+    "vlr_liq_item": 1798,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "5",
+    "abreviacao": "JOCENEI",
+    "vlr_comissao_rep": 53.94,
+    "cod_altern_1": "VERAO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-03",
+    "dt_faturam": "2026-12-08",
+    "produto": "15536",
+    "desc_completa": "MIRAGE PRETO",
+    "pedido": "8263",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "31",
+    "razao_social": "CALCADOS BEBECE LTDA",
+    "qtd_faturada": 40,
+    "qtd_item": 40,
+    "nota": "27743",
     "vlr_un": 44.95,
     "vlr_liq_item": 1798,
     "sig_emp": "SMT",
@@ -107372,6 +107708,30 @@
     "posicao_item": "Faturado",
     "representante": "17",
     "abreviacao": "SILVANO",
+    "vlr_comissao_rep": 51.54,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "16466",
+    "desc_completa": "SAVOY GLAM OURO LIGHT",
+    "pedido": "8328",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "913",
+    "razao_social": "IND.DE CALC.GIOVANNA DIAS LTDA",
+    "qtd_faturada": 40,
+    "qtd_item": 40,
+    "nota": "27760",
+    "vlr_un": 42.95,
+    "vlr_liq_item": 1718,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
     "vlr_comissao_rep": 51.54,
     "cod_altern_1": "INVERNO 2027"
   },
@@ -121657,6 +122017,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-11-30",
+    "dt_faturam": "2026-12-08",
+    "produto": "17231",
+    "desc_completa": "DENVER ESPRESSO",
+    "pedido": "8184",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "974",
+    "razao_social": "RHP- INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 1,
+    "qtd_item": 1,
+    "nota": "27763",
+    "vlr_un": 22.95,
+    "vlr_liq_item": 22.95,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 0.69,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-12-02",
     "dt_faturam": "2026-12-03",
     "produto": "17231",
@@ -122205,6 +122589,30 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 82.62,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17231",
+    "desc_completa": "DENVER ESPRESSO",
+    "pedido": "8312",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "966",
+    "razao_social": "E.M.P CALCADOS LTDA",
+    "qtd_faturada": 200,
+    "qtd_item": 200,
+    "nota": "27768",
+    "vlr_un": 22.95,
+    "vlr_liq_item": 4590,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 137.7,
     "cod_altern_1": "VERAO 2028"
   },
   {
@@ -123049,6 +123457,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17256",
+    "desc_completa": "DENVER CANELA",
+    "pedido": "8312",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "966",
+    "razao_social": "E.M.P CALCADOS LTDA",
+    "qtd_faturada": 80,
+    "qtd_item": 80,
+    "nota": "27768",
+    "vlr_un": 22.95,
+    "vlr_liq_item": 1836,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 55.08,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-11-19",
     "dt_faturam": "2026-11-19",
     "produto": "17256",
@@ -123337,6 +123769,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17258",
+    "desc_completa": "DENVER BEGE",
+    "pedido": "8312",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "966",
+    "razao_social": "E.M.P CALCADOS LTDA",
+    "qtd_faturada": 119,
+    "qtd_item": 120,
+    "nota": "27768",
+    "vlr_un": 22.95,
+    "vlr_liq_item": 2754,
+    "sig_emp": "SMT",
+    "posicao_item": "Parcialmente faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 82.62,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-07-24",
     "dt_faturam": "2026-07-28",
     "produto": "17260",
@@ -123357,7 +123813,7 @@
     "representante": "17",
     "abreviacao": "SILVANO",
     "vlr_comissao_rep": 0.94,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123381,7 +123837,7 @@
     "representante": "16",
     "abreviacao": "FERNANDO",
     "vlr_comissao_rep": 0.78,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123405,7 +123861,7 @@
     "representante": "18",
     "abreviacao": "GREICE",
     "vlr_comissao_rep": 0.9,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123429,7 +123885,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 0.75,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123453,7 +123909,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 0.75,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123477,7 +123933,7 @@
     "representante": "8",
     "abreviacao": "MARCELO",
     "vlr_comissao_rep": 1.38,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123501,7 +123957,7 @@
     "representante": "16",
     "abreviacao": "FERNANDO",
     "vlr_comissao_rep": 1.87,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123525,7 +123981,7 @@
     "representante": "16",
     "abreviacao": "FERNANDO",
     "vlr_comissao_rep": 3.29,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123549,7 +124005,7 @@
     "representante": "17",
     "abreviacao": "SILVANO",
     "vlr_comissao_rep": 18.87,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123573,7 +124029,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 11.85,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123597,7 +124053,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 25.47,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123621,7 +124077,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 25.47,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123645,7 +124101,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.2,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123669,7 +124125,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123693,7 +124149,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123717,7 +124173,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123741,7 +124197,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123765,7 +124221,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123789,7 +124245,7 @@
     "representante": "16",
     "abreviacao": "FERNANDO",
     "vlr_comissao_rep": 41.93,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123813,7 +124269,7 @@
     "representante": "23",
     "abreviacao": "DIEGO",
     "vlr_comissao_rep": 53.01,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123837,7 +124293,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 54.05,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123861,7 +124317,7 @@
     "representante": "23",
     "abreviacao": "DIEGO",
     "vlr_comissao_rep": 36.72,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123885,7 +124341,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 82.62,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123909,7 +124365,7 @@
     "representante": "23",
     "abreviacao": "DIEGO",
     "vlr_comissao_rep": 100.63,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123933,7 +124389,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 0.75,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123957,7 +124413,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 6.91,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -123981,7 +124437,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 12.51,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -124005,7 +124461,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 98.78,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -124249,6 +124705,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "17306",
+    "desc_completa": "MADISON OFF WHITE",
+    "pedido": "8301",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "485",
+    "razao_social": "CM INDUSTRIA DE CALCADOS LTDA",
+    "qtd_faturada": 5,
+    "qtd_item": 5,
+    "nota": "27765",
+    "vlr_un": 27.95,
+    "vlr_liq_item": 139.75,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 4.19,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-08-26",
     "dt_faturam": "2026-08-28",
     "produto": "17306",
@@ -124394,7 +124874,7 @@
   {
     "fonte_comercial": "STK",
     "dt_entrada": "2026-11-25",
-    "dt_faturam": "2026-11-25",
+    "dt_faturam": "2026-12-07",
     "produto": "17307",
     "desc_completa": "MADISON CAFE",
     "pedido": "8134",
@@ -124404,15 +124884,15 @@
     "cliente": "485",
     "razao_social": "CM INDUSTRIA DE CALCADOS LTDA",
     "qtd_faturada": 257.5,
-    "qtd_item": 260,
+    "qtd_item": 257.5,
     "nota": "27738",
     "vlr_un": 27.95,
-    "vlr_liq_item": 7267,
+    "vlr_liq_item": 7197.12,
     "sig_emp": "SMT",
-    "posicao_item": "Parcialmente faturado",
+    "posicao_item": "Faturado",
     "representante": "8",
     "abreviacao": "MARCELO",
-    "vlr_comissao_rep": 218.01,
+    "vlr_comissao_rep": 215.91,
     "cod_altern_1": "INVERNO 2027"
   },
   {
@@ -125617,6 +126097,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17333",
+    "desc_completa": "DALLAS BEGE",
+    "pedido": "8312",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "966",
+    "razao_social": "E.M.P CALCADOS LTDA",
+    "qtd_faturada": 23,
+    "qtd_item": 40,
+    "nota": "27768",
+    "vlr_un": 33.95,
+    "vlr_liq_item": 1358,
+    "sig_emp": "SMT",
+    "posicao_item": "Parcialmente faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 40.74,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-12-01",
     "dt_faturam": "2026-12-02",
     "produto": "17333",
@@ -125630,6 +126134,30 @@
     "qtd_faturada": 30,
     "qtd_item": 30,
     "nota": "27597",
+    "vlr_un": 39.95,
+    "vlr_liq_item": 1198.5,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "5",
+    "abreviacao": "JOCENEI",
+    "vlr_comissao_rep": 35.96,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-03",
+    "dt_faturam": "2026-12-08",
+    "produto": "17333",
+    "desc_completa": "DALLAS BEGE",
+    "pedido": "8263",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "31",
+    "razao_social": "CALCADOS BEBECE LTDA",
+    "qtd_faturada": 30,
+    "qtd_item": 30,
+    "nota": "27743",
     "vlr_un": 39.95,
     "vlr_liq_item": 1198.5,
     "sig_emp": "SMT",
@@ -125661,6 +126189,30 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 45.89,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-11-30",
+    "dt_faturam": "2026-12-08",
+    "produto": "17333",
+    "desc_completa": "DALLAS BEGE",
+    "pedido": "8184",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "974",
+    "razao_social": "RHP- INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 39,
+    "qtd_item": 40,
+    "nota": "27763",
+    "vlr_un": 33.95,
+    "vlr_liq_item": 1358,
+    "sig_emp": "SMT",
+    "posicao_item": "Parcialmente faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 40.74,
     "cod_altern_1": "VERAO 2028"
   },
   {
@@ -125925,6 +126477,54 @@
     "representante": "8",
     "abreviacao": "MARCELO",
     "vlr_comissao_rep": 5.09,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-03",
+    "dt_faturam": "2026-12-08",
+    "produto": "17334",
+    "desc_completa": "DALLAS CONHAQUE",
+    "pedido": "8263",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "31",
+    "razao_social": "CALCADOS BEBECE LTDA",
+    "qtd_faturada": 5,
+    "qtd_item": 5,
+    "nota": "27743",
+    "vlr_un": 39.95,
+    "vlr_liq_item": 199.75,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "5",
+    "abreviacao": "JOCENEI",
+    "vlr_comissao_rep": 5.99,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-11-30",
+    "dt_faturam": "2026-12-08",
+    "produto": "17334",
+    "desc_completa": "DALLAS CONHAQUE",
+    "pedido": "8184",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "974",
+    "razao_social": "RHP- INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 10,
+    "qtd_item": 10,
+    "nota": "27763",
+    "vlr_un": 33.95,
+    "vlr_liq_item": 339.5,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 10.19,
     "cod_altern_1": "VERAO 2028"
   },
   {
@@ -126337,6 +126937,54 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-02",
+    "dt_faturam": "2026-12-08",
+    "produto": "17337",
+    "desc_completa": "DALLAS CAFE",
+    "pedido": "8251",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "984",
+    "razao_social": "IND.COM.DE CALC.S SANTOS LTDA",
+    "qtd_faturada": 1,
+    "qtd_item": 1,
+    "nota": "27711",
+    "vlr_un": 33.95,
+    "vlr_liq_item": 33.95,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 1.02,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17337",
+    "desc_completa": "DALLAS CAFE",
+    "pedido": "8329",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "193",
+    "razao_social": "CALCADOS ITAMBE LTDA.",
+    "qtd_faturada": 1,
+    "qtd_item": 1,
+    "nota": "27762",
+    "vlr_un": 35.96,
+    "vlr_liq_item": 35.96,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 1.26,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-08-07",
     "dt_faturam": "2026-08-10",
     "produto": "17337",
@@ -126457,6 +127105,54 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-03",
+    "dt_faturam": "2026-12-08",
+    "produto": "17337",
+    "desc_completa": "DALLAS CAFE",
+    "pedido": "8263",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "31",
+    "razao_social": "CALCADOS BEBECE LTDA",
+    "qtd_faturada": 30,
+    "qtd_item": 30,
+    "nota": "27743",
+    "vlr_un": 39.95,
+    "vlr_liq_item": 1198.5,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "5",
+    "abreviacao": "JOCENEI",
+    "vlr_comissao_rep": 35.96,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-11-30",
+    "dt_faturam": "2026-12-08",
+    "produto": "17337",
+    "desc_completa": "DALLAS CAFE",
+    "pedido": "8184",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "974",
+    "razao_social": "RHP- INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 37.5,
+    "qtd_item": 40,
+    "nota": "27763",
+    "vlr_un": 33.95,
+    "vlr_liq_item": 1358,
+    "sig_emp": "SMT",
+    "posicao_item": "Parcialmente faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 40.74,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-11-24",
     "dt_faturam": "2026-11-24",
     "produto": "17337",
@@ -126477,6 +127173,54 @@
     "representante": "23",
     "abreviacao": "DIEGO",
     "vlr_comissao_rep": 40.74,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "17337",
+    "desc_completa": "DALLAS CAFE",
+    "pedido": "8297",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "1075",
+    "razao_social": "CLARINNI CALCADOS LTDA",
+    "qtd_faturada": 60,
+    "qtd_item": 60,
+    "nota": "27748",
+    "vlr_un": 39.95,
+    "vlr_liq_item": 2397,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "5",
+    "abreviacao": "JOCENEI",
+    "vlr_comissao_rep": 71.91,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17337",
+    "desc_completa": "DALLAS CAFE",
+    "pedido": "8312",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "966",
+    "razao_social": "E.M.P CALCADOS LTDA",
+    "qtd_faturada": 60.5,
+    "qtd_item": 80,
+    "nota": "27768",
+    "vlr_un": 33.95,
+    "vlr_liq_item": 2716,
+    "sig_emp": "SMT",
+    "posicao_item": "Parcialmente faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 81.48,
     "cod_altern_1": "VERAO 2028"
   },
   {
@@ -126601,6 +127345,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17338",
+    "desc_completa": "DALLAS PRETO",
+    "pedido": "8329",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "193",
+    "razao_social": "CALCADOS ITAMBE LTDA.",
+    "qtd_faturada": 1,
+    "qtd_item": 1,
+    "nota": "27762",
+    "vlr_un": 35.96,
+    "vlr_liq_item": 35.96,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 1.26,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-10-16",
     "dt_faturam": "2026-10-16",
     "produto": "17338",
@@ -126626,6 +127394,30 @@
   {
     "fonte_comercial": "STK",
     "dt_entrada": "2026-12-03",
+    "dt_faturam": "2026-12-08",
+    "produto": "17338",
+    "desc_completa": "DALLAS PRETO",
+    "pedido": "8263",
+    "cfop": "5101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "31",
+    "razao_social": "CALCADOS BEBECE LTDA",
+    "qtd_faturada": 30,
+    "qtd_item": 30,
+    "nota": "27743",
+    "vlr_un": 39.95,
+    "vlr_liq_item": 1198.5,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "5",
+    "abreviacao": "JOCENEI",
+    "vlr_comissao_rep": 35.96,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-03",
     "dt_faturam": "2026-12-04",
     "produto": "17338",
     "desc_completa": "DALLAS PRETO",
@@ -126645,6 +127437,54 @@
     "representante": "5",
     "abreviacao": "JOCENEI",
     "vlr_comissao_rep": 35.96,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-11-30",
+    "dt_faturam": "2026-12-08",
+    "produto": "17338",
+    "desc_completa": "DALLAS PRETO",
+    "pedido": "8184",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "974",
+    "razao_social": "RHP- INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 40,
+    "qtd_item": 40,
+    "nota": "27763",
+    "vlr_un": 33.95,
+    "vlr_liq_item": 1358,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 40.74,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17338",
+    "desc_completa": "DALLAS PRETO",
+    "pedido": "8312",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "966",
+    "razao_social": "E.M.P CALCADOS LTDA",
+    "qtd_faturada": 40,
+    "qtd_item": 40,
+    "nota": "27768",
+    "vlr_un": 33.95,
+    "vlr_liq_item": 1358,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 40.74,
     "cod_altern_1": "VERAO 2028"
   },
   {
@@ -127100,6 +127940,30 @@
     "posicao_item": "Faturado",
     "representante": "11",
     "abreviacao": "MARCIANO",
+    "vlr_comissao_rep": 55.08,
+    "cod_altern_1": "INVERNO 2027"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "17416",
+    "desc_completa": "DENVER NUDE",
+    "pedido": "8312",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "966",
+    "razao_social": "E.M.P CALCADOS LTDA",
+    "qtd_faturada": 80,
+    "qtd_item": 80,
+    "nota": "27768",
+    "vlr_un": 22.95,
+    "vlr_liq_item": 1836,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
     "vlr_comissao_rep": 55.08,
     "cod_altern_1": "INVERNO 2027"
   },
@@ -128253,7 +129117,7 @@
     "representante": "16",
     "abreviacao": "FERNANDO",
     "vlr_comissao_rep": 0.37,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128277,7 +129141,7 @@
     "representante": "16",
     "abreviacao": "FERNANDO",
     "vlr_comissao_rep": 0.78,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128301,7 +129165,7 @@
     "representante": "18",
     "abreviacao": "GREICE",
     "vlr_comissao_rep": 0.9,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128325,7 +129189,7 @@
     "representante": "14",
     "abreviacao": "TELEVENDAS",
     "vlr_comissao_rep": 0.12,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128349,7 +129213,7 @@
     "representante": "17",
     "abreviacao": "SILVANO",
     "vlr_comissao_rep": 0.69,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128373,7 +129237,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 0.75,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128397,7 +129261,7 @@
     "representante": "14",
     "abreviacao": "TELEVENDAS",
     "vlr_comissao_rep": 0.5,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128421,7 +129285,7 @@
     "representante": "16",
     "abreviacao": "FERNANDO",
     "vlr_comissao_rep": 3.29,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128445,7 +129309,7 @@
     "representante": "17",
     "abreviacao": "SILVANO",
     "vlr_comissao_rep": 18.87,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128469,7 +129333,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 26.51,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128493,7 +129357,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 26.85,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128517,7 +129381,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 26.85,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128541,7 +129405,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 13.01,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128565,7 +129429,7 @@
     "representante": "16",
     "abreviacao": "FERNANDO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128589,7 +129453,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128613,7 +129477,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 13.17,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128637,7 +129501,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128661,7 +129525,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 13.17,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128685,7 +129549,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 13.17,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128709,7 +129573,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128733,7 +129597,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 27.54,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128757,7 +129621,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 26.01,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128781,7 +129645,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 39.51,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128805,7 +129669,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 39.51,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128829,7 +129693,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 39.49,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128853,7 +129717,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 52.52,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128877,7 +129741,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 137.7,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128901,7 +129765,7 @@
     "representante": "11",
     "abreviacao": "MARCIANO",
     "vlr_comissao_rep": 165.24,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128925,7 +129789,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 105.36,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128949,7 +129813,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 105.36,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128973,7 +129837,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 118.37,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -128997,7 +129861,7 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 118.37,
-    "cod_altern_1": "INVERNO 2027"
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -130273,6 +131137,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20000",
+    "desc_completa": "NAPA MADRID PRETO - PU 0.9MM",
+    "pedido": "8308",
+    "cfop": "5102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "348",
+    "razao_social": "KAZAN INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 2,
+    "qtd_item": 2,
+    "nota": "27746",
+    "vlr_un": 22.96,
+    "vlr_liq_item": 45.92,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 1.61,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-11-23",
     "dt_faturam": "2026-12-02",
     "produto": "20000",
@@ -130293,6 +131181,30 @@
     "representante": "14",
     "abreviacao": "TELEVENDAS",
     "vlr_comissao_rep": 0.57,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20000",
+    "desc_completa": "NAPA MADRID PRETO - PU 0.9MM",
+    "pedido": "8282",
+    "cfop": "5102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "734",
+    "razao_social": "CONEXA FABRICACAO DE BOLSAS LTDA",
+    "qtd_faturada": 3,
+    "qtd_item": 3,
+    "nota": "27745",
+    "vlr_un": 22.96,
+    "vlr_liq_item": 68.88,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 2.41,
     "cod_altern_1": "CLASSICO"
   },
   {
@@ -131809,6 +132721,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-08",
+    "dt_faturam": "2026-12-08",
+    "produto": "20000",
+    "desc_completa": "NAPA MADRID PRETO - PU 0.9MM",
+    "pedido": "8330",
+    "cfop": "6102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "1283",
+    "razao_social": "D SLUMBRE SHOES LTDA",
+    "qtd_faturada": 560,
+    "qtd_item": 560,
+    "nota": "27769",
+    "vlr_un": 18.95,
+    "vlr_liq_item": 10612,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "7",
+    "abreviacao": "CLEMILSON",
+    "vlr_comissao_rep": 318.36,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-08-27",
     "dt_faturam": "2026-08-28",
     "produto": "20000",
@@ -132477,6 +133413,54 @@
     "representante": "5",
     "abreviacao": "JOCENEI",
     "vlr_comissao_rep": 0.75,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20002",
+    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
+    "pedido": "8308",
+    "cfop": "5102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "348",
+    "razao_social": "KAZAN INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 2,
+    "qtd_item": 2,
+    "nota": "27746",
+    "vlr_un": 22.96,
+    "vlr_liq_item": 45.92,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 1.61,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20002",
+    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
+    "pedido": "8282",
+    "cfop": "5102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "734",
+    "razao_social": "CONEXA FABRICACAO DE BOLSAS LTDA",
+    "qtd_faturada": 3,
+    "qtd_item": 3,
+    "nota": "27745",
+    "vlr_un": 22.96,
+    "vlr_liq_item": 68.88,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 2.41,
     "cod_altern_1": "CLASSICO"
   },
   {
@@ -134065,6 +135049,54 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20005",
+    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
+    "pedido": "8308",
+    "cfop": "5102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "348",
+    "razao_social": "KAZAN INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 2,
+    "qtd_item": 2,
+    "nota": "27746",
+    "vlr_un": 22.96,
+    "vlr_liq_item": 45.92,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 1.61,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20005",
+    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
+    "pedido": "8282",
+    "cfop": "5102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "734",
+    "razao_social": "CONEXA FABRICACAO DE BOLSAS LTDA",
+    "qtd_faturada": 3,
+    "qtd_item": 3,
+    "nota": "27745",
+    "vlr_un": 22.96,
+    "vlr_liq_item": 68.88,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 2.41,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-04-28",
     "dt_faturam": "2026-04-28",
     "produto": "20005",
@@ -134493,6 +135525,54 @@
     "representante": "5",
     "abreviacao": "JOCENEI",
     "vlr_comissao_rep": 1.5,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20011",
+    "desc_completa": "NAPA MADRID CAFE - PU 0.9MM",
+    "pedido": "8308",
+    "cfop": "5102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "348",
+    "razao_social": "KAZAN INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 2,
+    "qtd_item": 2,
+    "nota": "27746",
+    "vlr_un": 22.96,
+    "vlr_liq_item": 45.92,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 1.61,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20011",
+    "desc_completa": "NAPA MADRID CAFE - PU 0.9MM",
+    "pedido": "8282",
+    "cfop": "5102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "734",
+    "razao_social": "CONEXA FABRICACAO DE BOLSAS LTDA",
+    "qtd_faturada": 3,
+    "qtd_item": 3,
+    "nota": "27745",
+    "vlr_un": 22.96,
+    "vlr_liq_item": 68.88,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "21",
+    "abreviacao": "ONE WAY",
+    "vlr_comissao_rep": 2.41,
     "cod_altern_1": "CLASSICO"
   },
   {
@@ -143761,6 +144841,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "20016",
+    "desc_completa": "NAPA LINHO DAKAR CARAMELO - PU 0.9MM",
+    "pedido": "8307",
+    "cfop": "6102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "984",
+    "razao_social": "IND.COM.DE CALC.S SANTOS LTDA",
+    "qtd_faturada": 10,
+    "qtd_item": 10,
+    "nota": "27764",
+    "vlr_un": 31.95,
+    "vlr_liq_item": 319.5,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 9.59,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-04-27",
     "dt_faturam": "2026-04-28",
     "produto": "20016",
@@ -149037,6 +150141,30 @@
     "representante": "7",
     "abreviacao": "CLEMILSON",
     "vlr_comissao_rep": 113.23,
+    "cod_altern_1": "CLASSICO"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-08",
+    "dt_faturam": "2026-12-08",
+    "produto": "20035",
+    "desc_completa": "NAPA BARI OFF WHITE - PU 0.7MM",
+    "pedido": "8330",
+    "cfop": "6102",
+    "grupo": 39,
+    "subgrupo": 40,
+    "cliente": "1283",
+    "razao_social": "D SLUMBRE SHOES LTDA",
+    "qtd_faturada": 520,
+    "qtd_item": 520,
+    "nota": "27769",
+    "vlr_un": 26.95,
+    "vlr_liq_item": 14014,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "7",
+    "abreviacao": "CLEMILSON",
+    "vlr_comissao_rep": 210.21,
     "cod_altern_1": "CLASSICO"
   },
   {
@@ -157969,6 +159097,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "30090",
+    "desc_completa": "DENVER CONHAQUE",
+    "pedido": "8312",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "966",
+    "razao_social": "E.M.P CALCADOS LTDA",
+    "qtd_faturada": 120,
+    "qtd_item": 120,
+    "nota": "27768",
+    "vlr_un": 22.95,
+    "vlr_liq_item": 2754,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
+    "vlr_comissao_rep": 82.62,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-07-20",
     "dt_faturam": "2026-07-21",
     "produto": "30095",
@@ -158133,6 +159285,30 @@
     "representante": "5",
     "abreviacao": "JOCENEI",
     "vlr_comissao_rep": 1.68,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-07",
+    "dt_faturam": "2026-12-08",
+    "produto": "30095",
+    "desc_completa": "BORGONHA WHISKY",
+    "pedido": "8324",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "1218",
+    "razao_social": "LARA FIORE IND.COM.DE CALC.LTD",
+    "qtd_faturada": 1,
+    "qtd_item": 1,
+    "nota": "27761",
+    "vlr_un": 45.95,
+    "vlr_liq_item": 45.95,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "17",
+    "abreviacao": "SILVANO",
+    "vlr_comissao_rep": 1.38,
     "cod_altern_1": "VERAO 2028"
   },
   {
@@ -159145,6 +160321,30 @@
   },
   {
     "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "30095",
+    "desc_completa": "BORGONHA WHISKY",
+    "pedido": "8307",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "984",
+    "razao_social": "IND.COM.DE CALC.S SANTOS LTDA",
+    "qtd_faturada": 144,
+    "qtd_item": 350,
+    "nota": "27764",
+    "vlr_un": 45.95,
+    "vlr_liq_item": 16082.5,
+    "sig_emp": "SMT",
+    "posicao_item": "Parcialmente faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 482.48,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
     "dt_entrada": "2026-08-31",
     "dt_faturam": "2026-09-16",
     "produto": "30095",
@@ -159620,6 +160820,30 @@
     "posicao_item": "Faturado",
     "representante": "17",
     "abreviacao": "SILVANO",
+    "vlr_comissao_rep": 2.76,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-11-30",
+    "dt_faturam": "2026-12-08",
+    "produto": "30096",
+    "desc_completa": "BORGONHA BROWN",
+    "pedido": "8184",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "974",
+    "razao_social": "RHP- INDUSTRIA E COMERCIO LTDA",
+    "qtd_faturada": 2,
+    "qtd_item": 2,
+    "nota": "27763",
+    "vlr_un": 45.95,
+    "vlr_liq_item": 91.9,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "23",
+    "abreviacao": "DIEGO",
     "vlr_comissao_rep": 2.76,
     "cod_altern_1": "VERAO 2028"
   },
@@ -160293,6 +161517,30 @@
     "representante": "4",
     "abreviacao": "CRISTIANO",
     "vlr_comissao_rep": 140.7,
+    "cod_altern_1": "VERAO 2028"
+  },
+  {
+    "fonte_comercial": "STK",
+    "dt_entrada": "2026-12-04",
+    "dt_faturam": "2026-12-08",
+    "produto": "30096",
+    "desc_completa": "BORGONHA BROWN",
+    "pedido": "8307",
+    "cfop": "6101",
+    "grupo": 39,
+    "subgrupo": 41,
+    "cliente": "984",
+    "razao_social": "IND.COM.DE CALC.S SANTOS LTDA",
+    "qtd_faturada": 120,
+    "qtd_item": 120,
+    "nota": "27764",
+    "vlr_un": 45.95,
+    "vlr_liq_item": 5514,
+    "sig_emp": "SMT",
+    "posicao_item": "Faturado",
+    "representante": "8",
+    "abreviacao": "MARCELO",
+    "vlr_comissao_rep": 165.42,
     "cod_altern_1": "VERAO 2028"
   },
   {
