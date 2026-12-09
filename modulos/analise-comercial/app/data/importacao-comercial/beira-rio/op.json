@@ -91,36 +91,6 @@
   },
   {
     "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9278",
-    "produto": "18147",
-    "desc_completa": "NAPA MARSELHA NAVY 1396",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 120,
-    "dt_saida": "2026-12-07",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9280",
-    "produto": "30084",
-    "desc_completa": "NAPA MARSELHA CAMEL 1165",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 2000,
-    "dt_saida": "2026-12-07",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9281",
-    "produto": "30087",
-    "desc_completa": "NAPA MARSELHA CHOCOLATE 1271",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 112,
-    "dt_saida": "2026-12-07",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
     "nro_op": "9284",
     "produto": "9902",
     "desc_completa": "METALIZADO NANCY PU 1.0 PRATA",
@@ -134,16 +104,6 @@
     "nro_op": "9285",
     "produto": "9895",
     "desc_completa": "METALIZADO NANCY PU 1.0 OURO ROSADO",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 200,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9286",
-    "produto": "17561",
-    "desc_completa": "METALIZADO TRAMADO BERLIM DOURADO",
     "grupo": "BEIRA RIO",
     "qtd_produzir": 200,
     "dt_saida": "2026-12-04",
@@ -166,46 +126,6 @@
     "desc_completa": "NAPA MALAGA NUDE 658",
     "grupo": "BEIRA RIO",
     "qtd_produzir": 300,
-    "dt_saida": "2026-12-08",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9322",
-    "produto": "17561",
-    "desc_completa": "METALIZADO TRAMADO BERLIM DOURADO",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 300,
-    "dt_saida": "2026-12-08",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9323",
-    "produto": "17001",
-    "desc_completa": "NAPA MARSELHA PRETO",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 727.5,
-    "dt_saida": "2026-12-08",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9324",
-    "produto": "18127",
-    "desc_completa": "NAPA MARSELHA CHERRY 1590",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 400,
-    "dt_saida": "2026-12-08",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9326",
-    "produto": "18120",
-    "desc_completa": "NAPA MARSELHA VERDE RIVIERA 1573",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 141.5,
     "dt_saida": "2026-12-08",
     "abreviacao": ""
   },
@@ -367,6 +287,16 @@
     "grupo": "BEIRA RIO",
     "qtd_produzir": 200,
     "dt_saida": "2026-12-09",
+    "abreviacao": ""
+  },
+  {
+    "fonte_comercial": "BEIRA_RIO",
+    "nro_op": "9420",
+    "produto": "18148",
+    "desc_completa": "NAPA MAXXI POA PRETO 01  BRANCO 99",
+    "grupo": "BEIRA RIO",
+    "qtd_produzir": 200,
+    "dt_saida": "2026-12-11",
     "abreviacao": ""
   }
 ]
