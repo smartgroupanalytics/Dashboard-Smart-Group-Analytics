@@ -485,29 +485,41 @@ const v20Code=s=>String(s).trim().toUpperCase().replace(/^SMT02_/, '');
 const v20ValidCode=s=>s.length<=40&&/^[A-Z0-9]+(-[A-Z0-9]+){2,4}$/.test(s);
 const v20Admin=()=>auth?.currentUser?.uid===V20_ADMIN&&activeUid===V20_ADMIN;
 const v20Can=()=>!!activeUid&&auth?.currentUser?.uid===activeUid&&v20Ready('config')&&(v20Admin()||(Array.isArray(v20Snapshots.config.data()?.operadorUids)&&v20Snapshots.config.data().operadorUids.includes(activeUid))); 
+const v21CanCreatePosition=()=>v20Admin()||(v20Can()&&Array.isArray(v20Snapshots.config.data()?.cadastroUids)&&v20Snapshots.config.data().cadastroUids.includes(activeUid));
+const almox3Pronto=()=>v20Ready('config')&&v20Snapshots.config.data()?.controleOcupacao===true;
+function almox3Somar(t,ref,endereco,vinculo,delta){
+ const n=endereco?.vinculosAtivos;
+ if(!Number.isInteger(n)||n+delta<0)throw Error('Posição ainda não conferida. Nenhum vínculo foi alterado.');
+ t.update(ref,{vinculosAtivos:n+delta,ultimoVinculoAlmox:vinculo});
+}
 const v20Fresh=()=>navigator.onLine&&!!published&&latest.meta?.data()?.sha256===published&&['meta','products','lots'].every(k=>latest[k]&&!latest[k].metadata.fromCache)&&Date.now()-Date.parse(data.consultadoEm)<=15*60000&&Date.now()>=Date.parse(data.consultadoEm)-60000;
-const v20LinksForProduct=p=>[...new Set(v20Rows('links').filter(r=>r.codigoProduto===p.codigo&&r.local===p.local).map(r=>r.enderecoId.replace(/^SMT02_/,'')))].sort();
-const v20LinksForLot=l=>[...new Set(v20Rows('links').filter(r=>r.loteDocId==='SMT02L'+l.loteId).map(r=>r.enderecoId.replace(/^SMT02_/,'')))].sort();
+const v21LinksAtivos=()=>v20Rows('links').filter(r=>r.ativo!==false);
+const v21CanCorrect=()=>v21CanCreatePosition()&&v20Ready('corrections')&&almox3Pronto();
+const v20LinksForProduct=p=>[...new Set(v21LinksAtivos().filter(r=>r.codigoProduto===p.codigo&&r.local===p.local).map(r=>r.enderecoId.replace(/^SMT02_/,'')))].sort();
+const v20LinksForLot=l=>[...new Set(v21LinksAtivos().filter(r=>r.loteDocId==='SMT02L'+l.loteId).map(r=>r.enderecoId.replace(/^SMT02_/,'')))].sort();
 function v20RefreshUI(){
- const live=v20Ready('links'), hist=v20Ready('history'),addresses=v20Rows('addresses'),links=v20Rows('links'),history=v20Rows('history');
+ const live=v20Ready('links'), hist=v20Ready('history'),addresses=v20Rows('addresses'),links=v21LinksAtivos(),history=v20Rows('history').concat(v20Rows('corrections').map(r=>({codigoProduto:'',pi:r.lote,enderecoId:[r.origem,r.destino].filter(Boolean).join(' → '),criadoPorUid:r.autor,criadoEm:r.hora,loteDocId:r.lote,correction:r.tipo})));
  const activeLots=new Set(data.lotes.filter(l=>l.saldoFisico>0).map(l=>'SMT02L'+l.loteId));
  const n=new Set(links.filter(r=>activeLots.has(r.loteDocId)).map(r=>r.loteDocId)).size;
  $('kpiEnd').textContent=live?integer(n):'—';$('barEnd').style.width=live&&activeLots.size?100*n/activeLots.size+'%':'0%';
  $('kpiMov').textContent=hist?integer(history.filter(r=>r.criadoEm?.toDate&&day(r.criadoEm.toDate())===day(Date.now())).length):'—';
- $('v20Master').hidden=!v20Admin();$('v20Master').disabled=v20Busy||!navigator.onLine||!v20Ready('addresses');
+ $('v20Master').hidden=!v21CanCreatePosition();$('v20Master').disabled=v20Busy||!navigator.onLine||!v20Ready('addresses');
  $('scanAddress').disabled=!(v20Can()&&v20Fresh()&&scanHit&&v20Ready('addresses')&&!v20Busy);
  for(const id of ['v20Scan','v20Pos','v20Confirm','v20Code','v20MasterConfirm'])$(id).disabled=v20Busy;
  $('v20Commit').disabled=!(v20Can()&&v20Fresh()&&v20Ready('addresses')&&v20Ready('links')&&v20Hit?.hash===published&&!v20Busy);
- $('v20MasterCommit').disabled=!(v20Admin()&&navigator.onLine&&v20Ready('addresses')&&!v20Busy);
+ $('v20MasterCommit').disabled=!(v21CanCreatePosition()&&almox3Pronto()&&navigator.onLine&&v20Ready('addresses')&&!v20Busy);
  if(v20Hit&&v20Hit.hash!==published&&!v20Busy){v20Hit=null;$('v20Save').hidden=true;$('v20Msg').textContent='Nova extração SIGER recebida. Consulte a PI novamente.';}
  $('v20Positions').innerHTML=addresses.filter(a=>a.ativo===true).map(a=>`<option value="${esc(a.codigo)}"></option>`).join('');
- $('v20MasterList').innerHTML=addresses.map(a=>`<div>${esc(a.codigo)} · ${a.ativo?'Ativo':'Inativo'}</div>`).join('')||'Nenhuma posição cadastrada.';
+ const posHist=v20Rows('positionEvents').sort((a,b)=>(b.hora?.seconds||0)-(a.hora?.seconds||0));
+ $('v20MasterList').innerHTML=(addresses.map(a=>`<div>${esc(a.codigo)} · ${a.ativo?'Ativo':'Inativo'}${a.ativo&&v21CanCorrect()&&a.vinculosAtivos===0?
+   '<button type="button" class="textButton" data-acao-pos="renomear" data-id="'+esc(a.id)+'">Renomear</button> <button type="button" class="textButton" data-acao-pos="inativar" data-id="'+esc(a.id)+'">Inativar</button>':''}</div>`).join('')||'Nenhuma posição cadastrada.')
+   +(posHist.length?'<details><summary>Histórico de posições</summary>'+posHist.slice(0,30).map(e=>'<div>'+esc(e.tipo)+' · '+esc(e.origem)+(e.destino?' → '+esc(e.destino):'')+' · '+esc(e.hora?.toDate?date(e.hora.toDate()):'')+' · '+esc(e.autor)+'</div>').join('')+'</details>':'');
  $('opsHint').textContent=tab==='counts'?'Inventário permanece bloqueado.':!live||!hist?'Aguardando confirmação do servidor para os registros operacionais.':`Piloto ALMOX · ${links.length} vínculos físicos · sem metragem por posição · ${v20Can()?'Operador autorizado':'Somente consulta'}. Registros de lotes que saíram do estoque permanecem no histórico.`;
  const rows=tab==='history'?history:links;
- $('opsTable').innerHTML=tab==='counts'?'Ainda não habilitado.':(!live||!hist?'Dados operacionais não confirmados.':`<table><thead><tr><th>Produto</th><th>PI</th><th>Posição</th><th>Data / hora</th><th>Operador (UID)</th><th>Situação SIGER</th></tr></thead><tbody>${rows.slice().sort((a,b)=>(b.criadoEm?.seconds||0)-(a.criadoEm?.seconds||0)).map(r=>`<tr><td>${esc(r.codigoProduto)}</td><td>${esc(r.pi)}</td><td>${esc(r.enderecoId)}</td><td>${esc(r.criadoEm?.toDate?date(r.criadoEm.toDate()):'Pendente')}</td><td>${esc(r.criadoPorUid)}</td><td>${activeLots.has(r.loteDocId)?'Lote ativo':'Fora do saldo ativo'}</td></tr>`).join('')||'<tr><td colspan="6">Nenhum registro ainda.</td></tr>'}</tbody></table>`);
+ $('opsTable').innerHTML=tab==='counts'?'Ainda não habilitado.':(!live||!hist?'Dados operacionais não confirmados.':`<table><thead><tr><th>Produto</th><th>PI</th><th>Posição</th><th>Data / hora</th><th>Operador (UID)</th><th>Situação SIGER</th>${tab!=='history'&&v21CanCorrect()?'<th>Ações</th>':''}</tr></thead><tbody>${rows.slice().sort((a,b)=>(b.criadoEm?.seconds||0)-(a.criadoEm?.seconds||0)).map(r=>`<tr><td>${esc(r.codigoProduto)}</td><td>${esc(r.pi)}</td><td>${esc(r.enderecoId)}</td><td>${esc(r.criadoEm?.toDate?date(r.criadoEm.toDate()):'Pendente')}</td><td>${esc(r.criadoPorUid)}</td><td>${r.correction?esc(r.correction):(activeLots.has(r.loteDocId)?'Lote ativo':'Fora do saldo ativo')}</td>${tab!=='history'&&v21CanCorrect()?'<td><button class="secondaryAction" type="button" data-corrigir="MOVER" data-id="'+esc(r.id)+'">Mover</button><button class="secondaryAction" type="button" data-corrigir="REMOVER" data-id="'+esc(r.id)+'">Remover vínculo</button></td>':''}</tr>`).join('')||'<tr><td colspan="6">Nenhum registro ainda.</td></tr>'}</tbody></table>`);
 }
 function v20Listen(g){
- const refs={config:F.doc(db,'wms_config','enderecamento'),addresses:F.collection(db,'wms_enderecos'),links:F.collection(db,'wms_enderecamentos'),history:F.collection(db,'wms_movimentacoes')};
+ const refs={config:F.doc(db,'wms_config','enderecamento'),addresses:F.collection(db,'wms_enderecos'),links:F.collection(db,'wms_enderecamentos'),history:F.collection(db,'wms_movimentacoes'),corrections:F.collection(db,'wms_almox_correcoes'),positionEvents:F.collection(db,'wms_almox_posicoes_eventos')};
  for(const [k,ref] of Object.entries(refs))stops.push(F.onSnapshot(ref,{includeMetadataChanges:true},snap=>{if(g!==epoch)return;v20Snapshots[k]=snap;if(published){if(k==='links')renderTable();v20RefreshUI();}},err=>{if(g!==epoch)return;delete v20Snapshots[k];if(published)v20RefreshUI();console.warn('WMS operacional:',k,err.code); }));
 }
 function v20Select(raw){
@@ -534,17 +546,105 @@ $('v20Save').onsubmit=async e=>{e.preventDefault();if(v20Busy)return;const h=v20
  const ref=(c,i)=>F.doc(db,c,i),pr=ref('wms_produtos',produtoId),lr=ref('wms_lotes',loteDocId),ar=ref('wms_enderecos',enderecoId),mr=ref('wms_sincronizacao','atual'),vr=ref('wms_enderecamentos',id),hr=ref('wms_movimentacoes',id);
  const [ps,ls,as,ms,vs,hs]=await Promise.all([pr,lr,ar,mr,vr,hr].map(r=>t.get(r)));
  if(auth.currentUser?.uid!==uid||activeUid!==uid)throw Error('Sessão alterada.');
- if(vs.exists()||hs.exists())throw Error('Vínculo já existe. Consulte o histórico; não repita.');
+  const arquivado=vs.exists()&&vs.data().ativo===false;
+  if((vs.exists()&&!arquivado)||(!vs.exists()&&hs.exists()))throw Error('Vínculo já existe. Consulte o histórico; não repita.');
  const p=ps.data(),l=ls.data(),a=as.data(),m=ms.data(),c=m?.conferenciaLotes?.[h.index];
  if(!m||m.status!=='CONCLUIDO'||m.sha256!==h.hash||!Number.isFinite(Date.parse(m.consultadoEm))||Date.now()-Date.parse(m.consultadoEm)>900000||!c||c.codigo!==h.p.codigo||c.conciliado!==true||typeof c.divergenciaReserva!=='number'||Math.abs(c.divergenciaReserva)>=0.0001)throw Error('Extração ou conciliação mudou. Consulte a PI novamente.');
  if(!p||p.empresa!=='SMT'||p.local!==2||p.categoria!=='BASES'||p.codigo!==h.p.codigo||p.saldoFisico<=0||!l||l.empresa!=='SMT'||l.local!==2||l.codigo!==p.codigo||l.lote!==h.l.lote||l.saldoFisico<=0||!a||a.empresa!=='SMT'||a.local!==2||a.ativo!==true||a.codigo!==code)throw Error('Produto, PI ou endereço não confirmado no servidor.');
- const d={empresa:'SMT',local:2,produtoId,loteDocId,enderecoId,codigoProduto:p.codigo,pi:l.lote,tipo:'ENDERECAMENTO_INICIAL',criadoEm:F.serverTimestamp(),criadoPorUid:uid,sha256:m.sha256,indiceConferencia:h.index};t.set(vr,d);t.set(hr,d);
+ const d={empresa:'SMT',local:2,produtoId,loteDocId,enderecoId,codigoProduto:p.codigo,pi:l.lote,tipo:'ENDERECAMENTO_INICIAL',criadoEm:F.serverTimestamp(),criadoPorUid:uid,sha256:m.sha256,indiceConferencia:h.index};almox3Somar(t,ar,a,vr.id,1);
+  if(arquivado){
+   if(!v21CanCorrect())throw Error('Reativação requer permissão de correção.');
+   const evento=F.doc(F.collection(db,'wms_almox_correcoes'));
+   t.update(vr,{ativo:true,ultimoEvento:evento.id,sha256:m.sha256,indiceConferencia:h.index});
+   t.set(evento,{tipo:'REATIVAR',lote:loteDocId,origem:'',destino:enderecoId,autor:uid,hora:F.serverTimestamp()});
+  }else{t.set(vr,d);t.set(hr,d);}
  },{maxAttempts:1});if(activeUid===uid){$('v20Msg').textContent='Endereçamento e histórico confirmados pelo Firebase.';$('v20Save').hidden=true;v20Hit=null;$('v20Confirm').checked=false;toast('Endereçamento confirmado.');}}
  catch(err){if(activeUid===uid){$('v20Msg').textContent='Não houve confirmação: '+String(err.code||err.message)+'. Consulte o histórico antes de tentar novamente.';v20Hit=null;$('v20Save').hidden=true;}}finally{v20Busy=false;v20RefreshUI();}};
-$('v20Master').onclick=()=>{if(!v20Admin()||v20Busy)return;$('v20MasterMsg').textContent='';$('v20Code').value='';$('v20MasterConfirm').checked=false;$('v20MasterDialog').showModal();$('v20Code').focus();};
+async function v21CorrigirVinculo(tipo, id, destino=''){
+ if(v20Busy||!v21CanCorrect()||!navigator.onLine)return;
+ const origem=v20Rows('links').find(x=>x.id===id&&x.ativo!==false);
+ if(!origem||origem.empresa!=='SMT'||origem.local!==2)return;
+ if(tipo==='MOVER'&&!v20Fresh()){toast('Aguarde uma extração SIGER atualizada.');return;}
+ if(tipo==='MOVER'&&(!v20ValidCode(destino)||'SMT02_'+destino===origem.enderecoId)){toast('Informe outra posição válida.');return;}
+ const uid=activeUid, hash=published, ref=(c,i)=>F.doc(db,c,i);
+ const ar=F.doc(F.collection(db,'wms_almox_correcoes')), pos=ref('wms_enderecos',origem.enderecoId);
+ const finalId=tipo==='MOVER'?'SMT02_'+destino:'';
+ v20Busy=true;v20RefreshUI();
+ try{
+  await F.runTransaction(db,async t=>{
+   const sr=ref('wms_enderecamentos',id);
+   const [ss,os]=await Promise.all([t.get(sr),t.get(pos)]), s=ss.data();
+   if(!s||s.ativo===false||s.ultimoEvento!==origem.ultimoEvento)throw Error('Vínculo mudou. Atualize a tela.');
+   if(tipo==='MOVER'){
+    const dr=ref('wms_enderecamentos',s.loteDocId+'_'+finalId);
+    const [ds,as,ms]=await Promise.all([dr,ref('wms_enderecos',finalId),ref('wms_sincronizacao','atual')].map(r=>t.get(r)));
+    const m=ms.data(), addr=as.data();
+    if(!addr||addr.ativo!==true||addr.empresa!=='SMT'||addr.local!==2)throw Error('Posição de destino não está ativa.');
+    if(ds.exists()&&ds.data().ativo!==false)throw Error('Este PI já está vinculado ao destino. Nenhum registro mudou.');
+    if(!m||m.sha256!==hash||m.status!=='CONCLUIDO'||!v20Fresh())throw Error('A carga mudou. Atualize a tela.');
+    const i=m.conferenciaLotes.findIndex(c=>c.codigo===s.codigoProduto&&c.conciliado===true&&typeof c.divergenciaReserva==='number'&&Math.abs(c.divergenciaReserva)<0.0001);
+    if(i<0)throw Error('PI não conciliado na carga atual.');
+    if(!v21CanCorrect()||activeUid!==uid)throw Error('Sessão ou permissão mudou.');
+    const dados={ativo:true,ultimoEvento:ar.id,sha256:m.sha256,indiceConferencia:i};
+    almox3Somar(t,ref('wms_enderecos',finalId),addr,dr.id,1);
+    if(ds.exists())t.update(dr,dados);
+    else t.set(dr,{...dados,empresa:'SMT',local:2,produtoId:s.produtoId,loteDocId:s.loteDocId,enderecoId:finalId,codigoProduto:s.codigoProduto,pi:s.pi,tipo:'ENDERECAMENTO_INICIAL',criadoEm:F.serverTimestamp(),criadoPorUid:uid});
+   }
+   if(!v21CanCorrect()||activeUid!==uid)throw Error('Sessão ou permissão mudou.');
+   almox3Somar(t,pos,os.data(),sr.id,-1);
+   t.update(sr,{ativo:false,ultimoEvento:ar.id});
+   t.set(ar,{tipo,lote:s.loteDocId,origem:s.enderecoId,destino:finalId,autor:uid,hora:F.serverTimestamp()});
+  },{maxAttempts:1});
+  if(activeUid===uid)toast(tipo==='MOVER'?'Posição corrigida. Histórico mantido.':'Vínculo removido. A posição e o histórico foram mantidos.');
+ }catch(err){if(activeUid===uid)toast('Correção não confirmada: '+String(err.code||err.message)+'. Confira a lista antes de repetir.');}
+ finally{v20Busy=false;v20RefreshUI();}
+}
+$('opsTable').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-corrigir]');if(!b||v20Busy||!v21CanCorrect())return;
+ const id=b.dataset.id, v=v20Rows('links').find(x=>x.id===id&&x.ativo!==false);
+ if(!v)return;
+ if(b.dataset.corrigir==='MOVER'){
+  const entrada=window.prompt('Nova posição para o PI '+v.pi+':');
+  if(entrada===null)return;
+  const destino=v20Code(entrada);
+  if(window.confirm('Mover o vínculo do PI '+v.pi+' de '+v.enderecoId.replace(/^SMT02_/,'')+' para '+destino+'?'))v21CorrigirVinculo('MOVER',id,destino);
+ }else if(window.confirm('Remover somente este vínculo do PI '+v.pi+'? A posição e o histórico serão mantidos.'))v21CorrigirVinculo('REMOVER',id);
+});
+
+async function almox3EditarPosicao(id, destino=''){
+ if(v20Busy||!navigator.onLine||!v21CanCorrect()||!almox3Pronto())return;
+ if(destino&&(!v20ValidCode(destino)||id==='SMT02_'+destino)){toast('Informe um código novo válido.');return;}
+ const uid=activeUid, src=F.doc(db,'wms_enderecos',id);
+ const dest=destino?F.doc(db,'wms_enderecos','SMT02_'+destino):null;
+ const evento=F.doc(F.collection(db,'wms_almox_posicoes_eventos'));
+ v20Busy=true;v20RefreshUI();
+ try{
+  await F.runTransaction(db,async t=>{
+   const [a,b]=await Promise.all([t.get(src),dest?t.get(dest):Promise.resolve(null)]);
+   if(!a.exists()||a.data().ativo!==true||a.data().vinculosAtivos!==0)throw Error('Posição ocupada ou ainda não conferida. Não foi alterada.');
+   if(b?.exists())throw Error('Esse código já foi cadastrado, mesmo que esteja inativo.');
+   if(!v21CanCorrect()||activeUid!==uid)throw Error('Sessão mudou.');
+   t.update(src,{ativo:false,ultimoEventoPosicao:evento.id});
+   if(dest)t.set(dest,{empresa:'SMT',local:2,codigo:destino,ativo:true,vinculosAtivos:0,ultimoEventoPosicao:evento.id,criadoEm:F.serverTimestamp(),criadoPorUid:uid});
+   t.set(evento,{origem:id,destino:dest?.id||'',tipo:dest?'RENOMEAR_POSICAO':'INATIVAR_POSICAO',autor:uid,hora:F.serverTimestamp()});
+  },{maxAttempts:1});
+  if(activeUid===uid)$('v20MasterMsg').textContent=dest?'Posição renomeada. Histórico mantido.':'Posição inativada. Histórico mantido.';
+ }catch(e){if(activeUid===uid)$('v20MasterMsg').textContent='Alteração não confirmada: '+String(e.message||e.code||e);}
+ finally{v20Busy=false;v20RefreshUI();}
+}
+$('v20MasterList').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-acao-pos]');if(!b||v20Busy)return;
+ if(b.dataset.acaoPos==='renomear'){
+  const c=window.prompt('Novo código para '+b.dataset.id.replace(/^SMT02_/,'')+':');
+  if(c===null||!c.trim())return;
+  almox3EditarPosicao(b.dataset.id,v20Code(c));
+ }else if(window.confirm('Inativar esta posição vazia? O histórico será mantido.'))almox3EditarPosicao(b.dataset.id);
+});
+
+$('v20Master').onclick=()=>{if(!v21CanCreatePosition()||v20Busy)return;$('v20MasterMsg').textContent='';$('v20Code').value='';$('v20MasterConfirm').checked=false;$('v20MasterDialog').showModal();$('v20Code').focus();};
 $('v20MasterClose').onclick=()=>{if(!v20Busy)$('v20MasterDialog').close();};$('v20Code').oninput=()=>{$('v20MasterConfirm').checked=false;};
-$('v20MasterForm').onsubmit=async e=>{e.preventDefault();if(v20Busy)return;const code=v20Code($('v20Code').value),uid=activeUid;if(!v20Admin()||!navigator.onLine||!v20Ready('addresses')||!v20ValidCode(code)||!$('v20MasterConfirm').checked){$('v20MasterMsg').textContent='Confirme um endereço válido (ex.: A-01-02).';return;}
- v20Busy=true;v20RefreshUI();$('v20MasterMsg').textContent='Confirmando no servidor…';try{await F.runTransaction(db,async t=>{const ref=F.doc(db,'wms_enderecos','SMT02_'+code);const s=await t.get(ref);if(s.exists())throw Error('Endereço já cadastrado.');if(auth.currentUser?.uid!==uid)throw Error('Sessão alterada.');t.set(ref,{empresa:'SMT',local:2,codigo:code,ativo:true,criadoEm:F.serverTimestamp(),criadoPorUid:uid});},{maxAttempts:1});if(activeUid===uid){$('v20MasterMsg').textContent='Posição cadastrada.';$('v20Code').value='';$('v20MasterConfirm').checked=false;}}catch(err){if(activeUid===uid)$('v20MasterMsg').textContent='Não confirmado: '+String(err.code||err.message)+'. Confira a lista antes de repetir.';}finally{v20Busy=false;v20RefreshUI();}};
+$('v20MasterForm').onsubmit=async e=>{e.preventDefault();if(v20Busy)return;const code=v20Code($('v20Code').value),uid=activeUid;if(!v21CanCreatePosition()||!almox3Pronto()||!navigator.onLine||!v20Ready('addresses')||!v20ValidCode(code)||!$('v20MasterConfirm').checked){$('v20MasterMsg').textContent='Confirme um endereço válido (ex.: A-01-02).';return;}
+ v20Busy=true;v20RefreshUI();$('v20MasterMsg').textContent='Confirmando no servidor…';try{await F.runTransaction(db,async t=>{const ref=F.doc(db,'wms_enderecos','SMT02_'+code);const s=await t.get(ref);if(s.exists())throw Error('Endereço já cadastrado.');if(auth.currentUser?.uid!==uid)throw Error('Sessão alterada.');t.set(ref,{empresa:'SMT',local:2,codigo:code,ativo:true,vinculosAtivos:0,criadoEm:F.serverTimestamp(),criadoPorUid:uid});},{maxAttempts:1});if(activeUid===uid){$('v20MasterMsg').textContent='Posição cadastrada.';$('v20Code').value='';$('v20MasterConfirm').checked=false;}}catch(err){if(activeUid===uid)$('v20MasterMsg').textContent='Não confirmado: '+String(err.code||err.message)+'. Confira a lista antes de repetir.';}finally{v20Busy=false;v20RefreshUI();}};
 
 try{
  const [cfg,guard,A,fs]=await Promise.all([import('../../firebase-config.js'),import('../../module-guard.js?v=2'),import('https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js'),import('https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js')]);
