@@ -372,5 +372,39 @@
     "dt_orig_ent": "2027-03-04",
     "dt_prazo_ent": "2027-03-04",
     "sig_emp": "SM3"
+  },
+  {
+    "fonte_comercial": "STK",
+    "nro_oc": "135",
+    "fornecedor": "162",
+    "razao_social": "AMERICA-ASIA TRADING COMPANY LIM",
+    "dt_emissao": "2026-12-09",
+    "produto": "20034",
+    "grupo": 39,
+    "subgrupo": 40,
+    "desc_completa": "NAPA BARI PRETO - PU 0.7MM",
+    "qtde": 3000,
+    "qtd_aberto": 3000,
+    "vlr_un": 1.88,
+    "dt_orig_ent": "2027-04-05",
+    "dt_prazo_ent": "2027-04-05",
+    "sig_emp": "SM3"
+  },
+  {
+    "fonte_comercial": "STK",
+    "nro_oc": "135",
+    "fornecedor": "162",
+    "razao_social": "AMERICA-ASIA TRADING COMPANY LIM",
+    "dt_emissao": "2026-12-09",
+    "produto": "20082",
+    "grupo": 39,
+    "subgrupo": 40,
+    "desc_completa": "NAPA BARI CAFE - PU 0.7MM",
+    "qtde": 3000,
+    "qtd_aberto": 3000,
+    "vlr_un": 1.88,
+    "dt_orig_ent": "2027-03-05",
+    "dt_prazo_ent": "2027-03-05",
+    "sig_emp": "SM3"
   }
 ]

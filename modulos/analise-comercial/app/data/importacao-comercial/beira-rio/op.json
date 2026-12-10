@@ -91,46 +91,6 @@
   },
   {
     "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9284",
-    "produto": "9902",
-    "desc_completa": "METALIZADO NANCY PU 1.0 PRATA",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 190,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9285",
-    "produto": "9895",
-    "desc_completa": "METALIZADO NANCY PU 1.0 OURO ROSADO",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 200,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9292",
-    "produto": "18633",
-    "desc_completa": "VERNIZ NANCY DARK GREY 1478",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 100,
-    "dt_saida": "2026-12-03",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9306",
-    "produto": "30094",
-    "desc_completa": "NAPA MALAGA NUDE 658",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 300,
-    "dt_saida": "2026-12-08",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
     "nro_op": "9335",
     "produto": "14295",
     "desc_completa": "NAPA FLOATHER NATURE PU 1.0 BRANCO 99",
@@ -141,42 +101,12 @@
   },
   {
     "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9357",
-    "produto": "18118",
-    "desc_completa": "NAPA NEW NANCY CHERRY 1590",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 200,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
     "nro_op": "9358",
     "produto": "16878",
     "desc_completa": "NAPA SEVILLE AVELA 1248",
     "grupo": "BEIRA RIO",
-    "qtd_produzir": 400,
+    "qtd_produzir": 320,
     "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9359",
-    "produto": "17670",
-    "desc_completa": "NAPA DALLAS AVELA 1248",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 400,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9364",
-    "produto": "9439",
-    "desc_completa": "NAPA PELICA PU 1.0 CINZA 1235 (VENDA BEIRA RIO)",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 1246,
-    "dt_saida": "2027-01-07",
     "abreviacao": ""
   },
   {
@@ -251,16 +181,6 @@
   },
   {
     "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9385",
-    "produto": "17711",
-    "desc_completa": "NAPA MALAGA CHOCOLATE 1271",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 400,
-    "dt_saida": "2026-12-11",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
     "nro_op": "9386",
     "produto": "9873",
     "desc_completa": "METALIZADO NANCY PU 1.0 DOURADO",
@@ -296,6 +216,26 @@
     "desc_completa": "NAPA MAXXI POA PRETO 01  BRANCO 99",
     "grupo": "BEIRA RIO",
     "qtd_produzir": 200,
+    "dt_saida": "2026-12-11",
+    "abreviacao": ""
+  },
+  {
+    "fonte_comercial": "BEIRA_RIO",
+    "nro_op": "9434",
+    "produto": "17851",
+    "desc_completa": "TELA SHINE PARIS DOURADO",
+    "grupo": "BEIRA RIO",
+    "qtd_produzir": 147.4,
+    "dt_saida": "2026-12-11",
+    "abreviacao": ""
+  },
+  {
+    "fonte_comercial": "BEIRA_RIO",
+    "nro_op": "9437",
+    "produto": "9902",
+    "desc_completa": "METALIZADO NANCY PU 1.0 PRATA",
+    "grupo": "BEIRA RIO",
+    "qtd_produzir": 400,
     "dt_saida": "2026-12-11",
     "abreviacao": ""
   }

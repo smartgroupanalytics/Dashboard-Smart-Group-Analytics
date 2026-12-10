@@ -2924,6 +2924,18 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
+    "qtd_movimentada": 394.4,
+    "dt_movto": "2026-12-09"
+  },
+  {
+    "fonte_comercial": "STK",
+    "cod_prod": "11903",
+    "produto": "11903",
+    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
+    "grupo": 39,
+    "subgrupo": 40,
+    "orig_movto": 20,
+    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 400,
     "dt_movto": "2026-03-25"
   },
@@ -13078,6 +13090,18 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 379.2,
     "dt_movto": "2026-07-10"
+  },
+  {
+    "fonte_comercial": "STK",
+    "cod_prod": "20011",
+    "produto": "20011",
+    "desc_completa": "NAPA MADRID CAFE - PU 0.9MM",
+    "grupo": 39,
+    "subgrupo": 40,
+    "orig_movto": 20,
+    "descr_orig_movto": "Item de ordem de produção",
+    "qtd_movimentada": 397,
+    "dt_movto": "2026-12-09"
   },
   {
     "fonte_comercial": "STK",
