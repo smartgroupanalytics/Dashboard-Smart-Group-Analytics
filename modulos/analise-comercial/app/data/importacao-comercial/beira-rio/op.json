@@ -91,26 +91,6 @@
   },
   {
     "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9335",
-    "produto": "14295",
-    "desc_completa": "NAPA FLOATHER NATURE PU 1.0 BRANCO 99",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 500,
-    "dt_saida": "2026-12-08",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9358",
-    "produto": "16878",
-    "desc_completa": "NAPA SEVILLE AVELA 1248",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 320,
-    "dt_saida": "2026-12-04",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
     "nro_op": "9377",
     "produto": "16509",
     "desc_completa": "NAPA SEVILLE BRANCO OFF 526",
@@ -197,16 +177,6 @@
     "grupo": "BEIRA RIO",
     "qtd_produzir": 400,
     "dt_saida": "2026-12-11",
-    "abreviacao": ""
-  },
-  {
-    "fonte_comercial": "BEIRA_RIO",
-    "nro_op": "9398",
-    "produto": "18657",
-    "desc_completa": "NAPA DALLAS DARK BURGUNDY 1576",
-    "grupo": "BEIRA RIO",
-    "qtd_produzir": 200,
-    "dt_saida": "2026-12-09",
     "abreviacao": ""
   },
   {
