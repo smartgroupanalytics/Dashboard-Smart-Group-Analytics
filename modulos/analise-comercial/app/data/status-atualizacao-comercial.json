@@ -1,6 +1,6 @@
 {
-  "atualizadoEm": "2026-12-12T08:26:31.552Z",
-  "ultimaAtualizacaoValida": "2026-12-12T08:26:31.552Z",
+  "atualizadoEm": "2026-12-12T08:41:24.666Z",
+  "ultimaAtualizacaoValida": "2026-12-12T08:41:24.666Z",
   "status": "OK",
   "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
@@ -26,7 +26,7 @@
     {
       "arquivo": "CONSUMO.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-11T08:40:14.000Z",
+      "recebidoEm": "2026-12-12T08:40:11.000Z",
       "linhasValidas": 1351,
       "mensagem": "Atualizado com sucesso."
     },
