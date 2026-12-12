@@ -1,6 +1,6 @@
 {
-  "atualizadoEm": "2026-12-12T08:11:32.996Z",
-  "ultimaAtualizacaoValida": "2026-12-12T08:11:32.996Z",
+  "atualizadoEm": "2026-12-12T08:26:31.552Z",
+  "ultimaAtualizacaoValida": "2026-12-12T08:26:31.552Z",
   "status": "OK",
   "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
@@ -12,8 +12,8 @@
     {
       "arquivo": "ESTOQUE.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-11T08:15:15.000Z",
-      "linhasValidas": 1198,
+      "recebidoEm": "2026-12-12T08:15:13.000Z",
+      "linhasValidas": 1199,
       "mensagem": "Atualizado com sucesso."
     },
     {
