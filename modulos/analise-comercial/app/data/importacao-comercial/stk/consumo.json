@@ -8756,6 +8756,18 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
+    "qtd_movimentada": 20,
+    "dt_movto": "2026-12-10"
+  },
+  {
+    "fonte_comercial": "STK",
+    "cod_prod": "12878",
+    "produto": "12878",
+    "desc_completa": "KALAHARI PRETO",
+    "grupo": 39,
+    "subgrupo": 40,
+    "orig_movto": 20,
+    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 39.8,
     "dt_movto": "2026-05-27"
   },
@@ -8794,6 +8806,18 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 40,
     "dt_movto": "2026-04-29"
+  },
+  {
+    "fonte_comercial": "STK",
+    "cod_prod": "12878",
+    "produto": "12878",
+    "desc_completa": "KALAHARI PRETO",
+    "grupo": 39,
+    "subgrupo": 40,
+    "orig_movto": 20,
+    "descr_orig_movto": "Item de ordem de produção",
+    "qtd_movimentada": 60,
+    "dt_movto": "2026-12-10"
   },
   {
     "fonte_comercial": "STK",
@@ -8914,6 +8938,18 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 40,
     "dt_movto": "2025-12-12"
+  },
+  {
+    "fonte_comercial": "STK",
+    "cod_prod": "12883",
+    "produto": "12883",
+    "desc_completa": "KALAHARI BEGE",
+    "grupo": 39,
+    "subgrupo": 40,
+    "orig_movto": 20,
+    "descr_orig_movto": "Item de ordem de produção",
+    "qtd_movimentada": 60,
+    "dt_movto": "2026-12-10"
   },
   {
     "fonte_comercial": "STK",

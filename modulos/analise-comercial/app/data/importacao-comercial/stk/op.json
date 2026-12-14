@@ -133,231 +133,15 @@
   },
   {
     "fonte_comercial": "STK",
-    "nro_op": "9222",
-    "produto": "18592",
-    "desc_completa": "LISSE NEVOA",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 40,
-    "dt_saida": "2026-12-02",
-    "centro_custo": 7,
-    "abreviacao": "ESTAM"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9223",
-    "produto": "18590",
-    "desc_completa": "LISSE SALVIA",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 40,
-    "dt_saida": "2026-12-02",
-    "centro_custo": 7,
-    "abreviacao": "ESTAM"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9239",
-    "produto": "11845",
-    "desc_completa": "BORGONHA OURO LIGHT",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 1000,
-    "dt_saida": "2026-12-02",
-    "centro_custo": 7,
-    "abreviacao": "ESTAM"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9241",
-    "produto": "15533",
-    "desc_completa": "MIRAGE PRATA",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 200,
-    "dt_saida": "2026-12-02",
-    "centro_custo": 2,
-    "abreviacao": "GRAV"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9251",
-    "produto": "18509",
-    "desc_completa": "NAPA FLOATER VENEZIA CANELA",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 40,
-    "dt_saida": "2026-12-02",
-    "centro_custo": 2,
-    "abreviacao": "GRAV"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9312",
-    "produto": "900103",
-    "desc_completa": "MALIBU NEVOA",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 40,
-    "dt_saida": "2026-12-08",
-    "centro_custo": 3,
-    "abreviacao": "GR 1"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9313",
-    "produto": "900100",
-    "desc_completa": "MALIBU SALVIA",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 40,
-    "dt_saida": "2026-12-08",
-    "centro_custo": 3,
-    "abreviacao": "GR 1"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9314",
-    "produto": "900107",
-    "desc_completa": "SAVOY LUX NEVOA",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 40,
-    "dt_saida": "2026-12-08",
-    "centro_custo": 24,
-    "abreviacao": "EST 3"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9316",
-    "produto": "900105",
-    "desc_completa": "SAVOY LUX SALVIA",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 40,
-    "dt_saida": "2026-12-08",
-    "centro_custo": 24,
-    "abreviacao": "EST 3"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9317",
-    "produto": "17334",
-    "desc_completa": "DALLAS CONHAQUE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 200,
-    "dt_saida": "2026-12-08",
-    "centro_custo": 2,
-    "abreviacao": "GRAV"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9318",
-    "produto": "15212",
-    "desc_completa": "BORGONHA TITANIO",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 600,
-    "dt_saida": "2026-12-08",
-    "centro_custo": 6,
-    "abreviacao": "EST1"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9320",
-    "produto": "11845",
-    "desc_completa": "BORGONHA OURO LIGHT",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 600,
-    "dt_saida": "2026-12-08",
-    "centro_custo": 7,
-    "abreviacao": "ESTAM"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9321",
-    "produto": "14849",
-    "desc_completa": "OPHIDIA METAL BRONZE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 200,
-    "dt_saida": "2026-12-08",
-    "centro_custo": 13,
-    "abreviacao": "JUMBO 1"
-  },
-  {
-    "fonte_comercial": "STK",
     "nro_op": "9336",
     "produto": "13334",
     "desc_completa": "NAPA OLIMPIC CAFE",
     "grupo": 39,
     "subgrupo": 41,
-    "qtd_produzir": 1000,
-    "dt_saida": "2026-12-11",
-    "centro_custo": 6,
-    "abreviacao": "EST1"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9338",
-    "produto": "16643",
-    "desc_completa": "NAPA BARI FOSCO BEGE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 2000,
-    "dt_saida": "2026-12-11",
-    "centro_custo": 23,
-    "abreviacao": "RAMA"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9340",
-    "produto": "16650",
-    "desc_completa": "NAPA BARI FOSCO CAFE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 1386.9,
+    "qtd_produzir": 767.5,
     "dt_saida": "2026-12-11",
     "centro_custo": 10,
     "abreviacao": "REV 1"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9343",
-    "produto": "30096",
-    "desc_completa": "BORGONHA BROWN",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 400,
-    "dt_saida": "2026-12-07",
-    "centro_custo": 6,
-    "abreviacao": "EST1"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9344",
-    "produto": "30095",
-    "desc_completa": "BORGONHA WHISKY",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 500,
-    "dt_saida": "2026-12-07",
-    "centro_custo": 6,
-    "abreviacao": "EST1"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9356",
-    "produto": "18504",
-    "desc_completa": "NAPA METAL CHARM NUDE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 1000,
-    "dt_saida": "2026-12-04",
-    "centro_custo": 1,
-    "abreviacao": "RECOB"
   },
   {
     "fonte_comercial": "STK",
@@ -368,8 +152,8 @@
     "subgrupo": 41,
     "qtd_produzir": 1000,
     "dt_saida": "2026-12-09",
-    "centro_custo": 13,
-    "abreviacao": "JUMBO 1"
+    "centro_custo": 38,
+    "abreviacao": "MISTURA 2"
   },
   {
     "fonte_comercial": "STK",
@@ -378,10 +162,10 @@
     "desc_completa": "NAPA METAL CHARM NUDE",
     "grupo": 39,
     "subgrupo": 41,
-    "qtd_produzir": 600,
+    "qtd_produzir": 29.6,
     "dt_saida": "2026-12-09",
-    "centro_custo": 1,
-    "abreviacao": "RECOB"
+    "centro_custo": 10,
+    "abreviacao": "REV 1"
   },
   {
     "fonte_comercial": "STK",
@@ -392,8 +176,8 @@
     "subgrupo": 41,
     "qtd_produzir": 200,
     "dt_saida": "2026-12-04",
-    "centro_custo": 6,
-    "abreviacao": "EST1"
+    "centro_custo": 2,
+    "abreviacao": "GRAV"
   },
   {
     "fonte_comercial": "STK",
@@ -404,8 +188,8 @@
     "subgrupo": 41,
     "qtd_produzir": 222,
     "dt_saida": "2026-12-09",
-    "centro_custo": 13,
-    "abreviacao": "JUMBO 1"
+    "centro_custo": 38,
+    "abreviacao": "MISTURA 2"
   },
   {
     "fonte_comercial": "STK",
@@ -416,66 +200,6 @@
     "subgrupo": 41,
     "qtd_produzir": 1000,
     "dt_saida": "2026-12-09",
-    "centro_custo": 13,
-    "abreviacao": "JUMBO 1"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9411",
-    "produto": "30095",
-    "desc_completa": "BORGONHA WHISKY",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 600,
-    "dt_saida": "2026-12-14",
-    "centro_custo": 1,
-    "abreviacao": "RECOB"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9415",
-    "produto": "15212",
-    "desc_completa": "BORGONHA TITANIO",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 400,
-    "dt_saida": "2026-12-14",
-    "centro_custo": 1,
-    "abreviacao": "RECOB"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9416",
-    "produto": "6395",
-    "desc_completa": "BORGONHA BRONZE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 600,
-    "dt_saida": "2026-12-14",
-    "centro_custo": 25,
-    "abreviacao": "TRANSFE"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9417",
-    "produto": "17333",
-    "desc_completa": "DALLAS BEGE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 400,
-    "dt_saida": "2026-12-14",
-    "centro_custo": 2,
-    "abreviacao": "GRAV"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9418",
-    "produto": "17337",
-    "desc_completa": "DALLAS CAFE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 400,
-    "dt_saida": "2026-12-14",
     "centro_custo": 2,
     "abreviacao": "GRAV"
   },
@@ -488,19 +212,19 @@
     "subgrupo": 41,
     "qtd_produzir": 200,
     "dt_saida": "2026-12-14",
-    "centro_custo": 0,
-    "abreviacao": ""
+    "centro_custo": 13,
+    "abreviacao": "JUMBO 1"
   },
   {
     "fonte_comercial": "STK",
-    "nro_op": "9436",
-    "produto": "12878",
-    "desc_completa": "KALAHARI PRETO",
+    "nro_op": "9444",
+    "produto": "30096",
+    "desc_completa": "BORGONHA BROWN",
     "grupo": 39,
-    "subgrupo": 40,
-    "qtd_produzir": 220,
-    "dt_saida": "2026-12-09",
-    "centro_custo": 0,
-    "abreviacao": ""
+    "subgrupo": 41,
+    "qtd_produzir": 600,
+    "dt_saida": "2026-12-15",
+    "centro_custo": 13,
+    "abreviacao": "JUMBO 1"
   }
 ]
