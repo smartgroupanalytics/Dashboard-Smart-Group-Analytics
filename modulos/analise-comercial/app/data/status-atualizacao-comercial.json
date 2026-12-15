@@ -1,6 +1,6 @@
 {
-  "atualizadoEm": "2026-12-15T14:12:11.218Z",
-  "ultimaAtualizacaoValida": "2026-12-15T14:12:11.218Z",
+  "atualizadoEm": "2026-12-15T14:26:38.781Z",
+  "ultimaAtualizacaoValida": "2026-12-15T14:26:38.781Z",
   "status": "OK",
   "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
@@ -47,29 +47,29 @@
     {
       "arquivo": "PEDIDOS EM ABERTO.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-15T14:03:56.000Z",
-      "linhasValidas": 123,
+      "recebidoEm": "2026-12-15T14:13:08.000Z",
+      "linhasValidas": 119,
       "mensagem": "Atualizado com sucesso."
     },
     {
       "arquivo": "ESTOQUEBR.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-15T08:05:11.000Z",
-      "linhasValidas": 1041,
+      "recebidoEm": "2026-12-15T14:13:39.000Z",
+      "linhasValidas": 740,
       "mensagem": "Atualizado com sucesso."
     },
     {
       "arquivo": "OPBR.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-15T08:25:09.000Z",
-      "linhasValidas": 21,
+      "recebidoEm": "2026-12-15T14:13:52.000Z",
+      "linhasValidas": 20,
       "mensagem": "Atualizado com sucesso."
     },
     {
       "arquivo": "VENDASBR.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-15T08:10:14.000Z",
-      "linhasValidas": 1787,
+      "recebidoEm": "2026-12-15T14:14:18.000Z",
+      "linhasValidas": 1816,
       "mensagem": "Atualizado com sucesso."
     }
   ]
