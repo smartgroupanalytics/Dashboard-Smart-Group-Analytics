@@ -109,30 +109,6 @@
   },
   {
     "fonte_comercial": "STK",
-    "nro_op": "9147",
-    "produto": "17420",
-    "desc_completa": "METALIZADO LAS VEGAS OURO LIGHT",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 500,
-    "dt_saida": "2026-11-26",
-    "centro_custo": 7,
-    "abreviacao": "ESTAM"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9148",
-    "produto": "16571",
-    "desc_completa": "SAVOY LUX BRANCO",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 200,
-    "dt_saida": "2026-11-26",
-    "centro_custo": 2,
-    "abreviacao": "GRAV"
-  },
-  {
-    "fonte_comercial": "STK",
     "nro_op": "9336",
     "produto": "13334",
     "desc_completa": "NAPA OLIMPIC CAFE",
@@ -152,8 +128,8 @@
     "subgrupo": 41,
     "qtd_produzir": 1000,
     "dt_saida": "2026-12-09",
-    "centro_custo": 38,
-    "abreviacao": "MISTURA 2"
+    "centro_custo": 30,
+    "abreviacao": "REC2"
   },
   {
     "fonte_comercial": "STK",
@@ -169,18 +145,6 @@
   },
   {
     "fonte_comercial": "STK",
-    "nro_op": "9374",
-    "produto": "16571",
-    "desc_completa": "SAVOY LUX BRANCO",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 200,
-    "dt_saida": "2026-12-04",
-    "centro_custo": 2,
-    "abreviacao": "GRAV"
-  },
-  {
-    "fonte_comercial": "STK",
     "nro_op": "9375",
     "produto": "18501",
     "desc_completa": "NAPA METAL CHARM BRANCO",
@@ -188,20 +152,8 @@
     "subgrupo": 41,
     "qtd_produzir": 222,
     "dt_saida": "2026-12-09",
-    "centro_custo": 38,
-    "abreviacao": "MISTURA 2"
-  },
-  {
-    "fonte_comercial": "STK",
-    "nro_op": "9384",
-    "produto": "16769",
-    "desc_completa": "NAPA METAL CHARM PRETO",
-    "grupo": 39,
-    "subgrupo": 41,
-    "qtd_produzir": 1000,
-    "dt_saida": "2026-12-09",
-    "centro_custo": 2,
-    "abreviacao": "GRAV"
+    "centro_custo": 30,
+    "abreviacao": "REC2"
   },
   {
     "fonte_comercial": "STK",
@@ -224,6 +176,18 @@
     "subgrupo": 41,
     "qtd_produzir": 600,
     "dt_saida": "2026-12-15",
+    "centro_custo": 13,
+    "abreviacao": "JUMBO 1"
+  },
+  {
+    "fonte_comercial": "STK",
+    "nro_op": "9453",
+    "produto": "15212",
+    "desc_completa": "BORGONHA TITANIO",
+    "grupo": 39,
+    "subgrupo": 41,
+    "qtd_produzir": 1000,
+    "dt_saida": "2027-01-09",
     "centro_custo": 13,
     "abreviacao": "JUMBO 1"
   }

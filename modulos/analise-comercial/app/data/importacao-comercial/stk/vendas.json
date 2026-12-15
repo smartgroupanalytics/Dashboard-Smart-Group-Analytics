@@ -3818,7 +3818,7 @@
   {
     "fonte_comercial": "STK",
     "dt_entrada": "2026-12-08",
-    "dt_faturam": "2026-12-08",
+    "dt_faturam": "2026-12-15",
     "produto": "6395",
     "desc_completa": "BORGONHA BRONZE",
     "pedido": "8333",
@@ -3837,9 +3837,7 @@
     "representante": "8",
     "abreviacao": "MARCELO",
     "vlr_comissao_rep": 551.4,
-    "cod_altern_1": "VERAO 2028",
-    "dt_faturam_original": "2026-12-15",
-    "data_venda_ajustada": true
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
@@ -81940,7 +81938,7 @@
   {
     "fonte_comercial": "STK",
     "dt_entrada": "2026-12-09",
-    "dt_faturam": "2026-12-09",
+    "dt_faturam": "2026-12-15",
     "produto": "15212",
     "desc_completa": "BORGONHA TITANIO",
     "pedido": "8355",
@@ -81959,9 +81957,7 @@
     "representante": "8",
     "abreviacao": "MARCELO",
     "vlr_comissao_rep": 337.73,
-    "cod_altern_1": "VERAO 2028",
-    "dt_faturam_original": "2026-12-15",
-    "data_venda_ajustada": true
+    "cod_altern_1": "VERAO 2028"
   },
   {
     "fonte_comercial": "STK",
