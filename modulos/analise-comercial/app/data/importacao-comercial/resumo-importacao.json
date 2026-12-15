@@ -1,5 +1,5 @@
 {
-  "importadoEm": "2026-12-15T14:26:38.781Z",
+  "importadoEm": "2026-12-15T14:41:36.328Z",
   "pastaEntrada": "/home/runner/work/Dashboard-Smart-Group-Analytics/Dashboard-Smart-Group-Analytics/_automacao/entrada-relatorios",
   "modo": "ATUALIZACAO_PARCIAL_PROTEGIDA",
   "status": "OK",
@@ -53,13 +53,13 @@
       "arquivo": "PEDIDOS EM ABERTO.xlsx",
       "aba": "Planilha",
       "linhaCabecalho": 1,
-      "linhasOriginais": 120,
-      "linhasValidas": 119,
-      "produtosDistintos": 98,
-      "quantidade": 28122.2,
-      "valor": 1032873.6600000004,
-      "pedidosDistintos": 53,
-      "clientesDistintos": 20
+      "linhasOriginais": 119,
+      "linhasValidas": 118,
+      "produtosDistintos": 97,
+      "quantidade": 28118.2,
+      "valor": 1032809.8600000003,
+      "pedidosDistintos": 52,
+      "clientesDistintos": 19
     },
     "ESTOQUEBR": {
       "arquivo": "ESTOQUEBR.xlsx",
