@@ -1,5 +1,5 @@
 {
-  "importadoEm": "2026-12-15T09:11:38.059Z",
+  "importadoEm": "2026-12-15T14:12:11.218Z",
   "pastaEntrada": "/home/runner/work/Dashboard-Smart-Group-Analytics/Dashboard-Smart-Group-Analytics/_automacao/entrada-relatorios",
   "modo": "ATUALIZACAO_PARCIAL_PROTEGIDA",
   "status": "OK",
@@ -11,16 +11,16 @@
       "linhasOriginais": 1200,
       "linhasValidas": 1199,
       "produtosDistintos": 922,
-      "quantidade": 470474.6499999998
+      "quantidade": 470157.6499999998
     },
     "COMPRAS": {
       "arquivo": "COMPRAS.xlsx",
       "aba": "Planilha",
       "linhaCabecalho": 1,
-      "linhasOriginais": 24,
-      "linhasValidas": 24,
-      "produtosDistintos": 16,
-      "quantidade": 85000
+      "linhasOriginais": 1,
+      "linhasValidas": 1,
+      "produtosDistintos": 1,
+      "quantidade": 6000
     },
     "CONSUMO": {
       "arquivo": "CONSUMO.xlsx",
@@ -44,22 +44,22 @@
       "arquivo": "VENDAS.xlsx",
       "aba": "Planilha",
       "linhaCabecalho": 1,
-      "linhasOriginais": 7006,
-      "linhasValidas": 7006,
+      "linhasOriginais": 7015,
+      "linhasValidas": 7015,
       "produtosDistintos": 607,
-      "quantidade": 816969.8
+      "quantidade": 817340.3
     },
     "PEDIDOS_EM_ABERTO": {
       "arquivo": "PEDIDOS EM ABERTO.xlsx",
       "aba": "Planilha",
       "linhaCabecalho": 1,
-      "linhasOriginais": 83,
-      "linhasValidas": 82,
-      "produtosDistintos": 74,
-      "quantidade": 19823.2,
-      "valor": 701782.1499999999,
-      "pedidosDistintos": 42,
-      "clientesDistintos": 13
+      "linhasOriginais": 124,
+      "linhasValidas": 123,
+      "produtosDistintos": 101,
+      "quantidade": 28180.7,
+      "valor": 1034481.7300000003,
+      "pedidosDistintos": 54,
+      "clientesDistintos": 21
     },
     "ESTOQUEBR": {
       "arquivo": "ESTOQUEBR.xlsx",
