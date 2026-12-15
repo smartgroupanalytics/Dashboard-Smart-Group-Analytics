@@ -107,6 +107,8 @@
  }
  function renderizar(f){
    aplicados=f;const r=resultado=C.analisar(fonte,f);
+   window.afFreteEscopo={unidade:f.unidade,de:f.inicio>r.semIni?f.inicio:r.semIni,ate:f.fim<r.semFim?f.fim:r.semFim};
+   window.dispatchEvent(new CustomEvent("af-frete-escopo",{detail:window.afFreteEscopo}));
    const rotulo="Fluxo de caixa de "+data(f.inicio)+" a "+data(f.fim);
    $("af-periodo").textContent=rotulo;document.querySelectorAll("[data-af-periodo]").forEach(n=>n.textContent=rotulo);
    for(const n of document.querySelectorAll("[data-af]"))n.hidden=f.area!=="todas"&&f.area!==n.dataset.af;
@@ -119,7 +121,7 @@
    const F=fonte.titulos.length?r:{...r,receber:null,pagar:null,inadimplencia:null,exteriorTotal:null,recebido:null,pago:null};
    resultado=F;
    $("af-status").textContent=(pendentes.length?pendentes.join(" · ")+". ":"")+(f.unidade==="todas"?"Consolidado":f.unidade)+" · vencidos até antes de "+data(f.hoje)+" · realizado semanal de "+data(r.semIni)+" a "+data(r.semFim)+", limitado ao recorte.";
-   $("af-fontes").textContent=`Financeiro: ${fonte.statusFinanceiro||"sem horário verificado"}. Fretes: ${fonte.statusFrete||"sem horário verificado"}. Diferença dos bancos compara os dois últimos registros em datas distintas de cada conta até a data de referência. Campos manuais de Frete são locais e não persistem; Caixa físico e Pessoal são manuais. O total de caixa do Frete aguarda confirmação da fórmula. Prazo médio mostrado da emissão ao pagamento.`;
+   $("af-fontes").textContent=`Financeiro: ${fonte.statusFinanceiro||"sem horário verificado"}. Fretes: ${fonte.statusFrete||"sem horário verificado"}. Diferença dos bancos compara os dois últimos registros em datas distintas de cada conta até a data de referência. Os campos manuais de Frete são separados por unidade. O pago na semana fica no recorte indicado. O total de caixa do Frete aguarda confirmação da fórmula. Prazo médio mostrado da emissão ao pagamento.`;
    for(const [n,v] of [["A receber · 4 semanas",F.receber],["A pagar · 4 semanas",F.pagar],["Inadimplência de clientes",F.inadimplencia],["Atrasos do exterior",F.exteriorTotal],[sem[0],F.recebido],[sem[1],F.pago]])linha(mapaFin,n,v);
    for(const [n,v] of [["A receber",r.freteReceber],["Inadimplência",r.freteAtraso],[sem[0],r.freteRecebido],["Total saldo de caixa",null]])linha(mapaFrete,n,v);
    const pr=[...document.querySelectorAll(".af-prazos>div:last-child strong")];
