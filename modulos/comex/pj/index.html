@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>COMEX — Desenvolvimentos PJ</title>
-  <link rel="stylesheet" href="style.css?v=20261204-pj-ajustes-v4">
+  <link rel="stylesheet" href="style.css?v=20261215-pj-prazos-refacao-cores">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -74,13 +74,13 @@
         <div class="filters">
           <label class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="search" placeholder="Buscar PJ, material, cliente, fornecedor…"></label>
           <select id="stageFilter"><option value="">Todas as etapas</option></select>
-          <select id="deadlineFilter"><option value="">Todos os prazos</option><option value="Atrasado">Atrasados</option><option value="Em risco">Em risco</option><option value="No prazo">No prazo</option><option value="Concluído">Concluídos</option></select>
+          <select id="deadlineFilter"><option value="">Todos os prazos</option><option value="Atrasado">Atrasados</option><option value="Em risco">Em risco</option><option value="No prazo">No prazo</option><option value="Sem prazo definido">Sem prazo definido</option><option value="Concluído">Concluídos</option></select>
           <select id="countryFilter"><option value="">Todos os países</option></select>
         </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Alerta</th><th>Status</th><th>PJ #</th><th>Fornecedor(es)</th><th>País</th><th>Material / Família</th><th>Cor</th><th>Cliente</th><th>Etapa atual</th><th>Dias na etapa</th><th>Dias em processo</th><th>Previsão / Prazo</th><th>Últ. atualização</th><th>Ações</th></tr></thead>
+          <thead><tr><th>Alerta</th><th>Status</th><th>PJ #</th><th>Fornecedor(es)</th><th>País</th><th>Material / Família</th><th>Cor</th><th>Cliente</th><th>Etapa atual</th><th title="Dias corridos desde a data de início da etapa atual.">Dias na etapa</th><th title="Dias corridos desde o recebimento do material.">Dias em processo</th><th title="Passe o mouse sobre cada valor para ver de onde vem a previsão.">Previsão / Prazo</th><th>Últ. atualização</th><th>Ações</th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
         <div id="emptyState" class="empty-state"><i class="fa-solid fa-diagram-project"></i><h3>Nenhum desenvolvimento cadastrado</h3><p>Use “Novo Desenvolvimento” ou importe a planilha PJ.</p></div>
@@ -115,6 +115,6 @@
   </div>
 
   <div id="toast" class="toast"></div>
-   <script type="module" src="app.js?v=20261204-pj-ajustes-v4"></script>
+   <script type="module" src="app.js?v=20261215-pj-prazos-refacao-cores"></script>
 </body>
 </html>

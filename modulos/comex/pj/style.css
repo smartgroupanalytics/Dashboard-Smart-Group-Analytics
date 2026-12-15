@@ -338,3 +338,11 @@ td{font-size:9.5px;padding:7px}
 .ficha-pj-section>.ficha-pj-tools .ficha-pdf{background:#8a3649;border-color:#e7a0ac}
 .ficha-pj-section>.ficha-pj-tools .ficha-pdf:hover{background:#b64559;color:#fff}
 @media(max-width:700px){.ficha-pj-section .pj-number-row{grid-template-columns:1fr}}
+
+.rework-colors{border:1px solid #6e93c2;border-radius:8px;margin:12px;padding:12px;color:#eef6ff}
+.rework-colors[hidden]{display:none}.rework-colors legend{font-weight:700;padding:0 6px}
+.rework-colors p{margin:0 0 10px}.rework-options{display:flex;flex-wrap:wrap;gap:8px}
+.rework-options label{display:flex;align-items:center;gap:5px;padding:6px 9px;background:#143359;border-radius:5px;cursor:pointer}.rework-options input{accent-color:#53aaed}
+.cycle-colors{margin:10px 12px;color:#b8d7fc;overflow-wrap:anywhere}
+.status-pill.unplanned,.alert-icon.unplanned,.alert-dot.unplanned{background:#32455c;color:#e4ecf7}
+th[title],td[title],.timeline-step span[title]{cursor:help}

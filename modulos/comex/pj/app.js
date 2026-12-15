@@ -62,7 +62,7 @@ const SECTIONS = [
   {id:"geral", title:"Controle geral", owner:"GERAL", note:"Cálculo automático", keys:["diasProcesso"]},
   {id:"fichaPJ", title:"1. Ficha PJ · Comercial + Engenharia", owner:"FICHA", note:"Cadastro inicial unificado conforme a ficha do PJ", keys:["pj","siglaCliente","dataRecebimentoMaterial","nomeMaterial","espessura","largura","gramatura","paisDestino","cor","brilho","gravacao","tamboreado","toque","observacoesFicha","encaminhamentoEngenharia","vencimentoComercial","mesSolicitado","caracteristicaMaterial","encaminhamentoComex","vencimentoEngenharia"]},
   {id:"controle", title:"2. Comercial · liberação de envio", owner:"COMERCIAL", note:"Confirmação comercial antes do encaminhamento ao COMEX", keys:["aguardarEnvio"]},
-  {id:"comex1", title:"3. COMEX", owner:"COMEX", note:"Data da cotação e prazo de envio", keys:["dataCotacao","fedexAwbIda","dataEnvioDestino"]},
+  {id:"comex1", title:"3. COMEX", owner:"COMEX", note:"Rastreio e data de envio", keys:["fedexAwbIda","dataEnvioDestino"]},
   {id:"china", title:"4. China / Fornecedor", owner:"CHINA", note:"Trânsito estimado 10 dias · desenvolvimento estimado 15 dias", keys:["dataRecebimentoDestino","fornecedor","somenteCotar","desenvolver","dataInicio","dataFim","fedexAwbVolta","dataEnvioBrasil","statusDestino"]},
   {id:"comex2", title:"5. COMEX", owner:"COMEX", note:"Retorno ao Brasil estimado em 10 dias", keys:["dataPrecoOrigem","dataRecebimentoBrasil","dataEncaminhamentoEngenhariaFinal"]},
   {id:"engenharia2", title:"6. Engenharia", owner:"ENGENHARIA", note:"Entrega do material ao Comercial", keys:["dataEntregueComercial"]},
@@ -196,28 +196,84 @@ function currentStage(r){
  }
  return {index:TIMELINE.length-1,label:"Comercial",sector:"COMERCIAL",stage:TIMELINE.at(-1)};
 }
-function totalDays(r){const start=r.dataRecebimentoMaterial;if(!start)return 0;const active=activeCycle(r);const end=isCompleted(r)?active?active.dataEntregueComercial||active.dataRecebimentoBrasil||dateString(today()):r.dataEntregueComercial||r.dataRecebimentoBrasil||dateString(today()):dateString(today());return diffDays(start,end)}
+const campoData = {
+ dataRecebimentoMaterial:"Date / Data da Ficha PJ (recebimento do material)",
+ encaminhamentoEngenharia:"Encaminhamento para Engenharia", encaminhamentoComex:"Encaminhamento para COMEX",
+ dataEnvioDestino:"Data de envio para destino", dataRecebimentoDestino:"Data de recebimento no destino",
+ dataInicio:"Data de início no fornecedor", dataFim:"Data de fim no fornecedor", dataEnvioBrasil:"Data de envio para o Brasil",
+ dataRecebimentoBrasil:"Data de recebimento no Brasil", dataEncaminhamentoEngenhariaFinal:"Data de encaminhamento à Engenharia no retorno",
+ dataEntregueComercial:"Data de entrega ao Comercial", abertoEm:"Data de abertura da refação"
+};
+const origemEtapa = {
+ commercial:["dataRecebimentoMaterial","encaminhamentoEngenharia"], engineering:["encaminhamentoEngenharia","encaminhamentoComex"],
+ "comex-out":["encaminhamentoComex","dataEnvioDestino"], "china-arrival":["dataEnvioDestino","dataRecebimentoDestino"],
+ "china-development":[["dataInicio","dataRecebimentoDestino"],["dataFim","dataEnvioBrasil"]],
+ return:["dataEnvioBrasil","dataRecebimentoBrasil"], "comex-return":["dataRecebimentoBrasil","dataEncaminhamentoEngenhariaFinal"],
+ "engineering-final":["dataEncaminhamentoEngenhariaFinal","dataEntregueComercial"], "commercial-final":["dataEntregueComercial","dataEntregueComercial"],
+ "ref-china-fornecedor":["abertoEm",null], "ref-china-arrival":["abertoEm","dataRecebimentoDestino"],
+ "ref-china-development":[["dataInicio","dataRecebimentoDestino","abertoEm"],["dataFim","dataEnvioBrasil"]],
+ "ref-comex-return":["dataEnvioBrasil","dataRecebimentoBrasil"], "ref-comex-eng":["dataRecebimentoBrasil","dataEncaminhamentoEngenhariaFinal"],
+ "ref-engineering":["dataEncaminhamentoEngenhariaFinal","dataEntregueComercial"], "ref-commercial":["dataEntregueComercial","dataEntregueComercial"]
+};
+function dateSource(record, fields){
+ const keys=Array.isArray(fields)?fields:fields?[fields]:[];
+ return campoData[keys.find(k=>record?.[k])||keys[0]]||"Data não informada";
+}
+function timingAttrs(label){return `title="${escapeHtml(label)}"`}
+function stageSource(record,current){
+ const stage=current.cycle?current.stages[current.index]:current.stage;
+ return dateSource(current.cycle?activeCycle(record):record,origemEtapa[stage.id]?.[0]);
+}
+function processPeriod(r){
+ const cycle=activeCycle(r),endRecord=cycle||r;
+ const endKey=isCompleted(r)?["dataEntregueComercial","dataRecebimentoBrasil"].find(key=>endRecord[key]):null;
+ return {start:r.dataRecebimentoMaterial,end:endKey?endRecord[endKey]:dateString(today()),endLabel:endKey?campoData[endKey]+(cycle?" (refação final)":""):"hoje"};
+}
+function totalDays(r){const p=processPeriod(r);return diffDays(p.start,p.end)}
 function stageDays(r){const c=currentStage(r);const start=c.stage.start(r);return start?diffDays(start,dateString(today())):0}
+function timingTooltips(r,c,d){
+ const p=processPeriod(r),start=c.stage.start(r);
+ let due="A etapa não tem prazo definido.";
+ if(d.due){
+  const id=c.cycle?c.stages[c.index].id:c.stage.id;
+  const explicit=id==="commercial"?r.vencimentoComercial:id==="engineering"?r.vencimentoEngenharia:"";
+  const base=id==="ref-china-development"?dateSource(activeCycle(r),["dataInicio","dataRecebimentoDestino"]):stageSource(r,c);
+  const days=({commercial:"1 dia útil",engineering:"2 dias úteis","comex-out":"10 dias corridos","china-arrival":"10 dias corridos","china-development":"15 dias corridos",return:"10 dias corridos","ref-china-arrival":"10 dias corridos","ref-china-development":"15 dias corridos","ref-comex-return":"10 dias corridos"})[id];
+  due=explicit?(id==="commercial"?"Campo Vencimento Comercial":"Campo Vencimento Engenharia")+" (valor salvo; pode ter sido preenchido automaticamente).":
+  days?`Previsão: ${base} + ${days}.${id==="commercial"||id==="engineering"?" Dias úteis excluem sábados e domingos.":""}`:"Previsão calculada para a etapa atual.";
+ }else if(d.css==="done")due="PJ concluído: não há prazo ativo.";
+ return {stage:start?`Dias corridos de ${stageSource(r,c)} (${formatDate(start)}) até hoje.`:"Sem data de início da etapa: o contador mostra 0.",
+ process:p.start?`Dias corridos do recebimento do material (${formatDate(p.start)}) até ${p.endLabel} (${formatDate(p.end)}).`:"Sem data de recebimento do material: o contador mostra 0.",due};
+}
 function deadlineStatus(r){
  if(isCompleted(r))return {label:"Concluído",css:"done",due:"",days:0};
  const c=currentStage(r);const due=c.stage.due(r);
- if(!due)return {label:"No prazo",css:"ontime",due:"",days:0};
+ if(!due)return {label:"Sem prazo definido",css:"unplanned",due:"",days:0};
  const delta=Math.ceil((dateObj(due)-today())/DAY);
  if(delta<0)return {label:"Atrasado",css:"late",due,days:Math.abs(delta)};
  if(delta<=2)return {label:"Em risco",css:"risk",due,days:delta};
  return {label:"No prazo",css:"ontime",due,days:delta};
 }
-function createRefacao(record,origem){
+function availableReworkColors(record){
+ const prior=activeCycle(record);
+ const raw=Array.isArray(prior?.coresRefacao)&&prior.coresRefacao.length?prior.coresRefacao:parseColorList(record.cor);
+ return [...new Map(raw.map(x=>[normalize(x),String(x).trim()]).filter(([k])=>k)).values()];
+}
+function selectReworkColors(record,requested){
+ const allowed=new Set((requested||[]).map(normalize));
+ const selected=availableReworkColors(record).filter(x=>allowed.has(normalize(x)));
+ if(!selected.length||selected.length!==allowed.size)throw new Error("Selecione as cores que serão refeitas. Confira se elas constam no ciclo atual.");
+ return selected;
+}
+function createRefacao(record,origem,coresRefacao){
  const next=record.refacoes.length+1;
- record.refacoes.push({id:`refacao-${next}`,numero:next,abertoEm:dateString(today()),abertoPor:userLabel(),origem, ...Object.fromEntries(REFACAO_KEYS.map(k=>[k,""]))});
+ record.refacoes.push({id:`refacao-${next}`,numero:next,abertoEm:dateString(today()),abertoPor:userLabel(),origem,coresRefacao:[...coresRefacao], ...Object.fromEntries(REFACAO_KEYS.map(k=>[k,""]))});
  return next;
 }
-function ensureRefacoes(record,changes){
- if(!Array.isArray(record.refacoes))record.refacoes=[];
- if(!record.refacoes.length && shouldRefazer(record)){
-  const n=createRefacao(record,"7. Comercial");
-  changes.push({campo:`Refação ${n}`,antes:"Não existia",depois:"Aberta automaticamente após reprovação"});
- }
+function registerRework(record,changes,source,selection){
+ const colors=selectReworkColors(record,selection);
+ const n=createRefacao(record,source,colors);
+ changes.push({campo:`Refação ${n} · Cores a refazer`,antes:"Não existia",depois:colors.join("; ")});
 }
 
 function updatedLabel(r){if(r.updatedAt?.toDate)return r.updatedAt.toDate().toLocaleDateString("pt-BR");if(r.updatedAt)return new Date(r.updatedAt).toLocaleDateString("pt-BR");return "—"}
@@ -244,7 +300,7 @@ function mergeUserEdits(latest,submitted,baseline){
  const merged={...latest,refacoes:(latest.refacoes||[]).map(c=>({...c}))};
  // Após abrir a primeira refação, os dados originais viram registro histórico imutável pela tela.
  if(!(latest.refacoes||[]).length){
-  for(const f of FIELD_DEFS){if(f.readonly)continue;
+  for(const f of FIELD_DEFS){if(f.readonly||f.key==="dataCotacao")continue;
    if(!baseline || String(submitted[f.key]??"")!==String(baseline[f.key]??""))merged[f.key]=submitted[f.key]??"";
   }
  }
@@ -259,20 +315,20 @@ function mergeUserEdits(latest,submitted,baseline){
  }
  return merged;
 }
-function finishEdit(latest,submitted,baseline){
+function finishEdit(latest,submitted,baseline,selection){
+ if(baseline&&(latest.refacoes||[]).length!==(baseline.refacoes||[]).length)
+  throw new Error("O ciclo deste PJ mudou em outra sessão. Feche e abra o registro novamente.");
+ if(!baseline&&latest.pj)throw new Error("Esse número de PJ já existe. Abra o registro na lista para editá-lo.");
+
  const next=mergeUserEdits(latest,submitted,baseline);
  const previousCount=next.refacoes.length;
  const originalCount=(latest.refacoes||[]).length;
  if(upper(next.retornoComercial)==="REPROVADO"&&!next.statusFinal)next.statusFinal="REPROVADO";
  for(const cycle of next.refacoes)if(upper(cycle.retornoComercial)==="REPROVADO"&&!cycle.statusFinal)cycle.statusFinal="REPROVADO";
  const changes=auditDiff(latest,next);
- ensureRefacoes(next,changes);
- if(previousCount && shouldRefazer(next.refacoes[previousCount-1]) &&
-   !latest.refacoes?.[previousCount]?.id &&
-   latest.refacoes?.length===previousCount){
-  const n=createRefacao(next,`Refação ${previousCount} · Comercial`);
-  changes.push({campo:`Refação ${n}`,antes:"Não existia",depois:"Aberta automaticamente após reprovação"});
- }
+ const decision=activeCycle(next)||next;
+ if(shouldRefazer(decision))
+  registerRework(next,changes,previousCount?`Refação ${previousCount} · Comercial`:"7. Comercial",selection);
  if(!changes.length)return {next,changes,newCycle:false};
  next.updatedBy=userLabel();
  const event={data:new Date().toISOString(),usuario:userLabel(),acao:latest.pj?"Desenvolvimento atualizado":"Desenvolvimento criado",alteracoes:changes};
@@ -280,7 +336,7 @@ function finishEdit(latest,submitted,baseline){
  next.diasProcesso=totalDays(next);
  return {next,changes,newCycle:next.refacoes.length>originalCount};
 }
-async function saveRecord(record){
+async function saveRecord(record,selection){
  const baseline=state.editBaseline;
  const id=record.id||docIdFor(record);
  let result;
@@ -288,12 +344,12 @@ async function saveRecord(record){
   await runTransaction(db,async tx=>{
    const ref=doc(db,COLLECTION,id),snapshot=await tx.get(ref);
    const latest=snapshot.exists()?normalizeRecord(snapshot.data(),id):{pj:"",refacoes:[],historico:[]};
-   result=finishEdit(latest,record,baseline);
+   result=finishEdit(latest,record,baseline,selection);
    if(result.changes.length){const payload={...result.next,updatedAt:serverTimestamp()};delete payload.id;tx.set(ref,payload);}
   });
  }else{
   const latest=state.records.find(r=>r.id===id)||{pj:"",refacoes:[],historico:[]};
-  result=finishEdit(latest,record,baseline);
+  result=finishEdit(latest,record,baseline,selection);
   if(result.changes.length){result.next.id=id;result.next.updatedAt=new Date().toISOString();const ix=state.records.findIndex(r=>r.id===id);if(ix>=0)state.records[ix]=normalizeRecord(result.next,id);else state.records.push(normalizeRecord(result.next,id));persistLocal();refresh();}
  }
  showToast(result.newCycle?`Refação ${result.next.refacoes.length} aberta na China / Fornecedor.`:
@@ -303,14 +359,34 @@ async function saveRecord(record){
 
 async function removeRecord(id){if(state.mode==="online")await deleteDoc(doc(db,COLLECTION,id));else{state.records=state.records.filter(r=>r.id!==id);persistLocal();refresh()}showToast("Desenvolvimento excluído.")}
 
+function reworkColorsHtml(){
+ return '<fieldset id="reworkColors" class="rework-colors" hidden><legend>Cores reprovadas para refação</legend><p>Marque somente as cores que o fornecedor precisa refazer. As demais não entram neste ciclo.</p><div class="rework-options"></div></fieldset>';
+}
+function refreshReworkColors(){
+ const panel=$("#reworkColors");
+ if(!panel)return;
+ const record=formRecord(),decision=activeCycle(record)||record;
+ panel.hidden=!shouldRefazer(decision);
+ if(panel.hidden)return;
+ const options=panel.querySelector(".rework-options");
+ const selected=new Set([...options.querySelectorAll("input:checked")].map(el=>normalize(el.value)));
+ const colors=availableReworkColors(record);
+ if(options.dataset.colors===JSON.stringify(colors))return;
+ options.dataset.colors=JSON.stringify(colors);
+ options.innerHTML=colors.length?colors.map(c=>`<label><input type="checkbox" value="${escapeHtml(c)}" ${selected.has(normalize(c))?"checked":""}> ${escapeHtml(c)}</label>`).join(""):
+   '<strong>Nenhuma cor cadastrada. Preencha a cor na Ficha PJ antes de abrir uma refação.</strong>';
+}
+function cycleColorSummary(cycle){
+ return Array.isArray(cycle.coresRefacao)&&cycle.coresRefacao.length?cycle.coresRefacao.join("; "):"Não registradas neste ciclo antigo";
+}
 function cycleFormHtml(cycle,i,activeIndex){
  const locked=i<activeIndex;
-  return `<section class="refacao-block ${locked?"refacao-bloqueada":"refacao-ativa"}" data-refacao="${i}" data-refacao-ativa="${locked?"0":"1"}"><div class="refacao-title"><strong>↻ REFAÇÃO ${i+1} — CHINA / FORNECEDOR</strong><span>${locked?"HISTÓRICO PRESERVADO · SOMENTE CONSULTA":"CICLO ATIVO · COMECE PELO FORNECEDOR"} · Aberta em ${escapeHtml(formatDate(cycle.abertoEm))}</span></div>`+
- REFACAO_SECTIONS.map((section,j)=>`<section class="form-section" data-owner="${escapeHtml(section.owner||"")}"><div class="form-section-head"><h3>${j+8}. ${escapeHtml(section.title.replace(/^\d+\. /,""))} · Refação ${i+1}</h3><span>${escapeHtml(section.note)}</span></div><div class="fields">${section.keys.map(key=>fieldHtml(FIELD_DEFS.find(f=>f.key===key),`refacao_${i}__`,locked)).join("")}</div></section>`).join("")+`</section>`;
+  return `<section class="refacao-block ${locked?"refacao-bloqueada":"refacao-ativa"}" data-refacao="${i}" data-refacao-ativa="${locked?"0":"1"}"><div class="refacao-title"><strong>↻ REFAÇÃO ${i+1} — CHINA / FORNECEDOR</strong><span>${locked?"HISTÓRICO PRESERVADO · SOMENTE CONSULTA":"CICLO ATIVO · COMECE PELO FORNECEDOR"} · Aberta em ${escapeHtml(formatDate(cycle.abertoEm))}</span></div><p class="cycle-colors"><strong>Cores da refação:</strong> ${escapeHtml(cycleColorSummary(cycle))}</p>`+
+ REFACAO_SECTIONS.map((section,j)=>`<section class="form-section" data-owner="${escapeHtml(section.owner||"")}"><div class="form-section-head"><h3>${j+8}. ${escapeHtml(section.title.replace(/^\d+\. /,""))} · Refação ${i+1}</h3><span>${escapeHtml(section.note)}</span></div><div class="fields">${section.keys.map(key=>fieldHtml(FIELD_DEFS.find(f=>f.key===key),`refacao_${i}__`,locked)).join("")}</div></section>`).join("")+`${locked?"":reworkColorsHtml()}</section>`;
 }
 function fichaSectionHtml(locked=false){
  const byKey=Object.fromEntries(FIELD_DEFS.map(f=>[f.key,f]));
-  return `<section class="form-section ficha-pj-section ${locked?"secao-historica":""}" data-owner="FICHA"><div class="form-section-head ficha-pj-heading"><h3>1. Ficha PJ · Comercial + Engenharia</h3><span>${locked?"Histórico original · somente consulta":"Cadastro e importação desta ficha"}</span></div><div class="ficha-pj-tools" role="group" aria-label="Importar ou exportar somente a Ficha PJ"><button id="fichaExportButton" type="button" class="ficha-excel-button ficha-export" title="Exportar somente os campos desta ficha para Excel"><i class="fa-solid fa-file-arrow-down"></i> Exportar Ficha Excel</button><button id="fichaPdfButton" type="button" class="ficha-excel-button ficha-pdf" title="Baixar esta Ficha PJ como PDF no modelo Smart Group"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</button><button id="fichaImportButton" type="button" class="ficha-excel-button ficha-import ${locked?"ficha-import-protegido":""}" title="${locked?"Esta ficha original é somente leitura porque o PJ possui refações. A importação fica disponível em Novo Desenvolvimento.":"Preencher somente os campos desta ficha a partir de um Excel"}" aria-label="${locked?"Importar Excel indisponível no histórico original; abra Novo Desenvolvimento":"Importar Excel somente para Ficha PJ"}"><i class="fa-solid ${locked?"fa-lock":"fa-file-arrow-up"}"></i> Importar Excel${locked?" (histórico protegido)":""}</button><input id="fichaExcelInput" type="file" accept=".xlsx,.xls" hidden></div><div class="ficha-pj-hint">${locked?"O botão Importar Excel está visível, mas esta ficha original não pode ser modificada após uma refação. Use Novo Desenvolvimento para importar uma ficha nova.":"Importação da ficha · data de cotação direcionada ao COMEX quando encontrada · clique em Salvar Desenvolvimento para confirmar"}</div><div class="pj-ficha-layout"><div class="pj-number-row">${fieldHtml(byKey.pj,"",locked)}<div class="pj-ficha-observation-top">${fieldHtml(byKey.observacoesFicha,"",locked)}</div></div><div class="pj-ficha-card"><div class="pj-ficha-column pj-ficha-left">${fieldHtml(byKey.siglaCliente,"",locked)}${fieldHtml(byKey.dataRecebimentoMaterial,"",locked)}${fieldHtml(byKey.nomeMaterial,"",locked)}${fieldHtml(byKey.espessura,"",locked)}${fieldHtml(byKey.largura,"",locked)}${fieldHtml(byKey.gramatura,"",locked)}</div><div class="pj-ficha-column pj-ficha-right">${fieldHtml(byKey.paisDestino,"",locked)}${fieldHtml(byKey.cor,"",locked)}${fieldHtml(byKey.brilho,"",locked)}${fieldHtml(byKey.gravacao,"",locked)}${fieldHtml(byKey.tamboreado,"",locked)}${fieldHtml(byKey.toque,"",locked)}</div></div><div class="pj-process-grid">${fieldHtml(byKey.encaminhamentoEngenharia,"",locked)}${fieldHtml(byKey.vencimentoComercial,"",locked)}${fieldHtml(byKey.mesSolicitado,"",locked)}${fieldHtml(byKey.caracteristicaMaterial,"",locked)}</div><div class="pj-handoff-grid">${fieldHtml(byKey.vencimentoEngenharia,"",locked)}${fieldHtml(byKey.encaminhamentoComex,"",locked)}</div></div></section>`;
+  return `<section class="form-section ficha-pj-section ${locked?"secao-historica":""}" data-owner="FICHA"><div class="form-section-head ficha-pj-heading"><h3>1. Ficha PJ · Comercial + Engenharia</h3><span>${locked?"Histórico original · somente consulta":"Cadastro e importação desta ficha"}</span></div><div class="ficha-pj-tools" role="group" aria-label="Importar ou exportar somente a Ficha PJ"><button id="fichaExportButton" type="button" class="ficha-excel-button ficha-export" title="Exportar somente os campos desta ficha para Excel"><i class="fa-solid fa-file-arrow-down"></i> Exportar Ficha Excel</button><button id="fichaPdfButton" type="button" class="ficha-excel-button ficha-pdf" title="Baixar esta Ficha PJ como PDF no modelo Smart Group"><i class="fa-solid fa-file-pdf"></i> Exportar PDF</button><button id="fichaImportButton" type="button" class="ficha-excel-button ficha-import ${locked?"ficha-import-protegido":""}" title="${locked?"Esta ficha original é somente leitura porque o PJ possui refações. A importação fica disponível em Novo Desenvolvimento.":"Preencher somente os campos desta ficha a partir de um Excel"}" aria-label="${locked?"Importar Excel indisponível no histórico original; abra Novo Desenvolvimento":"Importar Excel somente para Ficha PJ"}"><i class="fa-solid ${locked?"fa-lock":"fa-file-arrow-up"}"></i> Importar Excel${locked?" (histórico protegido)":""}</button><input id="fichaExcelInput" type="file" accept=".xlsx,.xls" hidden></div><div class="ficha-pj-hint">${locked?"O botão Importar Excel está visível, mas esta ficha original não pode ser modificada após uma refação. Use Novo Desenvolvimento para importar uma ficha nova.":"Importação da ficha · clique em Salvar Desenvolvimento para confirmar"}</div><div class="pj-ficha-layout"><div class="pj-number-row">${fieldHtml(byKey.pj,"",locked)}<div class="pj-ficha-observation-top">${fieldHtml(byKey.observacoesFicha,"",locked)}</div></div><div class="pj-ficha-card"><div class="pj-ficha-column pj-ficha-left">${fieldHtml(byKey.siglaCliente,"",locked)}${fieldHtml(byKey.dataRecebimentoMaterial,"",locked)}${fieldHtml(byKey.nomeMaterial,"",locked)}${fieldHtml(byKey.espessura,"",locked)}${fieldHtml(byKey.largura,"",locked)}${fieldHtml(byKey.gramatura,"",locked)}</div><div class="pj-ficha-column pj-ficha-right">${fieldHtml(byKey.paisDestino,"",locked)}${fieldHtml(byKey.cor,"",locked)}${fieldHtml(byKey.brilho,"",locked)}${fieldHtml(byKey.gravacao,"",locked)}${fieldHtml(byKey.tamboreado,"",locked)}${fieldHtml(byKey.toque,"",locked)}</div></div><div class="pj-process-grid">${fieldHtml(byKey.encaminhamentoEngenharia,"",locked)}${fieldHtml(byKey.vencimentoComercial,"",locked)}${fieldHtml(byKey.mesSolicitado,"",locked)}${fieldHtml(byKey.caracteristicaMaterial,"",locked)}</div><div class="pj-handoff-grid">${fieldHtml(byKey.vencimentoEngenharia,"",locked)}${fieldHtml(byKey.encaminhamentoComex,"",locked)}</div></div></section>`;
 }
 function renderForm(record=null){
  const byKey=Object.fromEntries(FIELD_DEFS.map(f=>[f.key,f]));
@@ -319,7 +395,7 @@ function renderForm(record=null){
  const sectionHtml=section=>`<section class="form-section ${cycles.length?"secao-historica":""}" data-owner="${escapeHtml(section.owner||"")}"><div class="form-section-head"><h3>${escapeHtml(section.title)}</h3><span>${cycles.length?"HISTÓRICO ORIGINAL · SOMENTE CONSULTA":escapeHtml(section.note)}</span></div><div class="fields">${section.keys.map(k=>fieldHtml(byKey[k],"",cycles.length>0)).join("")}</div></section>`;
  const generalSection=sectionHtml(SECTIONS.find(section=>section.id==="geral"));
  const otherSections=SECTIONS.filter(section=>!["fichaPJ","geral"].includes(section.id)).map(sectionHtml).join("");
- $("#formSections").innerHTML=notice+generalSection+fichaSectionHtml(cycles.length>0)+otherSections+cycles.map((cycle,i)=>cycleFormHtml(cycle,i,cycles.length-1)).join("");
+ $("#formSections").innerHTML=notice+generalSection+fichaSectionHtml(cycles.length>0)+otherSections+(cycles.length?"":reworkColorsHtml())+cycles.map((cycle,i)=>cycleFormHtml(cycle,i,cycles.length-1)).join("");
  setupCountryPicker(cycles.length>0, record?.paisDestino||"");
  setupColorField(record?.cor||"", cycles.length>0);
  bindFichaExcelActions(cycles.length>0);
@@ -358,14 +434,15 @@ function setupCountryPicker(locked=false, value=""){
 }
 function fieldHtml(f,prefix="",locked=false){
  const name=prefix+f.key,req=f.required&&!prefix&&!locked?"required":"",ro=f.readonly?"readonly":"",disabled=locked?"disabled":"";
+ const dateTip=f.type!=="date"?"":timingAttrs(({vencimentoComercial:"Vencimento Comercial: ao preencher o recebimento, sugere +1 dia útil se estiver vazio.",vencimentoEngenharia:"Vencimento Engenharia: ao preencher o encaminhamento à Engenharia, sugere +2 dias úteis se estiver vazio."})[f.key]||"Data registrada neste campo: "+(campoData[f.key]||f.label)+".");
  let control;
  if(f.type==="select")control=`<select name="${name}" ${disabled}>${f.options.map(o=>`<option value="${escapeHtml(o)}">${escapeHtml(o||"Selecione")}</option>`).join("")}</select>`;
   else if(f.type==="supplier")control=`<div class="supplier-picker" data-supplier-picker data-name="${escapeHtml(name)}" data-locked="${locked?"1":"0"}"><input class="supplier-value" name="${name}" type="hidden" ${disabled}><div class="supplier-chip-list"></div><div class="supplier-picker-controls"><select class="supplier-option-select" ${disabled}><option value="">Selecionar fornecedor…</option>${getSupplierOptions().map(option=>`<option value="${escapeHtml(option)}">${escapeHtml(option)}</option>`).join("")}</select>${locked?"":'<button type="button" class="supplier-add-selected" title="Adicionar fornecedor selecionado"><i class="fa-solid fa-plus"></i></button><button type="button" class="supplier-create" title="Cadastrar um novo fornecedor"><i class="fa-solid fa-user-plus"></i> Novo</button>'}</div></div>`;
  else if(f.type==="textarea")control=`<textarea name="${name}" rows="${f.key==="observacoesFicha"?"4":"3"}" ${disabled} placeholder="${f.key==="observacoesFicha"?"Registre aqui as observações técnicas e comerciais desta ficha PJ…":"Descreva os motivos técnicos e as observações…"}"></textarea>`;
- else control=`<input name="${name}" type="${f.type||"text"}" ${req} ${ro} ${disabled}>`;
+ else control=`<input name="${name}" type="${f.type||"text"}" ${req} ${ro} ${disabled} ${dateTip}>`;
  if(f.key==="paisDestino"&&!prefix)control=`<div class="country-field"><div class="country-quick-actions"><button type="button" class="country-quick-btn" data-value="CHINA">CHINA</button><button type="button" class="country-quick-btn" data-value="PARAGUAI">PARAGUAI</button></div><div class="country-entry">${control}<div id="countryPreview" class="country-preview">Bandeira automática</div></div></div>`;
  if(f.key==="cor"&&!prefix)control=`<div class="multi-color-field"><div class="multi-color-list" data-multi-color="root"></div>${locked?"":'<button type="button" class="add-color-btn"><i class="fa-solid fa-plus"></i> Adicionar outra cor</button>'}</div>`;
- return `<div class="field ${["nomeMaterial","caracteristicaMaterial","observacoesComercial"].includes(f.key)?"wide":""} ${["siglaCliente","dataRecebimentoMaterial","nomeMaterial","espessura","largura","gramatura","paisDestino","cor","brilho","gravacao","tamboreado","toque"].includes(f.key)&&!prefix?"ficha-cell":""} ${locked?"field-historico":""}"><label>${escapeHtml(f.label)}</label>${control}</div>`;
+ return `<div class="field ${["nomeMaterial","caracteristicaMaterial","observacoesComercial"].includes(f.key)?"wide":""} ${["siglaCliente","dataRecebimentoMaterial","nomeMaterial","espessura","largura","gramatura","paisDestino","cor","brilho","gravacao","tamboreado","toque"].includes(f.key)&&!prefix?"ficha-cell":""} ${locked?"field-historico":""}"><label ${dateTip}>${escapeHtml(f.label)}</label>${control}</div>`;
 }
 function setupSupplierPickers(){
  document.querySelectorAll("[data-supplier-picker]").forEach(wrapper=>{
@@ -401,7 +478,7 @@ function openModal(record=null){
   setupSupplierPickers();
  setupCountryPicker((record?.refacoes||[]).length>0, record?.paisDestino||"");
  setupColorField(record?.cor||"", (record?.refacoes||[]).length>0);
- if(record)$("[name=diasProcesso]").value=totalDays(record);updateLiveDays();updateCountryPreview();$("#modal").classList.remove("hidden");
+ if(record)$("[name=diasProcesso]").value=totalDays(record);refreshReworkColors();updateLiveDays();updateCountryPreview();$("#modal").classList.remove("hidden");
 }
 function closeModal(){$("#modal").classList.add("hidden");state.editBaseline=null}
 function formRecord(){
@@ -414,9 +491,9 @@ function formRecord(){
 }
 
 
-// A Ficha limita a importação aos seus campos; DATA COTAÇÃO só é aceita em modelos antigos e salva no bloco COMEX.
+// A Ficha limita a importação aos campos visíveis, sem alterar cotações antigas.
 const FICHA_KEYS = SECTIONS.find(section=>section.id==="fichaPJ").keys;
-const FICHA_IMPORT_KEYS = [...FICHA_KEYS,"dataCotacao"]; // Mantém a leitura de fichas antigas com DATA COTAÇÃO.
+const FICHA_IMPORT_KEYS = [...FICHA_KEYS]; // A cotação antiga não é editada pela importação da ficha.
 function fichaCurrentValue(key){
  if(key==="cor")return collectColorField();
  return document.querySelector(`[name="${key}"]`)?.value?.trim()||"";
@@ -766,7 +843,7 @@ async function importFichaExcel(file){
   if(received&&dueC&&!dueC.value)dueC.value=addBusinessDaysString(received,1);
   if(sent&&dueE&&!dueE.value)dueE.value=addBusinessDaysString(sent,2);
  if(received&&month&&!month.value)month.value=String(dateObj(received).getMonth()+1);
- updateLiveDays();updateCountryPreview();
+ refreshReworkColors();updateLiveDays();updateCountryPreview();
  showToast(`Ficha PJ preenchida: ${changes.length} campo(s). Confira e clique em Salvar Desenvolvimento.`);
 }
 function bindFichaExcelActions(locked){
@@ -792,7 +869,7 @@ function refresh(){refreshFilters();filterRecords();renderKpis();renderCharts();
 function renderKpis(){const rs=state.records;const stats=rs.map(deadlineStatus);const count=l=>stats.filter(s=>s.label===l).length;$("#kpiTotal").textContent=rs.length;$("#kpiLate").textContent=count("Atrasado");$("#kpiRisk").textContent=count("Em risco");$("#kpiOnTime").textContent=count("No prazo");$("#kpiDone").textContent=count("Concluído");$("#kpiLatePct").textContent=`${rs.length?Math.round(count("Atrasado")/rs.length*100):0}% do total`;$("#kpiOnTimePct").textContent=`${rs.length?Math.round(count("No prazo")/rs.length*100):0}% do total`;const avg=rs.length?Math.round(rs.reduce((a,r)=>a+totalDays(r),0)/rs.length):0;$("#kpiAvg").textContent=`${avg} dias`}
 function renderCharts(){
   const rs=state.records;
-  const deadlineGroups=[["Atrasado","#e43d3d"],["Em risco","#eaa21a"],["No prazo","#14a865"],["Concluído","#0b76f0"]];
+  const deadlineGroups=[["Atrasado","#e43d3d"],["Em risco","#eaa21a"],["No prazo","#14a865"],["Sem prazo definido","#a6b9d2"],["Concluído","#0b76f0"]];
   renderDonut("#deadlineDonut","#deadlineDonutTotal","#deadlineLegend",deadlineGroups,name=>rs.filter(r=>deadlineStatus(r).label===name).length,rs.length);
   const stageItems=countBy(rs,r=>currentStage(r).label);
   renderStageDonut(stageItems,rs.length);
@@ -803,7 +880,7 @@ function renderDonut(donutSel,totalSel,legendSel,groups,countFn,total){let acc=0
 function renderStageDonut(items,total){const palette=["#0b76f0","#14a865","#eaa21a","#7257d9","#1d9db6","#e43d3d","#5a7da8","#42a5f5","#8bc34a"];let acc=0;const stops=[];items.forEach(([,n],i)=>{const pct=total?n/total*100:0;stops.push(`${palette[i%palette.length]} ${acc}% ${acc+pct}%`);acc+=pct});if(acc<100)stops.push(`#d8e2ee ${acc}% 100%`);$("#stageDonut").style.background=`conic-gradient(${stops.join(",")})`;$("#stageDonutTotal").textContent=total;$("#stageLegend").innerHTML=items.slice(0,7).map(([name,n],i)=>`<div class="legend-row"><span class="legend-dot" style="background:${palette[i%palette.length]}"></span><span>${escapeHtml(name)}</span><strong>${n}</strong></div>`).join("")}
 function countBy(rows,fn){const m=new Map();rows.forEach(r=>{const k=fn(r);m.set(k,(m.get(k)||0)+1)});return [...m.entries()].sort((a,b)=>b[1]-a[1])}
 function renderBars(sel,items,limit,type="default"){const el=$(sel);const top=items.slice(0,limit);const max=Math.max(1,...top.map(x=>x[1]));el.innerHTML=top.length?top.map(([name,n])=>{const labelHtml=type==="country"?countryVisualHtml(name):escapeHtml(name);return `<div class="bar-row"><span class="bar-label" title="${escapeHtml(name)}">${labelHtml}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.max(5,n/max*100)}%"></div></div><strong>${n}</strong></div>`}).join(""):'<div class="empty-state show" style="padding:30px 10px"><p>Sem dados</p></div>'}
-function renderTable(){filterRecords();const body=$("#rows");$("#resultCount").textContent=`${state.filtered.length} registro(s)`;$("#emptyState").classList.toggle("show",state.filtered.length===0);body.innerHTML=state.filtered.map(r=>{const d=deadlineStatus(r),c=currentStage(r);return `<tr data-id="${escapeHtml(r.id)}"><td><span class="alert-icon ${d.css}"><i class="fa-solid ${d.css==='late'?'fa-exclamation':d.css==='risk'?'fa-clock':d.css==='done'?'fa-flag-checkered':'fa-check'}"></i></span></td><td><span class="status-pill ${d.css}">${d.label}</span></td><td><strong>${escapeHtml(r.pj||"—")}</strong></td><td>${escapeHtml(currentSupplier(r))}</td><td>${countryVisualHtml(r.paisDestino)}</td><td>${escapeHtml(r.nomeMaterial||"—")}</td><td title="${escapeHtml(r.cor||"Sem cor cadastrada")}" style="min-width:90px;max-width:185px;white-space:normal;overflow-wrap:anywhere">${escapeHtml(r.cor||"—")}</td><td>${escapeHtml(r.siglaCliente||"—")}</td><td><strong>${escapeHtml(c.sector)}</strong><br><span class="stage-label">${escapeHtml(c.label)}</span></td><td>${stageDays(r)}</td><td>${totalDays(r)}</td><td>${d.due?formatDate(d.due):"—"}</td><td>${updatedLabel(r)}</td><td><button class="action-btn edit-row" data-id="${escapeHtml(r.id)}" title="Editar"><i class="fa-solid fa-pen"></i></button><button class="action-btn view-row" data-id="${escapeHtml(r.id)}" title="Detalhar"><i class="fa-regular fa-eye"></i></button></td></tr>`}).join("");body.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",e=>{if(e.target.closest("button"))return;openDetail(tr.dataset.id)}));body.querySelectorAll(".edit-row").forEach(b=>b.addEventListener("click",()=>openModal(state.records.find(r=>r.id===b.dataset.id))));body.querySelectorAll(".view-row").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.id)))}
+function renderTable(){filterRecords();const body=$("#rows");$("#resultCount").textContent=`${state.filtered.length} registro(s)`;$("#emptyState").classList.toggle("show",state.filtered.length===0);body.innerHTML=state.filtered.map(r=>{const d=deadlineStatus(r),c=currentStage(r),tip=timingTooltips(r,c,d);return `<tr data-id="${escapeHtml(r.id)}"><td><span class="alert-icon ${d.css}"><i class="fa-solid ${d.css==='late'?'fa-exclamation':d.css==='risk'?'fa-clock':d.css==='done'?'fa-flag-checkered':'fa-check'}"></i></span></td><td><span class="status-pill ${d.css}">${d.label}</span></td><td><strong>${escapeHtml(r.pj||"—")}</strong></td><td>${escapeHtml(currentSupplier(r))}</td><td>${countryVisualHtml(r.paisDestino)}</td><td>${escapeHtml(r.nomeMaterial||"—")}</td><td title="${escapeHtml(r.cor||"Sem cor cadastrada")}" style="min-width:90px;max-width:185px;white-space:normal;overflow-wrap:anywhere">${escapeHtml(r.cor||"—")}</td><td>${escapeHtml(r.siglaCliente||"—")}</td><td><strong>${escapeHtml(c.sector)}</strong><br><span class="stage-label">${escapeHtml(c.label)}</span></td><td ${timingAttrs(tip.stage)}>${stageDays(r)}</td><td ${timingAttrs(tip.process)}>${totalDays(r)}</td><td ${timingAttrs(tip.due)}>${d.due?formatDate(d.due):"—"}</td><td title="Data da última gravação deste PJ.">${updatedLabel(r)}</td><td><button class="action-btn edit-row" data-id="${escapeHtml(r.id)}" title="Editar"><i class="fa-solid fa-pen"></i></button><button class="action-btn view-row" data-id="${escapeHtml(r.id)}" title="Detalhar"><i class="fa-regular fa-eye"></i></button></td></tr>`}).join("");body.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",e=>{if(e.target.closest("button"))return;openDetail(tr.dataset.id)}));body.querySelectorAll(".edit-row").forEach(b=>b.addEventListener("click",()=>openModal(state.records.find(r=>r.id===b.dataset.id))));body.querySelectorAll(".view-row").forEach(b=>b.addEventListener("click",()=>openDetail(b.dataset.id)))}
 
 function openDetail(id){const r=state.records.find(x=>x.id===id);if(!r)return;state.selected=r;renderDetail(r);$("#detailPanel").classList.remove("hidden");$("#detailPanel").scrollIntoView({behavior:"smooth",block:"start"})}
 function closeDetail(){state.selected=null;$("#detailPanel").classList.add("hidden")}
@@ -811,7 +888,8 @@ function processGroupHtml(s,values){
  return `<div class="process-group"><div class="process-group-head"><span>${escapeHtml(s.title)}</span><span>${escapeHtml(s.note)}</span></div><div class="process-group-body">${s.keys.map(k=>{const f=FIELD_DEFS.find(x=>x.key===k);return `<div class="process-field"><span>${escapeHtml(f.label)}</span><strong>${f.key==="paisDestino"?countryVisualHtml(values[k]):escapeHtml(displayFieldValue(f,values[k]))}</strong></div>`}).join("")}</div></div>`;
 }
 function renderDetail(r){
- const d=deadlineStatus(r),c=currentStage(r);
+ const d=deadlineStatus(r),c=currentStage(r),tip=timingTooltips(r,c,d);
+ $("#detailDays").title=tip.process;$("#detailDeadline").title=tip.due;$("#deadlineNotice").title=tip.due;
  $("#detailPj").textContent=r.pj||"Sem PJ";$("#detailMaterial").textContent=r.nomeMaterial||"—";
  $("#detailAlert").className=`alert-dot ${d.css}`;$("#detailStatus").className=`status-pill ${d.css}`;
  $("#detailStatus").textContent=d.label;$("#detailDays").textContent=`${totalDays(r)} dias em processo`;
@@ -819,7 +897,7 @@ function renderDetail(r){
  $("#generalInfo").innerHTML=infoDl([['País destino',{html:countryVisualHtml(r.paisDestino)}],['Mês solicitado',r.mesSolicitado],['Cliente',r.siglaCliente],['Cor',r.cor],['Característica',r.caracteristicaMaterial],[r.refacoes?.length?'Fornecedor original':'Fornecedor',r.fornecedor],...(r.refacoes?.length?[[`Fornecedor da refação ${r.refacoes.length}`,currentSupplier(r)]]:[]),['Setor atual',c.sector],['Atualizado por',r.updatedBy],['Ciclos de refação',r.refacoes?.length||0]]);
  renderTimeline(r,d,c);
  $("#processInfo").innerHTML=SECTIONS.filter(s=>s.id!=="geral").map(s=>processGroupHtml(s,r)).join("")+
- (r.refacoes||[]).map((cycle,i)=>`<div class="process-refacao-title">↻ Refação ${i+1} — aberta em ${escapeHtml(formatDate(cycle.abertoEm))}</div>`+REFACAO_SECTIONS.map((s,j)=>processGroupHtml({...s,title:`${j+8}. ${s.title.replace(/^\d+\. /,"")} · Refação ${i+1}`},cycle)).join("")).join("");
+ (r.refacoes||[]).map((cycle,i)=>`<div class="process-refacao-title">↻ Refação ${i+1} — aberta em ${escapeHtml(formatDate(cycle.abertoEm))} · Cores: ${escapeHtml(cycleColorSummary(cycle))}</div>`+REFACAO_SECTIONS.map((s,j)=>processGroupHtml({...s,title:`${j+8}. ${s.title.replace(/^\d+\. /,"")} · Refação ${i+1}`},cycle)).join("")).join("");
  const hist=[...(r.historico||[])].reverse();
  $("#historyList").innerHTML=hist.length?hist.map(h=>{
   const changes=(h.alteracoes||[]).map(change=>`<div class="audit-diff"><div class="audit-field">${escapeHtml(change.campo||"Campo")}</div><span class="audit-before">${escapeHtml(valueText(change.antes))}</span><span class="audit-arrow">→</span><strong class="audit-after">${escapeHtml(valueText(change.depois))}</strong></div>`).join("");
@@ -832,15 +910,15 @@ function renderTimeline(r,d,current){
   const original=TIMELINE.map(stage=>({...stage,complete:stage.complete(r),start:stage.start(r),due:stage.due(r),date:timelineCompletionDate(r,stage.id)}));
   if(r.refacoes?.length)original[original.length-1].complete=true;
   const originalCurrent=r.refacoes?.length?-1:isCompleted(r)?-1:current.index;
-  const groups=[timelineGroupHtml("Desenvolvimento original",original,originalCurrent,d)];
+  const groups=[timelineGroupHtml("Desenvolvimento original",original,originalCurrent,d,r)];
   (r.refacoes||[]).forEach((cycle,index)=>{
    const historical=index<r.refacoes.length-1;
    const completed=cycleEnd(cycle);
    const stages=buildCycleTimeline(cycle);
    if(historical&&!completed)stages[stages.length-1].complete=true;
    const activeIndex=!historical&&!completed?current.index:-1;
-   const title=`↻ Refação ${index+1}${historical?" · histórico":completed?" · concluída":" · em andamento"}`;
-   groups.push(timelineGroupHtml(title,stages,activeIndex,d));
+   const title=`↻ Refação ${index+1}${historical?" · histórico":completed?" · concluída":" · em andamento"} · Cores: ${cycleColorSummary(cycle)}`;
+   groups.push(timelineGroupHtml(title,stages,activeIndex,d,cycle));
   });
   $("#timeline").innerHTML=groups.join("");
  const n=$("#deadlineNotice");n.className=`deadline-notice ${d.css==="late"?"late":d.css==="risk"?"risk":""}`;
@@ -850,13 +928,16 @@ function renderTimeline(r,d,current){
  else n.textContent=d.due?`Etapa “${current.label}” dentro do prazo. Prazo atual: ${formatDate(d.due)}.`:`Etapa “${current.label}” em andamento, sem prazo explícito na planilha.`;
 }
 
-function timelineGroupHtml(title,stages,activeIndex,status){
+function timelineGroupHtml(title,stages,activeIndex,status,record){
  const steps=stages.map((stage,index)=>{
   const complete=!!stage.complete,active=index===activeIndex;
   const cls=complete?"complete":active?(status.css==="late"?"late":"current"):"";
   const date=complete?stage.date:active?stage.start:"";
   const stateText=date?formatDate(date):complete?"Concluído":active?"Em andamento":"Pendente";
-  return `<div class="timeline-step ${cls}"><div class="timeline-dot"></div><strong>${escapeHtml(stage.label)}</strong><span>${escapeHtml(stateText)}</span></div>`;
+  const fields=origemEtapa[stage.id]||[];
+  const source=date?`${complete?"Conclusão registrada":"Início da etapa"}: ${dateSource(record,fields[complete?1:0])}.`:
+    complete?"Etapa concluída sem data específica neste marco.":active?"Etapa atual, sem data de início informada.":"Etapa ainda pendente.";
+  return `<div class="timeline-step ${cls}"><div class="timeline-dot"></div><strong>${escapeHtml(stage.label)}</strong><span tabindex="0" ${timingAttrs(source)}>${escapeHtml(stateText)}</span></div>`;
  }).join("");
  return `<div class="timeline-block"><div class="timeline-cycle-heading">${escapeHtml(title)}</div><div class="timeline">${steps}</div></div>`;
 }
@@ -947,7 +1028,7 @@ async function exportExcel(){
   cell.alignment={vertical:"middle",horizontal:"center",wrapText:true};
   cell.border={bottom:{style:"medium",color:{argb:"FF4A9BE0"}}};
  });
- const statusStyles={late:{fill:"FFFDE4E4",font:"FFB42323"},risk:{fill:"FFFFF1D1",font:"FF946100"},ontime:{fill:"FFE3F4EA",font:"FF167447"},done:{fill:"FFE5EEFF",font:"FF1857A4"}};
+ const statusStyles={late:{fill:"FFFDE4E4",font:"FFB42323"},risk:{fill:"FFFFF1D1",font:"FF946100"},ontime:{fill:"FFE3F4EA",font:"FF167447"},unplanned:{fill:"FFE7EDF5",font:"FF344863"},done:{fill:"FFE5EEFF",font:"FF1857A4"}};
  visible.forEach((record,index)=>{
   const deadline=deadlineStatus(record),stage=currentStage(record);
   const row=ws.addRow(["●",deadline.label,record.pj||"—",currentSupplier(record),record.paisDestino||"—",record.nomeMaterial||"—",record.cor||"—",record.siglaCliente||"—",`${stage.sector} · ${stage.label}`,stageDays(record),totalDays(record),deadline.due?formatDate(deadline.due):"—",updatedLabel(record)]);
@@ -986,12 +1067,14 @@ function setDashboardView(view){
  if(showCharts)closeDetail();
 }
 
+$("#pjForm").addEventListener("change",e=>{if(!e.target.closest("#reworkColors"))refreshReworkColors()});
+$("#pjForm").addEventListener("click",e=>{if(e.target.closest(".remove-color-btn, .add-color-btn"))refreshReworkColors()});
 $("#viewChartsButton").addEventListener("click",()=>setDashboardView("charts"));
 $("#viewListButton").addEventListener("click",()=>setDashboardView("list"));
 
 $("#newButton").addEventListener("click",()=>openModal());$("#closeModal").addEventListener("click",closeModal);$("#cancelButton").addEventListener("click",closeModal);$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});$("#pjForm").addEventListener("submit",async e=>{
  e.preventDefault();try{
-  const result=await saveRecord(formRecord());
+  const result=await saveRecord(formRecord(),[...document.querySelectorAll("#reworkColors input:checked")].map(el=>el.value));
   if(result.newCycle){
    // Abre imediatamente a nova passagem, sem reaproveitar dados do ciclo anterior.
    openModal({...result.next,id:result.id});
