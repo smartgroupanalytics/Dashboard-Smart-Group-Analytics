@@ -8828,6 +8828,18 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
+    "qtd_movimentada": 80,
+    "dt_movto": "2026-12-14"
+  },
+  {
+    "fonte_comercial": "STK",
+    "cod_prod": "12878",
+    "produto": "12878",
+    "desc_completa": "KALAHARI PRETO",
+    "grupo": 39,
+    "subgrupo": 40,
+    "orig_movto": 20,
+    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 250,
     "dt_movto": "2026-12-08"
   },
