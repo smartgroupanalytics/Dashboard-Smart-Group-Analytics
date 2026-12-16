@@ -1,5 +1,5 @@
 {
-  "importadoEm": "2026-12-16T08:11:40.146Z",
+  "importadoEm": "2026-12-16T08:26:38.354Z",
   "pastaEntrada": "/home/runner/work/Dashboard-Smart-Group-Analytics/Dashboard-Smart-Group-Analytics/_automacao/entrada-relatorios",
   "modo": "ATUALIZACAO_PARCIAL_PROTEGIDA",
   "status": "OK",
@@ -11,7 +11,7 @@
       "linhasOriginais": 1200,
       "linhasValidas": 1199,
       "produtosDistintos": 922,
-      "quantidade": 470157.6499999998
+      "quantidade": 470370.6499999998
     },
     "COMPRAS": {
       "arquivo": "COMPRAS.xlsx",

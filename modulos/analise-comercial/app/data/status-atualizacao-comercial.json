@@ -1,6 +1,6 @@
 {
-  "atualizadoEm": "2026-12-16T08:11:40.146Z",
-  "ultimaAtualizacaoValida": "2026-12-16T08:11:40.146Z",
+  "atualizadoEm": "2026-12-16T08:26:38.354Z",
+  "ultimaAtualizacaoValida": "2026-12-16T08:26:38.354Z",
   "status": "OK",
   "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
@@ -12,7 +12,7 @@
     {
       "arquivo": "ESTOQUE.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-15T14:06:02.000Z",
+      "recebidoEm": "2026-12-16T08:15:13.000Z",
       "linhasValidas": 1199,
       "mensagem": "Atualizado com sucesso."
     },
@@ -61,7 +61,7 @@
     {
       "arquivo": "OPBR.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-15T14:13:52.000Z",
+      "recebidoEm": "2026-12-16T08:25:09.000Z",
       "linhasValidas": 20,
       "mensagem": "Atualizado com sucesso."
     },
