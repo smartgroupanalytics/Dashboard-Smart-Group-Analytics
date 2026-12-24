@@ -1,6 +1,6 @@
 {
-  "atualizadoEm": "2026-12-24T08:41:36.287Z",
-  "ultimaAtualizacaoValida": "2026-12-24T08:41:36.287Z",
+  "atualizadoEm": "2026-12-24T08:56:33.072Z",
+  "ultimaAtualizacaoValida": "2026-12-24T08:56:33.072Z",
   "status": "OK",
   "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
@@ -40,7 +40,7 @@
     {
       "arquivo": "VENDAS.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-23T08:51:21.000Z",
+      "recebidoEm": "2026-12-24T08:51:45.000Z",
       "linhasValidas": 7023,
       "mensagem": "Atualizado com sucesso."
     },
