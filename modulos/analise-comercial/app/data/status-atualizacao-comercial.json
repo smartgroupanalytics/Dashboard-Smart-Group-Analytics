@@ -1,8 +1,8 @@
 {
-  "atualizadoEm": "2026-12-28T08:11:37.503Z",
-  "ultimaAtualizacaoValida": "2026-12-28T08:11:37.503Z",
-  "status": "ATENCAO",
-  "mensagem": "9 de 9 relatórios atualizados com sucesso. 1 relatório(s) está(ão) atrasado(s).",
+  "atualizadoEm": "2026-12-28T08:26:29.456Z",
+  "ultimaAtualizacaoValida": "2026-12-28T08:26:29.456Z",
+  "status": "OK",
+  "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
   "totalEsperado": 9,
   "totalRecebido": 9,
@@ -12,7 +12,7 @@
     {
       "arquivo": "ESTOQUE.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-26T08:15:14.000Z",
+      "recebidoEm": "2026-12-28T08:15:20.000Z",
       "linhasValidas": 1199,
       "mensagem": "Atualizado com sucesso."
     },
@@ -60,10 +60,10 @@
     },
     {
       "arquivo": "OPBR.xlsx",
-      "status": "ATRASADO",
-      "recebidoEm": "2026-12-25T08:25:09.000Z",
+      "status": "OK",
+      "recebidoEm": "2026-12-28T08:25:09.000Z",
       "linhasValidas": 20,
-      "mensagem": "Atualizado com o anexo mais recente disponível, porém atrasado."
+      "mensagem": "Atualizado com sucesso."
     },
     {
       "arquivo": "VENDASBR.xlsx",
