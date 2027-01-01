@@ -1,6 +1,6 @@
 {
-  "atualizadoEm": "2026-12-31T09:11:35.155Z",
-  "ultimaAtualizacaoValida": "2026-12-31T09:11:35.155Z",
+  "atualizadoEm": "2027-01-01T08:11:25.693Z",
+  "ultimaAtualizacaoValida": "2027-01-01T08:11:25.693Z",
   "status": "OK",
   "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
@@ -33,7 +33,7 @@
     {
       "arquivo": "OP.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-31T08:00:11.000Z",
+      "recebidoEm": "2027-01-01T08:00:11.000Z",
       "linhasValidas": 16,
       "mensagem": "Atualizado com sucesso."
     },
@@ -68,8 +68,8 @@
     {
       "arquivo": "VENDASBR.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-31T08:10:16.000Z",
-      "linhasValidas": 1787,
+      "recebidoEm": "2027-01-01T08:10:16.000Z",
+      "linhasValidas": 1722,
       "mensagem": "Atualizado com sucesso."
     }
   ]

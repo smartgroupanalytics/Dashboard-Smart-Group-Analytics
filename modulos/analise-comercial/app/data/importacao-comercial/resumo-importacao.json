@@ -1,5 +1,5 @@
 {
-  "importadoEm": "2026-12-31T09:11:35.155Z",
+  "importadoEm": "2027-01-01T08:11:25.693Z",
   "pastaEntrada": "/home/runner/work/Dashboard-Smart-Group-Analytics/Dashboard-Smart-Group-Analytics/_automacao/entrada-relatorios",
   "modo": "ATUALIZACAO_PARCIAL_PROTEGIDA",
   "status": "OK",
@@ -83,10 +83,10 @@
       "arquivo": "VENDASBR.xlsx",
       "aba": "Planilha",
       "linhaCabecalho": 1,
-      "linhasOriginais": 1787,
-      "linhasValidas": 1787,
-      "produtosDistintos": 355,
-      "quantidade": 635997.1699999998
+      "linhasOriginais": 1722,
+      "linhasValidas": 1722,
+      "produtosDistintos": 348,
+      "quantidade": 610601.2699999998
     }
   },
   "totais": {
