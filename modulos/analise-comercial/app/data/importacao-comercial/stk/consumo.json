@@ -721,18 +721,6 @@
   },
   {
     "fonte_comercial": "STK",
-    "cod_prod": "11871",
-    "produto": "11871",
-    "desc_completa": "NAPA OLIMPIC BEGE - PU 1.4MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 40,
-    "dt_movto": "2025-12-12"
-  },
-  {
-    "fonte_comercial": "STK",
     "cod_prod": "11872",
     "produto": "11872",
     "desc_completa": "NAPA OLIMPIC CARAMELO - PU 1.4MM",
@@ -934,30 +922,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 6.5,
     "dt_movto": "2026-05-19"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11900",
-    "produto": "11900",
-    "desc_completa": "NAPA MADRID PRETO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 20,
-    "dt_movto": "2025-12-03"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11900",
-    "produto": "11900",
-    "desc_completa": "NAPA MADRID PRETO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 25,
-    "dt_movto": "2025-12-02"
   },
   {
     "fonte_comercial": "STK",
@@ -1616,42 +1580,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 1,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 6,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 7,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 7,
     "dt_movto": "2026-01-09"
   },
@@ -1676,56 +1604,8 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 10,
-    "dt_movto": "2025-12-02"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 14.4,
     "dt_movto": "2026-02-06"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 16,
-    "dt_movto": "2025-12-02"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 25,
-    "dt_movto": "2025-12-02"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 33,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -1750,18 +1630,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 40,
     "dt_movto": "2026-02-10"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 53,
-    "dt_movto": "2025-12-12"
   },
   {
     "fonte_comercial": "STK",
@@ -1798,18 +1666,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 116,
     "dt_movto": "2026-01-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 150,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -2036,32 +1892,8 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 469,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 523,
     "dt_movto": "2026-01-19"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11902",
-    "produto": "11902",
-    "desc_completa": "NAPA MADRID OFF WHITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 531,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -2242,30 +2074,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 17,
     "dt_movto": "2026-03-31"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 19.4,
-    "dt_movto": "2025-12-03"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 25,
-    "dt_movto": "2025-12-02"
   },
   {
     "fonte_comercial": "STK",
@@ -2732,18 +2540,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 205,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 212,
     "dt_movto": "2026-06-10"
   },
@@ -2758,18 +2554,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 245,
     "dt_movto": "2026-07-10"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 275,
-    "dt_movto": "2025-12-05"
   },
   {
     "fonte_comercial": "STK",
@@ -2829,18 +2613,6 @@
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 312,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 312,
     "dt_movto": "2026-07-28"
   },
   {
@@ -2878,18 +2650,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 323,
     "dt_movto": "2026-03-12"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 327.6,
-    "dt_movto": "2025-12-06"
   },
   {
     "fonte_comercial": "STK",
@@ -3032,18 +2792,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 446,
-    "dt_movto": "2025-12-06"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 498,
     "dt_movto": "2026-03-30"
   },
@@ -3094,162 +2842,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 502,
     "dt_movto": "2026-03-30"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 509,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 517,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 520,
-    "dt_movto": "2025-12-06"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 520,
-    "dt_movto": "2025-12-06"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 521.6,
-    "dt_movto": "2025-12-05"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 522,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 522,
-    "dt_movto": "2025-12-05"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 523,
-    "dt_movto": "2025-12-05"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 525,
-    "dt_movto": "2025-12-06"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 532.4,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 540,
-    "dt_movto": "2025-12-05"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 562,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11903",
-    "produto": "11903",
-    "desc_completa": "NAPA MADRID BEGE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 563,
-    "dt_movto": "2025-12-04"
   },
   {
     "fonte_comercial": "STK",
@@ -3322,18 +2914,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 38,
     "dt_movto": "2026-03-12"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11904",
-    "produto": "11904",
-    "desc_completa": "NAPA MADRID NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 38.8,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -3452,18 +3032,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 193.2,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11904",
-    "produto": "11904",
-    "desc_completa": "NAPA MADRID NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 196.8,
     "dt_movto": "2026-03-09"
   },
@@ -3524,18 +3092,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 288.8,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11904",
-    "produto": "11904",
-    "desc_completa": "NAPA MADRID NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 318,
     "dt_movto": "2026-08-27"
   },
@@ -3586,18 +3142,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 479,
     "dt_movto": "2026-10-13"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11904",
-    "produto": "11904",
-    "desc_completa": "NAPA MADRID NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 496,
-    "dt_movto": "2025-12-09"
   },
   {
     "fonte_comercial": "STK",
@@ -3680,54 +3224,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 519,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11904",
-    "produto": "11904",
-    "desc_completa": "NAPA MADRID NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 524,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11904",
-    "produto": "11904",
-    "desc_completa": "NAPA MADRID NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 525,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11904",
-    "produto": "11904",
-    "desc_completa": "NAPA MADRID NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 555,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11904",
-    "produto": "11904",
-    "desc_completa": "NAPA MADRID NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 600,
     "dt_movto": "2026-09-29"
   },
@@ -3778,18 +3274,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 32.9,
     "dt_movto": "2026-01-13"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 38.9,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -4028,30 +3512,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 214.3,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 276.7,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 301.3,
     "dt_movto": "2026-03-06"
   },
@@ -4105,90 +3565,6 @@
   },
   {
     "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 503,
-    "dt_movto": "2025-12-08"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 504,
-    "dt_movto": "2025-12-08"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 521,
-    "dt_movto": "2025-12-08"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 524,
-    "dt_movto": "2025-12-08"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 525,
-    "dt_movto": "2025-12-08"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 526,
-    "dt_movto": "2025-12-08"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11905",
-    "produto": "11905",
-    "desc_completa": "NAPA MADRID CARAMELO - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 526,
-    "dt_movto": "2025-12-08"
-  },
-  {
-    "fonte_comercial": "STK",
     "cod_prod": "11906",
     "produto": "11906",
     "desc_completa": "NAPA MADRID MANTEIGA - PU 0.9MM",
@@ -4222,18 +3598,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 17,
     "dt_movto": "2026-06-25"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11906",
-    "produto": "11906",
-    "desc_completa": "NAPA MADRID MANTEIGA - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 19.5,
-    "dt_movto": "2025-12-03"
   },
   {
     "fonte_comercial": "STK",
@@ -4688,30 +4052,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 18,
-    "dt_movto": "2025-12-10"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11907",
-    "produto": "11907",
-    "desc_completa": "NAPA MADRID CASTOR - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 21,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11907",
-    "produto": "11907",
-    "desc_completa": "NAPA MADRID CASTOR - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 23.5,
     "dt_movto": "2026-03-12"
   },
@@ -4882,66 +4222,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 508.8,
     "dt_movto": "2026-07-20"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11907",
-    "produto": "11907",
-    "desc_completa": "NAPA MADRID CASTOR - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 515,
-    "dt_movto": "2025-12-10"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11907",
-    "produto": "11907",
-    "desc_completa": "NAPA MADRID CASTOR - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 520,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11907",
-    "produto": "11907",
-    "desc_completa": "NAPA MADRID CASTOR - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 551,
-    "dt_movto": "2025-12-09"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11907",
-    "produto": "11907",
-    "desc_completa": "NAPA MADRID CASTOR - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 628,
-    "dt_movto": "2025-12-10"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11907",
-    "produto": "11907",
-    "desc_completa": "NAPA MADRID CASTOR - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 633,
-    "dt_movto": "2025-12-10"
   },
   {
     "fonte_comercial": "STK",
@@ -6093,18 +5373,6 @@
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 200,
-    "dt_movto": "2025-12-03"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11916",
-    "produto": "11916",
-    "desc_completa": "VERNIZ MONACO PRETO - PU 0.8MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 200,
     "dt_movto": "2026-02-19"
   },
   {
@@ -6297,18 +5565,6 @@
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 0.6,
-    "dt_movto": "2025-12-12"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11920",
-    "produto": "11920",
-    "desc_completa": "VERNIZ MONACO MANTEIGA - PU 0.8MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 0.6,
     "dt_movto": "2026-02-25"
   },
   {
@@ -6406,18 +5662,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 200,
     "dt_movto": "2026-02-25"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11920",
-    "produto": "11920",
-    "desc_completa": "VERNIZ MONACO MANTEIGA - PU 0.8MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 209.4,
-    "dt_movto": "2025-12-12"
   },
   {
     "fonte_comercial": "STK",
@@ -7753,18 +6997,6 @@
   },
   {
     "fonte_comercial": "STK",
-    "cod_prod": "11932",
-    "produto": "11932",
-    "desc_completa": "NAPA FLOATER VENEZIA NUDE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 1000,
-    "dt_movto": "2025-12-05"
-  },
-  {
-    "fonte_comercial": "STK",
     "cod_prod": "11933",
     "produto": "11933",
     "desc_completa": "NAPA FLOATER VENEZIA CARAMELO - PU 0.9MM",
@@ -7774,18 +7006,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 39,
     "dt_movto": "2026-05-26"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "11934",
-    "produto": "11934",
-    "desc_completa": "NAPA FLOATER VENEZIA OURO LIGHT - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 195,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -8204,18 +7424,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 11.2,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "12000",
-    "produto": "12000",
-    "desc_completa": "NAPA METAL CHARM GRAFITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 40,
     "dt_movto": "2026-03-24"
   },
@@ -8242,18 +7450,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 203.2,
     "dt_movto": "2026-03-31"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "12000",
-    "produto": "12000",
-    "desc_completa": "NAPA METAL CHARM GRAFITE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 210.1,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -8708,18 +7904,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 10,
-    "dt_movto": "2025-12-05"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "12776",
-    "produto": "12776",
-    "desc_completa": "KALAHARI CROMO",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 39.4,
     "dt_movto": "2026-01-26"
   },
@@ -8948,18 +8132,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 40,
-    "dt_movto": "2025-12-12"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "12883",
-    "produto": "12883",
-    "desc_completa": "KALAHARI BEGE",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 60,
     "dt_movto": "2026-12-10"
   },
@@ -8986,30 +8158,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 7,
     "dt_movto": "2026-04-22"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "13548",
-    "produto": "13548",
-    "desc_completa": "NAPA METAL CHARM BRONZE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 1,
-    "dt_movto": "2025-12-02"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "13548",
-    "produto": "13548",
-    "desc_completa": "NAPA METAL CHARM BRONZE",
-    "grupo": 39,
-    "subgrupo": 41,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 199,
-    "dt_movto": "2025-12-02"
   },
   {
     "fonte_comercial": "STK",
@@ -9920,18 +9068,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 93,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "14181",
-    "produto": "14181",
-    "desc_completa": "HELSINKI CAFE - 1.2MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 155,
     "dt_movto": "2026-09-09"
   },
@@ -10016,18 +9152,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 328,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "14181",
-    "produto": "14181",
-    "desc_completa": "HELSINKI CAFE - 1.2MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 351,
     "dt_movto": "2026-03-30"
   },
@@ -10065,18 +9189,6 @@
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 500,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "14181",
-    "produto": "14181",
-    "desc_completa": "HELSINKI CAFE - 1.2MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 500,
     "dt_movto": "2026-02-16"
   },
   {
@@ -10090,42 +9202,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 500,
     "dt_movto": "2026-02-16"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "14183",
-    "produto": "14183",
-    "desc_completa": "HELSINKI CARAMELO - 1.2MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 9,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "14183",
-    "produto": "14183",
-    "desc_completa": "HELSINKI CARAMELO - 1.2MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 484,
-    "dt_movto": "2025-12-04"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "14183",
-    "produto": "14183",
-    "desc_completa": "HELSINKI CARAMELO - 1.2MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 488,
-    "dt_movto": "2025-12-04"
   },
   {
     "fonte_comercial": "STK",
@@ -12801,18 +11877,6 @@
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 38.8,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20011",
-    "produto": "20011",
-    "desc_completa": "NAPA MADRID CAFE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 38.8,
     "dt_movto": "2026-05-27"
   },
   {
@@ -12958,18 +12022,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 119,
     "dt_movto": "2026-01-23"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20011",
-    "produto": "20011",
-    "desc_completa": "NAPA MADRID CAFE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 119.4,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -13280,30 +12332,6 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 19.8,
-    "dt_movto": "2025-12-03"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20012",
-    "produto": "20012",
-    "desc_completa": "NAPA MADRID CANELA - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 25,
-    "dt_movto": "2025-12-02"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20012",
-    "produto": "20012",
-    "desc_completa": "NAPA MADRID CANELA - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 36.4,
     "dt_movto": "2026-03-05"
   },
@@ -13318,30 +12346,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 38.7,
     "dt_movto": "2026-05-29"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20012",
-    "produto": "20012",
-    "desc_completa": "NAPA MADRID CANELA - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 38.8,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20012",
-    "produto": "20012",
-    "desc_completa": "NAPA MADRID CANELA - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 39.4,
-    "dt_movto": "2025-12-02"
   },
   {
     "fonte_comercial": "STK",
@@ -14540,44 +13544,8 @@
     "subgrupo": 40,
     "orig_movto": 20,
     "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 40,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20036",
-    "produto": "20036",
-    "desc_completa": "NAPA METAL LYON BRONZE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 40,
-    "dt_movto": "2025-12-01"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20036",
-    "produto": "20036",
-    "desc_completa": "NAPA METAL LYON BRONZE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 79,
     "dt_movto": "2026-01-23"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20036",
-    "produto": "20036",
-    "desc_completa": "NAPA METAL LYON BRONZE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 80,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
@@ -14614,18 +13582,6 @@
     "descr_orig_movto": "Item de ordem de produção",
     "qtd_movimentada": 119.4,
     "dt_movto": "2026-02-23"
-  },
-  {
-    "fonte_comercial": "STK",
-    "cod_prod": "20036",
-    "produto": "20036",
-    "desc_completa": "NAPA METAL LYON BRONZE - PU 0.9MM",
-    "grupo": 39,
-    "subgrupo": 40,
-    "orig_movto": 20,
-    "descr_orig_movto": "Item de ordem de produção",
-    "qtd_movimentada": 160,
-    "dt_movto": "2025-12-01"
   },
   {
     "fonte_comercial": "STK",
