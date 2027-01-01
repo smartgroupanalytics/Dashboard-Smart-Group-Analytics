@@ -1,6 +1,6 @@
 {
-  "atualizadoEm": "2027-01-01T08:11:25.693Z",
-  "ultimaAtualizacaoValida": "2027-01-01T08:11:25.693Z",
+  "atualizadoEm": "2027-01-01T08:26:30.009Z",
+  "ultimaAtualizacaoValida": "2027-01-01T08:26:30.009Z",
   "status": "OK",
   "mensagem": "9 de 9 relatórios atualizados com sucesso.",
   "modo": "PARCIAL_SEGURO",
@@ -61,7 +61,7 @@
     {
       "arquivo": "OPBR.xlsx",
       "status": "OK",
-      "recebidoEm": "2026-12-31T08:25:09.000Z",
+      "recebidoEm": "2027-01-01T08:25:09.000Z",
       "linhasValidas": 20,
       "mensagem": "Atualizado com sucesso."
     },
