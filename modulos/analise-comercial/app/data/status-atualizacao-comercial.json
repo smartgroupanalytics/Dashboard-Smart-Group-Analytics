@@ -1,8 +1,8 @@
 {
-  "atualizadoEm": "2027-01-02T08:11:30.448Z",
-  "ultimaAtualizacaoValida": "2027-01-02T08:11:30.448Z",
+  "atualizadoEm": "2027-01-02T08:26:25.817Z",
+  "ultimaAtualizacaoValida": "2027-01-02T08:26:25.817Z",
   "status": "ATENCAO",
-  "mensagem": "9 de 9 relatórios atualizados com sucesso. 1 relatório(s) está(ão) atrasado(s).",
+  "mensagem": "9 de 9 relatórios atualizados com sucesso. 2 relatório(s) está(ão) atrasado(s).",
   "modo": "PARCIAL_SEGURO",
   "totalEsperado": 9,
   "totalRecebido": 9,
@@ -11,10 +11,10 @@
   "relatorios": [
     {
       "arquivo": "ESTOQUE.xlsx",
-      "status": "OK",
+      "status": "ATRASADO",
       "recebidoEm": "2026-12-31T08:15:14.000Z",
       "linhasValidas": 1199,
-      "mensagem": "Atualizado com sucesso."
+      "mensagem": "Atualizado com o anexo mais recente disponível, porém atrasado."
     },
     {
       "arquivo": "COMPRAS.xlsx",
